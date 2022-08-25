@@ -14,23 +14,24 @@ import java.util.*;
 
 public class TimeSheet {
     public static void main(String[] argv) throws IOException {
-        enterFileName();
 
+        JSONObject JSonData = enterFileName(argv);
 
     }
 
-    public static JSONObject enterFileName() {
-        Scanner keyboard = new Scanner(System.in);
-        String employeeTimesheetPath = null;
+    public static JSONObject enterFileName(String[] argv) {
 
-        System.out.println("----------Vérification de la Feuille de Temps----------");
-        System.out.println("Entrez le code d'employé à vérifier : ");
-        String employeeCode = keyboard.nextLine();
-        employeeTimesheetPath = "data/"+ employeeCode + ".json";
-        JSONObject JSonData = loadData(employeeTimesheetPath);
+        JSONObject JSonData = null;
 
-        keyboard.close();
+        if(argv.length>0){
+           JSonData = loadData(argv[0]);
 
+       }else {
+            System.out.println("S'il vous plait, fournir au moins 1 argument:");
+            for(int i = 0; i< argv.length; i++) {
+                System.out.println(String.format("Argument de ligne de commande %d est %s", i, argv[i]));
+            }
+        }
         return JSonData;
 
     }
@@ -45,14 +46,14 @@ public class TimeSheet {
             fileReader = new FileReader(fileName);
             timeCardData = (JSONObject)jsonParser.parse(fileReader);
         }catch(FileNotFoundException e){
-            System.out.println("Impossible de trouver le fichier timesheet.json : " + e.getMessage());
+            System.out.println("Impossible de trouver le fichier : " + e.getMessage());
         }catch(IOException e)
         {
-            System.out.println("Une erreur est survenue lors de l'ouverture du fichier timesheet.json : "
+            System.out.println("Une erreur est survenue lors de l'ouverture du fichier : "
                     + e.getMessage());
         }catch(ParseException e)
         {
-            System.out.println("Le format du fichier timesheet.json est invailde " + e.getMessage());
+            System.out.println("Le format du fichier est invalide " + e.getMessage());
         }
         return timeCardData;
     }
