@@ -5,6 +5,18 @@ public class Employee {
         NORMAL,
         ADMINISTRATION
     }
+    // Cree par Philippe (temporaire pour tester ma methode)
+    private double workHours;
+
+    // Cree par Philippe (temporaire pour tester ma methode)
+    public double getWorkHours() {
+        return workHours;
+    }
+
+    // Cree par Philippe (temporaire pour tester ma methode)
+    public void setWorkHours(double workHours) {
+        this.workHours = workHours;
+    }
 
     private int employeeID;
     private EmployeeType employeeType;
