@@ -1,6 +1,5 @@
 package com.rosemont.model;
 import java.util.HashSet;
-/*enum dans une classe */
 public class DayOfWeek
 {
     public enum Day
@@ -14,10 +13,10 @@ public class DayOfWeek
         WEEKEND2
     }
     private Day day;
-    private HashSet<TimeEntry> timeEntries;
+    private HashSet<Project> projectList;
     public DayOfWeek()
     {
-        timeEntries = new HashSet<TimeEntry>();
+        projectList = new HashSet<Project>();
     }
     public DayOfWeek(Day day)
     {
@@ -25,9 +24,8 @@ public class DayOfWeek
         this.day = day;
     }
 
-    public void createTimeEntry()
-    {
-        timeEntries.add(new TimeEntry());
+    public void addProject(Project project){
+        projectList.add(project);
     }
 
     public Day getDay() {
@@ -36,15 +34,23 @@ public class DayOfWeek
     public void setDay(Day day) {
         this.day = day;
     }
-    public HashSet<TimeEntry> getTimeEntries() {
-        return timeEntries;
+    public HashSet<Project> getProjectList() {
+        return projectList;
     }
 
+    public void setProjectList(HashSet<Project> projectList){
+        this.projectList = projectList;
+    }
 
-
-
-
-
-
-
+    @Override
+    public String toString() {
+        String output = "";
+        for(Project project : projectList){
+            output += project.toString();
+        }
+        return "DayOfWeek{" +
+                "day=" + day +
+                ", projectList : \n" +
+                output;
+    }
 }
