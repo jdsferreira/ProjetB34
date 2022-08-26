@@ -5,18 +5,6 @@ public class Employee {
         NORMAL,
         ADMINISTRATION
     }
-    // Cree par Philippe (temporaire pour tester ma methode)
-    private double workHours;
-
-    // Cree par Philippe (temporaire pour tester ma methode)
-    public double getWorkHours() {
-        return workHours;
-    }
-
-    // Cree par Philippe (temporaire pour tester ma methode)
-    public void setWorkHours(double workHours) {
-        this.workHours = workHours;
-    }
 
     private int employeeID;
     private EmployeeType employeeType;
@@ -29,12 +17,9 @@ public class Employee {
     }
     public Employee(int employeeID)
     {
-        this.employeeType = EmployeeType.NORMAL;
         this.employeeID = employeeID;
-        if(this.employeeID < 1000)
-        {
-            employeeType = EmployeeType.ADMINISTRATION;
-        }
+        updateEmployeeType();
+
     }
 
     public TimeCard getTimeCard() {
@@ -49,6 +34,7 @@ public class Employee {
         {
             this.employeeID = employeeID;
         }
+        updateEmployeeType();
     }
     public int getEmployeeId()
     {
@@ -57,7 +43,7 @@ public class Employee {
 
     public void setEmployeeType(EmployeeType employeeType)
     {
-        if(this.getEmployeeId() < 1000 && this.employeeType == EmployeeType.ADMINISTRATION)
+        if(employeeID < 1000 && this.employeeType == EmployeeType.ADMINISTRATION)
         {
             employeeType = EmployeeType.ADMINISTRATION;
         }
@@ -67,9 +53,29 @@ public class Employee {
             employeeType = EmployeeType.NORMAL;
         }
     }
-    public EmployeeType getEmployeeType() {
+
+    public EmployeeType getEmployeeType()
+    {
         return employeeType;
     }
 
+    private void updateEmployeeType()
+    {
+        if(this.employeeID < 1000)
+        {
+            employeeType = EmployeeType.ADMINISTRATION;
+        }else
+        {
+            employeeType = EmployeeType.NORMAL;
+        }
+    }
 
+    @Override
+    public String toString() {
+        return "Employee : \n" +
+                "employeeID=" + employeeID +
+                ", employeeType=" + employeeType +
+                "\nCarte de temps : \n" + timeCard +
+                '\n';
+    }
 }

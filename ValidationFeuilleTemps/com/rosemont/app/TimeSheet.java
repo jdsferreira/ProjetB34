@@ -1,87 +1,61 @@
 package com.rosemont.app;
 
-import java.io.*;
-
-import com.rosemont.model.Employee;
+import com.rosemont.model.*;
+import com.rosemont.utils.*;
 import org.json.simple.JSONArray;
-import org.json.simple.parser.JSONParser;
-import org.json.simple.parser.ParseException;
 import org.json.simple.JSONObject;
 
-import java.nio.charset.StandardCharsets;
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.util.*;
-
 public class TimeSheet {
-    public static void main(String[] argv) throws IOException {
+    public static void main(String[] argv)  {
 
-        JSONObject JSonData = enterFileName(argv);
-
-        // Cree par Philippe : En cours / temporaire
-        ArrayList<Employee> listEmployees = new ArrayList<Employee>(); // Create an ArrayList object
-        Boolean answer = verifyMaxWorkHours(listEmployees);
-        System.out.println(answer);
-
-
-    }
-
-    public static JSONObject enterFileName(String[] argv) {
-
-        JSONObject JSonData = null;
-
-        if (argv.length > 0) {
-            JSonData = loadData(argv[0]);
-
-        } else {
-            System.out.println("S'il vous plait, fournir au moins 1 argument:");
-            for (int i = 0; i < argv.length; i++) {
-                System.out.printf("Argument de ligne de commande %d est %s%n", i, argv[i]);
-            }
+        if(argv.length != 3)
+        {
+            System.out.println("Erreur : nombre insuffisant d'arguments");
+            System.out.println("Usage : java -jar TimeSheet.jar inputfile.json messages result.json");
+            return;
         }
-        return JSonData;
+        String inputFileName = argv[0];
+        //TODO Doit on vérifier l'option message?)-- Sylvain
+        String outputFileName = argv[2];
+
+        JSONObject timeCardData = ProcessingJsonData.loadData(inputFileName);
+        Employee employee = initializeEmployee(timeCardData);
+
+
 
     }
 
-    public static JSONObject loadData(String fileName) {
-        FileReader fileReader = null;
-        JSONParser jsonParser = new JSONParser();
-        JSONObject timeCardData = null;
-        try {
-            fileReader = new FileReader(fileName);
-            timeCardData = (JSONObject) jsonParser.parse(fileReader);
-        } catch (FileNotFoundException e) {
-            System.out.println("Impossible de trouver le fichier : " + e.getMessage());
-        } catch (IOException e) {
-            System.out.println("Une erreur est survenue lors de l'ouverture du fichier : "
-                    + e.getMessage());
-        } catch (ParseException e) {
-            System.out.println("Le format du fichier est invalide " + e.getMessage());
-        }
-        return timeCardData;
-    }
-
-    // En cours par Philippe
-    // Tous les employés max 43h au bureau
-    public static Boolean verifyMaxWorkHours(ArrayList<Employee> listEmployees) {
-
+    //TODO À voir dans quelle classe cette méthode sera ajoutée (ProcessingJsonData?)
+    /**
+     * Cette méthode retoune un objet de la Classe Employee. Elle sert à lire les données d l'objet JSON
+     * obtenu à partir du fichier d'entrée .json, et à instancier un objet employee et ses attributs
+     * avec les valeurs originaires de cet objet JSON.
+     */
+    public static Employee initializeEmployee( JSONObject timeCardData){
         Employee employee = new Employee();
+        TimeCard timeCard = new TimeCard();
 
-        employee.setWorkHours(60);
-        listEmployees.add(employee);
+        employee.setEmployeeId(ProcessingJsonData.getEmployeeIdFromJsonData(timeCardData));
+        JSONArray[] daysJSonData = ProcessingJsonData.getDaysFromJsonData(timeCardData);
+        DayOfWeek[] daysOfWeek = ProcessingJsonData.getDaysOfWeek(daysJSonData);
 
-        for (int i = 0; i < listEmployees.size(); i++) {
+        timeCard.setDaysOfWeek(daysOfWeek);
+        employee.setTimeCard(timeCard);
 
-            if (listEmployees.get(i).getWorkHours() > 43) {
-                System.out.println("Too many hours of work");
-                return true;
-            } else {
-                System.out.println("Under the maximum work hours");
-                return false;
-            }
-        }
-        System.out.println("Error! No employee to the list");
-        return false;
+        System.out.println("Numéro employé : " + employee.getEmployeeId());
+        System.out.println("Type de l'employé : " + employee.getEmployeeType());
+        System.out.println("Nombre d'heures de travail au bureau pour la semaine : " +
+                Calculation.calculerTotalTravailBureau(employee.getTimeCard().getDaysOfWeek()) / 60.0
+                + " heures");
+        System.out.println("Nombre d'heures de télétravail pour la semaine : " +
+                Calculation.calculerTotalTeleTravail(employee.getTimeCard().getDaysOfWeek()) / 60.0
+                + " heures");
+        System.out.println("Nombre d'heures de travail au bureau pour les jours ouvrables : " +
+                Calculation.calculerTotalTravailBureauJoursOuvrables(employee.getTimeCard().getDaysOfWeek()) / 60.0
+                + " heures");
+
+        return employee;
     }
+
 
 }
