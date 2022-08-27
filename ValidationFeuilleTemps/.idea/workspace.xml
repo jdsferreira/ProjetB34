@@ -9,7 +9,11 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="1188df1c-7c02-4ce5-8135-6c4f8c7f24a2" name="Changes" comment="Ajout des classes métier" />
+    <list default="true" id="1188df1c-7c02-4ce5-8135-6c4f8c7f24a2" name="Changes" comment="Ajout des classes métier">
+      <change beforePath="$PROJECT_DIR$/.idea/runConfigurations.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/com/rosemont/app/TimeSheet.java" beforeDir="false" afterPath="$PROJECT_DIR$/com/rosemont/app/TimeSheet.java" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -50,6 +54,7 @@
   </component>
   <component name="PropertiesComponent"><![CDATA[{
   "keyToString": {
+    "last_opened_file_path": "C:/Users/phili/Documents/GitHub/ProjetB34/ValidationFeuilleTemps",
     "settings.editor.selected.configurable": "editor.preferences.fonts.default"
   }
 }]]></component>

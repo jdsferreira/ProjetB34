@@ -11,14 +11,11 @@ import java.util.ArrayList;
 
 import static com.rosemont.utils.Calculation.calculerTotalTravailBureauJour;
 
-public class TimeSheet
-{
+public class TimeSheet {
     static Message messages = new Message();
 
-    public static void main(String[] argv)
-    {
-        if (argv.length != 3)
-        {
+    public static void main(String[] argv) {
+        if (argv.length != 3) {
             System.out.println("Erreur : nombre insuffisant d'arguments");
             System.out.println("Usage : java -jar TimeSheet.jar inputfile.json messages result.json");
             return;
@@ -31,6 +28,7 @@ public class TimeSheet
         Employee employee = initializeEmployee(timeCardData);
         verifyMinimumWorkedHourPerBusinessDay(employee);
         writeData(outputFileName, messages, employee);
+        verifyMaximumWorkedHourPerWeek(employee);
     }
 
     //TODO À voir dans quelle classe cette méthode sera ajoutée (ProcessingJsonData?)
@@ -40,8 +38,7 @@ public class TimeSheet
      * obtenu à partir du fichier d'entrée .json, et à instancier un objet employee et ses attributs
      * avec les valeurs originaires de cet objet JSON.
      */
-    public static Employee initializeEmployee(JSONObject timeCardData)
-    {
+    public static Employee initializeEmployee(JSONObject timeCardData) {
         Employee employee = new Employee();
         TimeCard timeCard = new TimeCard();
 
@@ -54,81 +51,73 @@ public class TimeSheet
 
         System.out.println("Numéro employé : " + employee.getEmployeeId());
         System.out.println("Type de l'employé : " + employee.getEmployeeType());
-        System.out.println("Nombre d'heures de travail au bureau pour la semaine : " +
-                Calculation.calculerTotalTravailBureau(employee.getTimeCard().getDaysOfWeek()) / 60.0
-                + " heures");
-        System.out.println("Nombre d'heures de télétravail pour la semaine : " +
-                Calculation.calculerTotalTeleTravail(employee.getTimeCard().getDaysOfWeek()) / 60.0
-                + " heures");
-        System.out.println("Nombre d'heures de travail au bureau pour les jours ouvrables : " +
-                Calculation.calculerTotalTravailBureauJoursOuvrables(employee.getTimeCard().getDaysOfWeek()) / 60.0
-                + " heures");
+        System.out.println("Nombre d'heures de travail au bureau pour la semaine : " + Calculation.calculerTotalTravailBureau(employee.getTimeCard().getDaysOfWeek()) / 60.0 + " heures");
+        System.out.println("Nombre d'heures de télétravail pour la semaine : " + Calculation.calculerTotalTeleTravail(employee.getTimeCard().getDaysOfWeek()) / 60.0 + " heures");
+        System.out.println("Nombre d'heures de travail au bureau pour les jours ouvrables : " + Calculation.calculerTotalTravailBureauJoursOuvrables(employee.getTimeCard().getDaysOfWeek()) / 60.0 + " heures");
 
         return employee;
     }
 
     /**
-     *  Règles 6 et 7 : Cette methode verifie si l'employé a travaillé le nombre d'heures
-     *  minimales au bureau par jour ouvrable incluant les jours fériés.
+     * Règles 6 et 7 : Cette methode verifie si l'employé a travaillé le nombre d'heures
+     * minimales au bureau par jour ouvrable incluant les jours fériés.
      */
-    public static void verifyMinimumWorkedHourPerBusinessDay(Employee employee)
-    {
+    public static void verifyMinimumWorkedHourPerBusinessDay(Employee employee) {
         double minimumWorkedMinutesPerDay = 0;
 
-        if (employee.isNormalEmployee())
-        {
-            minimumWorkedMinutesPerDay = 6*60;
-        }
-        else
-        {
-            minimumWorkedMinutesPerDay = 4*60;
+        if (employee.isNormalEmployee()) {
+            minimumWorkedMinutesPerDay = 6 * 60;
+        } else {
+            minimumWorkedMinutesPerDay = 4 * 60;
         }
 
         DayOfWeek[] daysOfWeek = employee.getTimeCard().getDaysOfWeek();
-        for (int i=0; i < daysOfWeek.length; ++i)
-        {
+        for (int i = 0; i < daysOfWeek.length; ++i) {
             DayOfWeek aDayOfWeek = daysOfWeek[i];
-            if(aDayOfWeek.isBusinessDay())
-            {
+            if (aDayOfWeek.isBusinessDay()) {
                 double totalNumberOfMinutes = Calculation.calculerTotalTravailBureauJour(aDayOfWeek);
-                if (totalNumberOfMinutes < minimumWorkedMinutesPerDay)
-                {
-                    messages.addMessage(aDayOfWeek.getDay() + " : Nombre minimal d'heures de " +
-                            "travail au bureau par jour ouvrable NON atteint. ");
+                if (totalNumberOfMinutes < minimumWorkedMinutesPerDay) {
+                    messages.addMessage(aDayOfWeek.getDay() + " : Nombre minimal d'heures de " + "travail au bureau par jour ouvrable NON atteint. ");
 
                 }
-                if(totalNumberOfMinutes >= (6*60))
-                {
-                    messages.addMessage(aDayOfWeek.getDay() + " : Nombre minimal d'heures de " +
-                            "travail au bureau par jour ouvrable atteint.");
+                if (totalNumberOfMinutes >= (6 * 60)) {
+                    messages.addMessage(aDayOfWeek.getDay() + " : Nombre minimal d'heures de " + "travail au bureau par jour ouvrable atteint.");
                 }
             }
         }
     }
 
-    public static void writeData(String outputFileName, Message messages, Employee employee)
-    {
+    public static void writeData(String outputFileName, Message messages, Employee employee) {
         ArrayList<String> messageList = messages.getMessageList();
         JSONObject messagesJsonData = new JSONObject();
         messagesJsonData.put("numeroEmploye : ", employee.getEmployeeId());
         JSONArray entryListJsonData = new JSONArray();
-        for(String entry : messageList)
-        {
+        for (String entry : messageList) {
             entryListJsonData.add(entry);
         }
         messagesJsonData.put("messages", entryListJsonData);
 
         System.out.println(messagesJsonData);
         //Écriture dans le fichier de sortie
-        try
-        {
+        try {
             FileWriter outputFile = new FileWriter(outputFileName);
             outputFile.write(messagesJsonData.toJSONString());
             outputFile.close();
+        } catch (IOException e) {
+            System.out.println("Erreur : " + e.getMessage());
         }
-        catch(IOException e)
-        {
-            System.out.println("Erreur : "+ e.getMessage());
+    }
+
+    public static void verifyMaximumWorkedHourPerWeek(Employee employee) {
+        double maximumWorkedMinutesPerWeek = 43;
+
+        double timeOfWorkInHours = (Calculation.calculerTotalTravailBureau(employee.getTimeCard().getDaysOfWeek())) / 60.0;
+
+        if (timeOfWorkInHours > maximumWorkedMinutesPerWeek) {
+            System.out.println("ATTENTION : Cet employé a dépassé le maximum d'heures de travail au bureau pour la semaine. Il a fait : " + Calculation.calculerTotalTravailBureau(employee.getTimeCard().getDaysOfWeek()) / 60.0 + " heures");
+
+        } else {
+            System.out.println("Cet employé n'a pas dépassé le maximum d'heures de travail au bureau pour la semaine. Il a fait : " + Calculation.calculerTotalTravailBureau(employee.getTimeCard().getDaysOfWeek()) / 60.0 + " heures");
         }
     }
 }
