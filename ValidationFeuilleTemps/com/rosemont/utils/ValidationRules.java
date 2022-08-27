@@ -1,5 +1,6 @@
 package com.rosemont.utils;
 
-public class ValidationRules {
+public class ValidationRules
+{
 
 }

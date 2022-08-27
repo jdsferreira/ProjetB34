@@ -59,6 +59,10 @@ public class Employee {
         return employeeType;
     }
 
+    public boolean isNormalEmployee()
+    {
+        return this.employeeType == EmployeeType.NORMAL;
+    }
     private void updateEmployeeType()
     {
         if(this.employeeID < 1000)

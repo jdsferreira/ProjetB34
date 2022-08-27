@@ -5,6 +5,10 @@ import com.rosemont.utils.*;
 import org.json.simple.JSONArray;
 import org.json.simple.JSONObject;
 
+import java.io.FileWriter;
+import java.io.IOException;
+import java.util.ArrayList;
+
 import static com.rosemont.utils.Calculation.calculerTotalTravailBureauJour;
 
 public class TimeSheet
@@ -26,7 +30,7 @@ public class TimeSheet
         JSONObject timeCardData = ProcessingJsonData.loadData(inputFileName);
         Employee employee = initializeEmployee(timeCardData);
         verifyMinimumWorkedHourPerBusinessDay(employee);
-        messages.printMessages();
+        writeData(outputFileName, messages, employee);
     }
 
     //TODO À voir dans quelle classe cette méthode sera ajoutée (ProcessingJsonData?)
@@ -64,11 +68,22 @@ public class TimeSheet
     }
 
     /**
-     *  Règle 6 : Cette methode verifie si l'employé a travaillé le nombre d'heures minimales au
-     *  bureau par jour ouvrable incluant les jours fériés.
+     *  Règles 6 et 7 : Cette methode verifie si l'employé a travaillé le nombre d'heures
+     *  minimales au bureau par jour ouvrable incluant les jours fériés.
      */
     public static void verifyMinimumWorkedHourPerBusinessDay(Employee employee)
     {
+        double minimumWorkedMinutesPerDay = 0;
+
+        if (employee.isNormalEmployee())
+        {
+            minimumWorkedMinutesPerDay = 6*60;
+        }
+        else
+        {
+            minimumWorkedMinutesPerDay = 4*60;
+        }
+
         DayOfWeek[] daysOfWeek = employee.getTimeCard().getDaysOfWeek();
         for (int i=0; i < daysOfWeek.length; ++i)
         {
@@ -76,20 +91,44 @@ public class TimeSheet
             if(aDayOfWeek.isBusinessDay())
             {
                 double totalNumberOfMinutes = Calculation.calculerTotalTravailBureauJour(aDayOfWeek);
-                if (totalNumberOfMinutes < (6*60))
+                if (totalNumberOfMinutes < minimumWorkedMinutesPerDay)
                 {
-                    //System.out.println(aDayOfWeek.getDay() + " : Nombre minimal d'heures de travail au bureau par jour ouvrable non atteint. ");
                     messages.addMessage(aDayOfWeek.getDay() + " : Nombre minimal d'heures de " +
                             "travail au bureau par jour ouvrable NON atteint. ");
 
                 }
                 if(totalNumberOfMinutes >= (6*60))
                 {
-                    //System.out.println(aDayOfWeek.getDay() + " : Nombre minimal d'heures de travail au bureau par jour ouvrable non atteint. ");
                     messages.addMessage(aDayOfWeek.getDay() + " : Nombre minimal d'heures de " +
                             "travail au bureau par jour ouvrable atteint.");
                 }
             }
+        }
+    }
+
+    public static void writeData(String outputFileName, Message messages, Employee employee)
+    {
+        ArrayList<String> messageList = messages.getMessageList();
+        JSONObject messagesJsonData = new JSONObject();
+        messagesJsonData.put("numeroEmploye : ", employee.getEmployeeId());
+        JSONArray entryListJsonData = new JSONArray();
+        for(String entry : messageList)
+        {
+            entryListJsonData.add(entry);
+        }
+        messagesJsonData.put("messages", entryListJsonData);
+
+        System.out.println(messagesJsonData);
+        //Écriture dans le fichier de sortie
+        try
+        {
+            FileWriter outputFile = new FileWriter(outputFileName);
+            outputFile.write(messagesJsonData.toJSONString());
+            outputFile.close();
+        }
+        catch(IOException e)
+        {
+            System.out.println("Erreur : "+ e.getMessage());
         }
     }
 }

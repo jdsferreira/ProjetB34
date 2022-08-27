@@ -1,5 +1,7 @@
 package com.rosemont.utils;
 
+import com.rosemont.model.Project;
+
 import java.util.ArrayList;
 
 /**
@@ -21,17 +23,8 @@ public class Message
         messageList.add(message);
     }
 
-    //Pas sûr qu'on va en avoir besoin
     public ArrayList<String> getMessageList()
     {
         return messageList;
-    }
-
-    public void printMessages()
-    {
-        for(String aMessage : messageList)
-        {
-            System.out.println(aMessage);
-        }
     }
 }

@@ -1,7 +1,8 @@
 package com.rosemont.utils;
 import static com.rosemont.model.DayOfWeek.Day;
 
-public class Util {
+public class Util
+{
     /**
      * Cette méthode retoune un tableau String[] contenant les représentations en chaines de caractères
      * des constantes de l'énumération Day. Ce tableau de chaines servira à itérer l'objet JSON afin

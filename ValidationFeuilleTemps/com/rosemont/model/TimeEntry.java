@@ -26,7 +26,6 @@ public class TimeEntry {
 
     public void setDuration(int duration)
     {
-
         this.duration = duration;
     }
 

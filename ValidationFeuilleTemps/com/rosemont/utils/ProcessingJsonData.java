@@ -99,9 +99,11 @@ public class ProcessingJsonData
         return days;
     }
 
-    public static HashSet<Project> getProject(JSONObject[] projectListJsonData){
+    public static HashSet<Project> getProject(JSONObject[] projectListJsonData)
+    {
         HashSet<Project> projectList = new HashSet<Project>();
-        for(JSONObject projectJsonData : projectListJsonData){
+        for(JSONObject projectJsonData : projectListJsonData)
+        {
             /*L'API JSON-Simple renvoie des objets de type Long pour les données numériques entières. Pour les
              * valeurs à virgule, l'objet renvoyé est de type Double.
              */
@@ -114,7 +116,8 @@ public class ProcessingJsonData
         }
         return projectList;
     }
-    public static JSONObject[] getDayEntries(JSONArray dayJsonData){
+    public static JSONObject[] getDayEntries(JSONArray dayJsonData)
+    {
         JSONObject[] timeEntriesJsonData = new JSONObject[dayJsonData.size()];
         for(int i = 0; i < timeEntriesJsonData.length; i++){
             JSONObject entryJsonData = (JSONObject) dayJsonData.get(i);
