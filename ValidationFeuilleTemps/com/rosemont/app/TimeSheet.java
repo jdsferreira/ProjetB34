@@ -27,6 +27,7 @@ public class TimeSheet {
         JSONObject timeCardData = ProcessingJsonData.loadData(inputFileName);
         Employee employee = initializeEmployee(timeCardData);
         verifyMinimumWorkedHourPerBusinessDay(employee);
+        verifierNbreHeureMinimumDeTravailParSemaine(employee);
         writeData(outputFileName, messages, employee);
         verifyMaximumWorkHoursPerWeekForAllTypesOfEmployees(employee);
         verifyMaximumRemoteWorkHoursPerWeekForAdmin(employee);
@@ -58,6 +59,34 @@ public class TimeSheet {
 
         return employee;
     }
+
+
+    /**
+     * Règles 1 et 2 : Cette methode verifie si l'employé a travaillé le nombre d'heures
+     * minimales au bureau par semaine excluant le télétravail.
+     */
+    public static void verifierNbreHeureMinimumDeTravailParSemaine(Employee employee) {
+
+        double nbrHeureDeTravailMimumParSemaineEmpNormale = 38;
+        double nbrHeureDeTravailMimumParSemaineEmpAdmin = 36;
+
+        double totalNbrHeureDeTravailParSemaine = Calculation.calculerTotalTravailBureau(employee.getTimeCard().getDaysOfWeek()) / 60.0;
+
+        if (employee.isNormalEmployee()) {
+            if ((employee.getEmployeeId() >= 1000) && (totalNbrHeureDeTravailParSemaine < nbrHeureDeTravailMimumParSemaineEmpNormale)) {
+                messages.addMessage(" : Nombre minimal d'heures de " + "travail au bureau par semaine NON atteint. ");
+            } else {
+                messages.addMessage(" : Nombre minimal d'heures de " + "travail au bureau par semaine atteint.");
+            }
+
+        } else if ((employee.getEmployeeId() < 1000) && (totalNbrHeureDeTravailParSemaine < nbrHeureDeTravailMimumParSemaineEmpAdmin)) {
+            messages.addMessage(" : Nombre minimal d'heures de " + "travail au bureau par semaine NON atteint. ");
+        } else {
+            messages.addMessage(" : Nombre minimal d'heures de " + "travail au bureau par semaine atteint.");
+        }
+
+    }
+
 
     /**
      * Règles 6 et 7 : Cette methode verifie si l'employé a travaillé le nombre d'heures
