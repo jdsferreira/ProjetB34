@@ -4,7 +4,8 @@ import com.rosemont.model.DayOfWeek;
 import com.rosemont.model.Project;
 import java.util.HashSet;
 
-public class Calculation {
+public class Calculation
+{
     public static double calculerTotalTravailBureauJour(DayOfWeek dayOfWeek)
     {
         double total = 0.0;
@@ -65,20 +66,11 @@ public class Calculation {
         double total = 0.0;
         for(DayOfWeek dayOfWeek : daysOfWeek)
         {
-            if(estJourOuvrable(dayOfWeek))
+            if(dayOfWeek.isBusinessDay())
             {
                 total += calculerTotalTravailBureauJour(dayOfWeek);
             }
         }
         return total;
-    }
-
-    public static boolean estJourOuvrable(DayOfWeek day)
-    {
-        if(day.getDay() == DayOfWeek.Day.WEEKEND1 || day.getDay() == DayOfWeek.Day.WEEKEND2)
-        {
-            return false;
-        }
-        return true;
     }
 }
