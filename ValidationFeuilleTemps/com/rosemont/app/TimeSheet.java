@@ -28,7 +28,8 @@ public class TimeSheet {
         Employee employee = initializeEmployee(timeCardData);
         verifyMinimumWorkedHourPerBusinessDay(employee);
         writeData(outputFileName, messages, employee);
-        verifyMaximumWorkedHourPerWeek(employee);
+        verifyMaximumWorkHoursPerWeekForAllTypesOfEmployees(employee);
+        verifyMaximumRemoteWorkHoursPerWeekForAdmin(employee);
     }
 
     //TODO À voir dans quelle classe cette méthode sera ajoutée (ProcessingJsonData?)
@@ -108,16 +109,26 @@ public class TimeSheet {
         }
     }
 
-    public static void verifyMaximumWorkedHourPerWeek(Employee employee) {
-        double maximumWorkedMinutesPerWeek = 43;
+    public static void verifyMaximumWorkHoursPerWeekForAllTypesOfEmployees(Employee employee) {
+        double maximumWorkHoursPerWeek = 43;
 
         double timeOfWorkInHours = (Calculation.calculerTotalTravailBureau(employee.getTimeCard().getDaysOfWeek())) / 60.0;
 
-        if (timeOfWorkInHours > maximumWorkedMinutesPerWeek) {
-            System.out.println("ATTENTION : Cet employé a dépassé le maximum d'heures de travail au bureau pour la semaine. Il a fait : " + Calculation.calculerTotalTravailBureau(employee.getTimeCard().getDaysOfWeek()) / 60.0 + " heures");
+        if (timeOfWorkInHours > maximumWorkHoursPerWeek) {
+            System.out.println("ATTENTION : Cet employé a dépassé le maximum d'heures de travail au bureau pour la semaine. Il a fait : " + timeOfWorkInHours + " heures");
+        }
+    }
 
-        } else {
-            System.out.println("Cet employé n'a pas dépassé le maximum d'heures de travail au bureau pour la semaine. Il a fait : " + Calculation.calculerTotalTravailBureau(employee.getTimeCard().getDaysOfWeek()) / 60.0 + " heures");
+    public static void verifyMaximumRemoteWorkHoursPerWeekForAdmin(Employee employee) {
+
+        double maximumRemoteWorkHoursPerWeek = 10;
+
+        if (!employee.isNormalEmployee()) {
+            double timeOfRemoteWorkInHours = (Calculation.calculerTotalTeleTravail(employee.getTimeCard().getDaysOfWeek())) / 60.0;
+
+            if (timeOfRemoteWorkInHours > maximumRemoteWorkHoursPerWeek) {
+                System.out.println("ATTENTION : Cet employé en administration a dépassé le maximum d'heures de télétravail pour la semaine. Il a fait : " + timeOfRemoteWorkInHours + " heures");
+            }
         }
     }
 }

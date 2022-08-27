@@ -10,7 +10,6 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="1188df1c-7c02-4ce5-8135-6c4f8c7f24a2" name="Changes" comment="Ajout des classes métier">
-      <change beforePath="$PROJECT_DIR$/.idea/runConfigurations.xml" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/com/rosemont/app/TimeSheet.java" beforeDir="false" afterPath="$PROJECT_DIR$/com/rosemont/app/TimeSheet.java" afterDir="false" />
     </list>
@@ -54,7 +53,7 @@
   </component>
   <component name="PropertiesComponent"><![CDATA[{
   "keyToString": {
-    "last_opened_file_path": "C:/Users/phili/Documents/GitHub/ProjetB34/ValidationFeuilleTemps",
+    "last_opened_file_path": "D:/0. College de Rosemont/Sesssion 5 - 5-8-2022/Dév app informatiques (projet) - 420-B34-RO/Évaluations/Évaluation 2 - Sprint 1/Philippe/ValidationFeuilleTemps",
     "settings.editor.selected.configurable": "editor.preferences.fonts.default"
   }
 }]]></component>
