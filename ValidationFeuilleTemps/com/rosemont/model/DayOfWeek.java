@@ -14,40 +14,60 @@ public class DayOfWeek
         WEEKEND1,
         WEEKEND2
     }
+
     private Day day;
     private HashSet<Project> projectList;
     public DayOfWeek()
     {
         projectList = new HashSet<Project>();
     }
+
     public DayOfWeek(Day day)
     {
         this();
         this.day = day;
     }
 
-    public void addProject(Project project){
+    public void addProject(Project project)
+    {
         projectList.add(project);
     }
 
-    public Day getDay() {
+    public Day getDay()
+    {
         return day;
     }
-    public void setDay(Day day) {
+
+    public void setDay(Day day)
+    {
         this.day = day;
     }
-    public HashSet<Project> getProjectList() {
+
+    public HashSet<Project> getProjectList()
+    {
         return projectList;
     }
 
-    public void setProjectList(HashSet<Project> projectList){
+    public void setProjectList(HashSet<Project> projectList)
+    {
         this.projectList = projectList;
     }
 
+    public boolean isBusinessDay()
+    {
+        return this.day == Day.JOUR1 ||
+                this.day == Day.JOUR2 ||
+                this.day == Day.JOUR3 ||
+                this.day == Day.JOUR4 ||
+                this.day == Day.JOUR5;
+    }
+
     @Override
-    public String toString() {
+    public String toString()
+    {
         String output = "";
-        for(Project project : projectList){
+        for (Project project : projectList)
+        {
             output += project.toString();
         }
         return "DayOfWeek{" +
@@ -55,4 +75,5 @@ public class DayOfWeek
                 ", projectList : \n" +
                 output;
     }
+
 }
