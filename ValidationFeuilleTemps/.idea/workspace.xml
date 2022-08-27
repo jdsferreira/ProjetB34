@@ -51,12 +51,12 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "last_opened_file_path": "D:/0. College de Rosemont/Sesssion 5 - 5-8-2022/Dév app informatiques (projet) - 420-B34-RO/Évaluations/Évaluation 2 - Sprint 1/Philippe/ValidationFeuilleTemps",
-    "settings.editor.selected.configurable": "editor.preferences.fonts.default"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;last_opened_file_path&quot;: &quot;D:/0. College de Rosemont/Sesssion 5 - 5-8-2022/Dév app informatiques (projet) - 420-B34-RO/Évaluations/Évaluation 2 - Sprint 1/Philippe/ValidationFeuilleTemps&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;editor.preferences.fonts.default&quot;
   }
-}]]></component>
+}</component>
   <component name="RunAnythingCache">
     <option name="myCommands">
       <command value="mvn jar:jar" />

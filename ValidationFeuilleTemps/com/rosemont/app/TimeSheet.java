@@ -115,7 +115,7 @@ public class TimeSheet {
         double timeOfWorkInHours = (Calculation.calculerTotalTravailBureau(employee.getTimeCard().getDaysOfWeek())) / 60.0;
 
         if (timeOfWorkInHours > maximumWorkHoursPerWeek) {
-            System.out.println("ATTENTION : Cet employé a dépassé le maximum d'heures de travail au bureau pour la semaine. Il a fait : " + timeOfWorkInHours + " heures");
+            //Pour le fichier de sortie avec mention : Cet employé a dépassé le maximum d'heures de travail au bureau pour la semaine.
         }
     }
 
@@ -127,7 +127,7 @@ public class TimeSheet {
             double timeOfRemoteWorkInHours = (Calculation.calculerTotalTeleTravail(employee.getTimeCard().getDaysOfWeek())) / 60.0;
 
             if (timeOfRemoteWorkInHours > maximumRemoteWorkHoursPerWeek) {
-                System.out.println("ATTENTION : Cet employé en administration a dépassé le maximum d'heures de télétravail pour la semaine. Il a fait : " + timeOfRemoteWorkInHours + " heures");
+                //Pour le fichier de sortie avec mention : Cet employé en administration a dépassé le maximum d'heures de télétravail pour la semaine.
             }
         }
     }
