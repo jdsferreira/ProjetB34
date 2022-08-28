@@ -67,8 +67,8 @@ public class TimeSheet {
      */
     public static void verifierNbreHeureMinimumDeTravailParSemaine(Employee employee) {
 
-        double nbrHeureDeTravailMimumParSemaineEmpNormale = 38;
-        double nbrHeureDeTravailMimumParSemaineEmpAdmin = 36;
+        final double  nbrHeureDeTravailMimumParSemaineEmpNormale = 38;
+        final double nbrHeureDeTravailMimumParSemaineEmpAdmin = 36;
 
         double totalNbrHeureDeTravailParSemaine = Calculation.calculerTotalTravailBureau(employee.getTimeCard().getDaysOfWeek()) / 60.0;
 
