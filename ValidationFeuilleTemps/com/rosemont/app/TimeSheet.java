@@ -67,7 +67,7 @@ public class TimeSheet {
      */
     public static void verifierNbreHeureMinimumDeTravailParSemaine(Employee employee) {
 
-        final double  nbrHeureDeTravailMimumParSemaineEmpNormale = 38;
+        final double nbrHeureDeTravailMimumParSemaineEmpNormale = 38;
         final double nbrHeureDeTravailMimumParSemaineEmpAdmin = 36;
 
         double totalNbrHeureDeTravailParSemaine = Calculation.calculerTotalTravailBureau(employee.getTimeCard().getDaysOfWeek()) / 60.0;
@@ -138,6 +138,9 @@ public class TimeSheet {
         }
     }
 
+    /**
+     * Règle 3 : Cette methode verifie qu'aucun employé n’a le droit de passer plus de 43 heures au bureau.
+     */
     public static void verifyMaximumWorkHoursPerWeekForAllTypesOfEmployees(Employee employee) {
         double maximumWorkHoursPerWeek = 43;
 
@@ -148,6 +151,9 @@ public class TimeSheet {
         }
     }
 
+    /**
+     * Règle 4 : Cette methode verifie que les employés de l’administration ne doivent pas faire plus de 10 heures de télétravail par semaine.
+     */
     public static void verifyMaximumRemoteWorkHoursPerWeekForAdmin(Employee employee) {
 
         double maximumRemoteWorkHoursPerWeek = 10;
