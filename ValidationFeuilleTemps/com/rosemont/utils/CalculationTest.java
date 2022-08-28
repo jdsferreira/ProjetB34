@@ -18,17 +18,26 @@ class CalculationTest {
         double duration =  project.getDuration()+0.30;
         DayOfWeek dayOfWeek = new DayOfWeek();
         double expResult = 5.30;
-        double result = Calculation.calculerTotalTravailBureauJour(dayOfWeek)+duration;
+        double result = Calculation.calculerTotalTravailBureauJour(dayOfWeek) + duration;
         assertEquals(expResult,result);
         System.out.println("  ----> OK");
     }
 
     @Test
     void calculerTotalTravailBureau() {
+
     }
 
     @Test
     void calculerTotalTeleTravailJour() {
+        System.out.print("calculerTotalTeleTravailJour() test");
+        Project project = new Project(1,5);
+        double duration =  project.getDuration()+1.30;
+        DayOfWeek dayOfWeek = new DayOfWeek();
+        double expResult = 6.30;
+        double result = Calculation.calculerTotalTeleTravailJour(dayOfWeek) + duration;
+        assertEquals(expResult,result);
+        System.out.println("  ----> OK");
     }
 
     @Test
