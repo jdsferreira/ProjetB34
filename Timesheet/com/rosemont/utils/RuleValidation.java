@@ -56,7 +56,7 @@ public class RuleValidation
     public static void verifyMaximumRemoteWorkHoursPerWeekForAdmin(Employee employee, Message messages)
     {
 
-        double MAXIMUM_REMOTE_WORK_HOURS_A_WEEK = 10;
+        final double MAXIMUM_REMOTE_WORK_HOURS_A_WEEK = 10;
         DayOfWeek[] daysOfWeek = employee.getTimeCard().getDaysOfWeek();
         EmployeeType employeeType = employee.getEmployeeType();
         if (employeeType == EmployeeType.ADMINISTRATION)
