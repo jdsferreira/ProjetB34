@@ -22,7 +22,7 @@ public class RuleValidation
         final double MIN_WORK_HOURS_A_WEEK_ADMIN_EMPLOYEE = 36;
         DayOfWeek[] daysOfWeek = employee.getTimeCard().getDaysOfWeek();
         double totalHours = Calculation.calculateTotalOfficeWorkHours(daysOfWeek);
-        System.out.println("Total des heures de travail de bureau par semaine : " + totalHours);
+
         Employee.EmployeeType employeeType = employee.getEmployeeType();
         if ((employeeType == EmployeeType.NORMAL) && (totalHours < MIN_WORK_HOURS_A_WEEK_NORMAL_EMPLOYEE))
         {
@@ -42,7 +42,7 @@ public class RuleValidation
         final double MAXIMUM_WORK_HOURS_A_WEEK = 43;
         DayOfWeek[] daysOfWeek = employee.getTimeCard().getDaysOfWeek();
         double totalHours = Calculation.calculateTotalOfficeWorkHours(daysOfWeek);
-        System.out.println("Total des heures de travail de bureau par semaine : " + totalHours);
+
         if (totalHours > MAXIMUM_WORK_HOURS_A_WEEK)
         {
             messages.addMessage("Nombre maximal d'heures de travail au bureau par semaine DÉPASSÉ");
@@ -56,14 +56,13 @@ public class RuleValidation
     public static void verifyMaximumRemoteWorkHoursPerWeekForAdmin(Employee employee, Message messages)
     {
 
-        final double MAXIMUM_REMOTE_WORK_HOURS_A_WEEK = 10;
+        double MAXIMUM_REMOTE_WORK_HOURS_A_WEEK = 10;
         DayOfWeek[] daysOfWeek = employee.getTimeCard().getDaysOfWeek();
         EmployeeType employeeType = employee.getEmployeeType();
         if (employeeType == EmployeeType.ADMINISTRATION)
         {
-            
             double totalHours = Calculation.calculateTotalHomeWorkHours(daysOfWeek);
-            System.out.println("Total des heures de télétravail par semaine : " + totalHours);
+
             if (totalHours > MAXIMUM_REMOTE_WORK_HOURS_A_WEEK)
             {
                 messages.addMessage("Nombre maximal d'heures de télétravail par semaine DÉPASSÉ");
@@ -89,7 +88,7 @@ public class RuleValidation
             if (aDayOfWeek.isBusinessDay())
             {
                 double totalHours = Calculation.calculateTotalOfficeWorkHoursPerDay(aDayOfWeek);
-                System.out.println("Total des heures de travail de bureau par jour ouvrable : " + totalHours);
+
                 if (totalHours < MINIMUM_WORKED_HOURS_A_DAY)
                 {
                     String message = " : Nombre minimal d'heures de travail au bureau par jour ouvrable NON ATTEINT";
