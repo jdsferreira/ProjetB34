@@ -23,9 +23,11 @@ namespace Timesheet_II
         public MainWindow()
         {
             InitializeComponent();
+
             Login login = new Login();
             login.ShowDialog();
             //login.Close();
+            
         }
 
     }
