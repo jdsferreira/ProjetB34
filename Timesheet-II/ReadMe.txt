@@ -23,6 +23,7 @@ Punchcard.xaml
 Validation.xaml
 	- doit-on afficher la timesheet ?
 	- ou seulement les messages ?
+        - il fait ajouter un bouton quitter 
 
 * NOTE :
 	- le listViewDays de l'employé est utilisé 2 fois. Il va falloir penser à ne le créer qu'une seule fois
