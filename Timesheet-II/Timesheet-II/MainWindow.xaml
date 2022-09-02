@@ -6,7 +6,8 @@
         xmlns:local="clr-namespace:Timesheet_II"
         mc:Ignorable="d"
         Title="None" 
-        Height="450" Width="600">
+        Height="450" Width="600"
+        WindowStartupLocation="CenterScreen">
     <Grid>
         
     </Grid>

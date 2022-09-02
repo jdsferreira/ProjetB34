@@ -23,5 +23,12 @@ namespace Timesheet_II
         {
             InitializeComponent();
         }
+
+        private void btnQuit_Click(object sender, RoutedEventArgs e)
+        {
+            this.Close();
+            Login login = new Login();
+            login.ShowDialog();
+        }
     }
 }

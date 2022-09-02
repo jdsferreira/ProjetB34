@@ -56,7 +56,7 @@
             <Button x:Name="btnDelete" Content="Supprimer" Width="170" Height="30" Margin="0,10,0,0" TabIndex="5" />
         </WrapPanel>
 
-        <Button x:Name="btnQuit" Content="Terminer" Width="170" Height="30" Grid.Column="2" Grid.Row="1" Margin="0,0,15,20" TabIndex="5" VerticalAlignment="Bottom" HorizontalAlignment="Right" />
+        <Button x:Name="btnQuit" Content="Terminer" Width="170" Height="30" Grid.Column="2" Grid.Row="1" Margin="0,0,15,20" TabIndex="5" VerticalAlignment="Bottom" HorizontalAlignment="Right" Click="btnQuit_Click" />
 
         <!-- liste des jours avec temps et projets -->
         <ListView x:Name="listViewDays" Grid.Row="3" Grid.ColumnSpan="3" Margin="10,10,10,10" >

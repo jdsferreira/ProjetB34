@@ -22,7 +22,6 @@ namespace Timesheet_II
         public Login()
         {
             InitializeComponent();
-            
         }
 
         private void btnLogin_Click(object sender, RoutedEventArgs e)
@@ -47,6 +46,11 @@ namespace Timesheet_II
                 psswrdBx.Clear();
             }
 
+        }
+
+        private void btnCancel_Click(object sender, RoutedEventArgs e)
+        {
+            Environment.Exit(0);
         }
     }
 }

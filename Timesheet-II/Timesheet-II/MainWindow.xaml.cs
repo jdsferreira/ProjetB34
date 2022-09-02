@@ -23,14 +23,9 @@ namespace Timesheet_II
         public MainWindow()
         {
             InitializeComponent();
-
             Login login = new Login();
             login.ShowDialog();
-<<<<<<< Updated upstream
-            //login.Close();
-=======
             this.Visibility = Visibility.Hidden;
->>>>>>> Stashed changes
             
         }
 

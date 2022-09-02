@@ -18,14 +18,14 @@
 
         <!-- role -->
         <StackPanel Margin="45,160,40,90">
-            <RadioButton x:Name="rbtEmployee" Content="Employé" HorizontalAlignment="Left" VerticalAlignment="Center" Width="90" FontFamily="Arial" FontSize="10" VerticalContentAlignment="Center" GroupName="role" TabIndex="3" />
+            <RadioButton x:Name="rbtEmployee" Content="Employé" HorizontalAlignment="Left" VerticalAlignment="Center" Width="90" FontFamily="Arial" FontSize="10" VerticalContentAlignment="Center" GroupName="role" TabIndex="3" IsChecked="True" />
             <RadioButton x:Name="rbtManager" Content="Responsable" HorizontalAlignment="Left" Width="90" FontFamily="Arial" FontSize="10" VerticalContentAlignment="Center" Padding="4,4,0,0" GroupName="role" TabIndex="4" />
         </StackPanel>
 
         <!-- boutons de conexion / cancel -->
         <WrapPanel  Margin="45,214,40,40">
             <Button x:Name="btnLogin" Content="Se connecter" HorizontalAlignment="Left" Height="30" VerticalAlignment="Center" Width="100" RenderTransformOrigin="0.495,-1.999" FontFamily="Arial" FontSize="10" TabIndex="5" Click="btnLogin_Click" />
-            <Button x:Name="btnCancel" Content="Annuler" HorizontalAlignment="Right" Height="30" VerticalAlignment="Center" Width="100" RenderTransformOrigin="0.495,-1.999" FontFamily="Arial" FontSize="10" Margin="10,0,0,0" TabIndex="6" />
+            <Button x:Name="btnCancel" Content="Annuler" HorizontalAlignment="Right" Height="30" VerticalAlignment="Center" Width="100" RenderTransformOrigin="0.495,-1.999" FontFamily="Arial" FontSize="10" Margin="10,0,0,0" TabIndex="6" Click="btnCancel_Click" />
         </WrapPanel>
         
     </Grid>
