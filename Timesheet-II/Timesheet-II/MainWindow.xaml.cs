@@ -26,7 +26,11 @@ namespace Timesheet_II
 
             Login login = new Login();
             login.ShowDialog();
+<<<<<<< Updated upstream
             //login.Close();
+=======
+            this.Visibility = Visibility.Hidden;
+>>>>>>> Stashed changes
             
         }
 

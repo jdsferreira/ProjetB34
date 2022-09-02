@@ -12,9 +12,8 @@
       }
     ],
     "additionalProbingPaths": [
-      "C:\\Users\\Le PC du Gamer\\.dotnet\\store\\|arch|\\|tfm|",
-      "C:\\Users\\Le PC du Gamer\\.nuget\\packages",
-      "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
+      "C:\\Users\\Jarvis\\.dotnet\\store\\|arch|\\|tfm|",
+      "C:\\Users\\Jarvis\\.nuget\\packages"
     ],
     "configProperties": {
       "Microsoft.NETCore.DotNetHostPolicy.SetAppPaths": true

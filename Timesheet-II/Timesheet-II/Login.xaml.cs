@@ -24,5 +24,29 @@ namespace Timesheet_II
             InitializeComponent();
             
         }
+
+        private void btnLogin_Click(object sender, RoutedEventArgs e)
+        {
+            if (txtBxEmployeeId.Text == "admin" && psswrdBx.Password == "admin" && rbtEmployee.IsChecked ==true)
+            {
+                Punchcard punchcard = new Punchcard();
+                this.Visibility = Visibility.Hidden;
+                punchcard.Show();
+            }
+            else if(txtBxEmployeeId.Text == "admin" && psswrdBx.Password == "admin" && rbtManager.IsChecked == true)
+            {
+                Validation validation = new Validation();
+                this.Visibility = Visibility.Hidden;
+                validation.Show();
+            }
+
+            else
+            {
+                MessageBox.Show("Code non valide");
+                txtBxEmployeeId.Clear();
+                psswrdBx.Clear();
+            }
+
+        }
     }
 }
