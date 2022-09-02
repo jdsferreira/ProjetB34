@@ -1,0 +1,30 @@
+Ceci est un premier jet du projet Timesheet avec UI.
+
+* * * DO NOT MERGE * * * 
+
+Application WPF .NET 6.0
+SE cible : Windows
+Cersion du système d'exploitation cible et pris en charge : 7.0
+Espace de nom par défaut : Timesheet_II
+créé avec Visual Studio 2022
+
+---
+
+Contient :
+
+Main : vide --> se load. Il faut trouver la bonne architecture
+
+Login.xaml
+	- page de connexion
+
+Punchcard.xaml
+	- feuille de temps pour saisie par les employés
+
+Validation.xaml
+	- doit-on afficher la timesheet ?
+	- ou seulement les messages ?
+
+* NOTE :
+	- le listViewDays de l'employé est utilisé 2 fois. Il va falloir penser à ne le créer qu'une seule fois
+
+ - fin -
