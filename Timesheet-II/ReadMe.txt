@@ -19,7 +19,7 @@ Login.xaml
 
 Punchcard.xaml
 	- feuille de temps pour saisie par les employés
-
+        - datePicker : il faut trouver une façon de transposer la date pour déterminer s'il s'agit d'un jour ouvrable pour de weekend 
 Validation.xaml
 	- doit-on afficher la timesheet ?
 	- ou seulement les messages ?
