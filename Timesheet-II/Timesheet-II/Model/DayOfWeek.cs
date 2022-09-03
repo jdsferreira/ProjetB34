@@ -1,7 +1,10 @@
+﻿using System;
 using System.Collections.Generic;
-using System;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
 
-namespace Model
+namespace Timesheet_II.Model
 {
     public class DayOfWeek
     {
@@ -27,7 +30,7 @@ namespace Model
         {
             this.day = day;
         }
-        
+
         public DayOfWeek(Day day, DateTime dayDate) : this(day)
         {
             this.dayDate = dayDate;
@@ -76,4 +79,4 @@ namespace Model
         }
     }
 }
-    
+

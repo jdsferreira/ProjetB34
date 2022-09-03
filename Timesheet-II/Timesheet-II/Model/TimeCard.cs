@@ -1,13 +1,13 @@
-using System;
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
 
-namespace Model
+namespace Timesheet_II.Model
 {
     public class TimeCard
     {
-        /*
-         * daysOfWeek est tableau des 7 entrées de la carte de l'employé. Chacune de ces entrée correspond
-         * à un jour de la semaine courante
-         */
         private DayOfWeek[] daysOfWeek;
 
         public TimeCard()

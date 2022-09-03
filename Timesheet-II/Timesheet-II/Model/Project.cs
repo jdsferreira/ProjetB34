@@ -1,14 +1,20 @@
-using System;
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
 
-namespace Model
+namespace Timesheet_II.Model
 {
     public class Project
     {
-
         public enum ProjectType
         {
+
             HOMEWORK,
-            OFFICE
+            OFFICE,
+            HOLIDAY,
+            SICK_LEAVE
         }
         private int projectId;
         private int duration;
@@ -29,18 +35,9 @@ namespace Model
 
         }
 
-        public void setProjectId(int projectId)
-        {
-            if (projectId > 0)
-            {
-                this.projectId = projectId;
-                updateProjectType();
-            }
-        }
-        public int getProjectId()
-        {
-            return projectId;
-        }
+        public int ProjectId { get; set; }
+        public int Duration { get; set; }
+        public ProjectType Project_Type { get; set; }
 
         /*
          * Cette méthode est une méthode interne qui permet de mettre à jour le type d'un projet
@@ -48,39 +45,25 @@ namespace Model
          */
         private void updateProjectType()
         {
-
-            if (projectId <= 900)
+            if (projectId == 999)
             {
-                projectType = ProjectType.OFFICE;
+                projectType = ProjectType.SICK_LEAVE;
             }
-            else
+            else if (projectId == 998)
+            {
+                projectType = ProjectType.HOLIDAY;
+            }
+            else if (projectId > 900)
             {
                 projectType = ProjectType.HOMEWORK;
             }
-
-        }
-
-
-        public ProjectType getProjectType()
-        {
-            return projectType;
-        }
-
-        public void setDuration(int duration)
-        {
-            if (duration > 0)
+            else
             {
-                this.duration = duration;
-                updateProjectType();
+                projectType = ProjectType.OFFICE;
             }
+
         }
 
-        public long getDuration()
-        {
-            return duration;
-        }
-
+        
     }
-
 }
-

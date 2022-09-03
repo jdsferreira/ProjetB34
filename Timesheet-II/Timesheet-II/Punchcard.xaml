@@ -6,22 +6,24 @@
         xmlns:local="clr-namespace:Timesheet_II"
         mc:Ignorable="d"
         Title="Punchcard" Height="650" Width="1000"
-        WindowStartupLocation="CenterScreen">
+        WindowStartupLocation="CenterScreen" Loaded="WindowLoaded">
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="80"/>
             <RowDefinition Height="150"/>
+            <RowDefinition Height="40"/>
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
 
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="300" />
-            <ColumnDefinition Width="200" />
+            <ColumnDefinition Width="156.333" />
+            <ColumnDefinition Width="43.667"/>
             <ColumnDefinition Width="*" />
         </Grid.ColumnDefinitions>
 
         <!-- identification -->
-        <StackPanel Grid.ColumnSpan="2">
+        <StackPanel Grid.ColumnSpan="3">
             <DockPanel Margin="10,10,0,0" VerticalAlignment="Stretch">
                 <Label x:Name="lblEmployeeId" Content="ID de d'employé : " Width="100" VerticalContentAlignment="Center" FontFamily="Arial" FontWeight="Bold"/>
                 <TextBox x:Name="txtId" HorizontalAlignment="Left" VerticalAlignment="Center" VerticalContentAlignment="Center" FontFamily="Arial" MaxLines="1" Text="//afficher le num de l'employee ici" TabIndex="0" IsEnabled="False" FontWeight="Bold"/>
@@ -30,12 +32,12 @@
         </StackPanel>
 
         <!-- section de saisie -->
-        <Rectangle Grid.ColumnSpan="2" HorizontalAlignment="Left" Height="135" Margin="10,5,0,0" Grid.Row="1" VerticalAlignment="Top" Width="490" Fill="LightCyan" />
+        <Rectangle Grid.ColumnSpan="3" HorizontalAlignment="Left" Height="135" Margin="10,5,0,0" Grid.Row="1" VerticalAlignment="Top" Width="490" Fill="LightCyan" />
         <StackPanel Grid.Column="0"  Grid.Row="1" Margin="15,0,0,0" HorizontalAlignment="Left" VerticalAlignment="Center" Height="130" Width="275" >
             <!-- date -->
             <DockPanel Margin="0,0,0,10" VerticalAlignment="Stretch">
-                <TextBlock x:Name="lblDate" Text="Date :" Width="40" HorizontalAlignment="Left" VerticalAlignment="Center" FontFamily="Arial"/>
-                <DatePicker x:Name="txtDate" DockPanel.Dock="Right" TabIndex="1" Width="210" HorizontalAlignment="Right" />
+                <TextBlock x:Name="lblWeekDays" Text="Jour :" Width="40" HorizontalAlignment="Left" VerticalAlignment="Center" FontFamily="Arial"/>
+                <ComboBox x:Name="cbxWeekDays" DockPanel.Dock="Right" TabIndex="7" Height="20" Width="210" HorizontalAlignment="Right" IsEditable="True" IsReadOnly="True"/>
             </DockPanel>
             <!-- projet -->
             <DockPanel Margin="0,0,0,10" VerticalAlignment="Stretch">
@@ -50,25 +52,37 @@
         </StackPanel>
 
         <!-- boutons -->
-        <WrapPanel Grid.Column="1" Grid.Row="1" Margin="10,10,10,10">
-            <Button x:Name="btnAdd" Content="Ajouter" Width="170" Height="30" Margin="0,0,0,10" TabIndex="4" />
+        <WrapPanel Grid.Column="1" Grid.Row="1" Margin="10,10,10,10" Grid.ColumnSpan="2">
+            <Button x:Name="btnAdd" Content="Ajouter" Width="170" Height="30" Margin="0,0,0,10" TabIndex="4" Click="btnAddClick" />
             <Button x:Name="btnModify" Content="Modifier" Width="170" Height="30" TabIndex="5" />
             <Button x:Name="btnDelete" Content="Supprimer" Width="170" Height="30" Margin="0,10,0,0" TabIndex="5" />
         </WrapPanel>
 
-        <Button x:Name="btnQuit" Content="Terminer" Width="170" Height="30" Grid.Column="2" Grid.Row="1" Margin="0,0,15,20" TabIndex="5" VerticalAlignment="Bottom" HorizontalAlignment="Right" Click="btnQuit_Click" />
+        <Button x:Name="btnQuit" Content="Terminer" Width="170" Height="30" Grid.Column="3" Grid.Row="1" Margin="0,0,15,20" TabIndex="5" VerticalAlignment="Bottom" HorizontalAlignment="Right" Click="btnQuit_Click" />
+        <!-- Dates de la semaine -->
+        <StackPanel  Orientation ="Horizontal" Grid.Row="2"  Grid.ColumnSpan="4" Margin="10,0,0,0" HorizontalAlignment="Left" VerticalAlignment="Center" Height="40" Width="980" >
+            <DatePicker x:Name="txtDay1Date" Height="30" Margin="0,5,0,5" Width="138" SelectedDateChanged="selectMondayDate" />
+            <TextBox x:Name="txtDay2Date" HorizontalAlignment="Left" Height="30" Margin="0,5,0,5" TextWrapping="Wrap" Text="TextBox" VerticalAlignment="Top" Width="135" />
+            <TextBox x:Name="txtDay3Date" HorizontalAlignment="Left" Height="30" Margin="0,5,0,5" TextWrapping="Wrap" Text="TextBox" VerticalAlignment="Top" Width="137" />
+            <TextBox x:Name="txtDay4Date" HorizontalAlignment="Left" Height="30" Margin="0,5,0,5" TextWrapping="Wrap" Text="TextBox" VerticalAlignment="Top" Width="135" />
+            <TextBox x:Name="txtDay5Date" HorizontalAlignment="Left" Height="30" Margin="0,5,0,5" TextWrapping="Wrap" Text="TextBox" VerticalAlignment="Top" Width="135" />
+            <TextBox x:Name="txtWeekend1Date" HorizontalAlignment="Left" Height="30" Margin="0,5,0,5" TextWrapping="Wrap" Text="TextBox" VerticalAlignment="Top" Width="135" />
+            <TextBox x:Name="txtWeekend2Date" HorizontalAlignment="Left" Height="30" Margin="0,5,0,5" TextWrapping="Wrap" Text="TextBox" VerticalAlignment="Top" Width="135" />
+
+        </StackPanel>
 
         <!-- liste des jours avec temps et projets -->
-        <ListView x:Name="listViewDays" Grid.Row="3" Grid.ColumnSpan="3" Margin="10,10,10,10" >
+        <ListView x:Name="listViewDays" Grid.Row="3" Grid.ColumnSpan="4" Margin="10,0,10,10" >
             <ListView.View>
+
                 <GridView x:Name="grdDays">
-                    <GridViewColumn Header="Lundi" Width="100" />
-                    <GridViewColumn Header="Mardi" Width="100" />
-                    <GridViewColumn Header="Mercredi" Width="100" />
-                    <GridViewColumn Header="Jeudi" Width="100" />
-                    <GridViewColumn Header="Vendredi" Width="100" />
-                    <GridViewColumn Header="Samedi" Width="100" />
-                    <GridViewColumn Header="Dimanche" Width="100" />
+                    <GridViewColumn Header="Lundi" Width="135" />
+                    <GridViewColumn Header="Mardi" Width="135" />
+                    <GridViewColumn Header="Mercredi" Width="135" />
+                    <GridViewColumn Header="Jeudi" Width="135" />
+                    <GridViewColumn Header="Vendredi" Width="135" />
+                    <GridViewColumn Header="Samedi" Width="135" />
+                    <GridViewColumn Header="Dimanche" Width="135" />
                 </GridView>
             </ListView.View>
         </ListView>
