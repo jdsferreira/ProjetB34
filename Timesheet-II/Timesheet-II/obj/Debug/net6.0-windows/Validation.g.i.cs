@@ -101,7 +101,7 @@ namespace Timesheet_II {
                 return;
             }
             _contentLoaded = true;
-            System.Uri resourceLocater = new System.Uri("/Timesheet-II;component/validation.xaml", System.UriKind.Relative);
+            System.Uri resourceLocater = new System.Uri("/Timesheet-II;V1.0.0.0;component/validation.xaml", System.UriKind.Relative);
             
             #line 1 "..\..\..\Validation.xaml"
             System.Windows.Application.LoadComponent(this, resourceLocater);
