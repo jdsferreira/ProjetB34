@@ -1,20 +1,20 @@
 {
   "format": 1,
   "restore": {
-    "C:\\SAUVEGARDE\\Sprint2\\Timesheet-II\\Timesheet-II\\Timesheet-II.csproj": {}
+    "C:\\Users\\phili\\Documents\\GitHub\\ProjetB34\\Timesheet-II\\Timesheet-II\\Timesheet-II.csproj": {}
   },
   "projects": {
-    "C:\\SAUVEGARDE\\Sprint2\\Timesheet-II\\Timesheet-II\\Timesheet-II.csproj": {
+    "C:\\Users\\phili\\Documents\\GitHub\\ProjetB34\\Timesheet-II\\Timesheet-II\\Timesheet-II.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\SAUVEGARDE\\Sprint2\\Timesheet-II\\Timesheet-II\\Timesheet-II.csproj",
+        "projectUniqueName": "C:\\Users\\phili\\Documents\\GitHub\\ProjetB34\\Timesheet-II\\Timesheet-II\\Timesheet-II.csproj",
         "projectName": "Timesheet-II",
-        "projectPath": "C:\\SAUVEGARDE\\Sprint2\\Timesheet-II\\Timesheet-II\\Timesheet-II.csproj",
-        "packagesPath": "C:\\Users\\jdsfe\\.nuget\\packages\\",
-        "outputPath": "C:\\SAUVEGARDE\\Sprint2\\Timesheet-II\\Timesheet-II\\obj\\",
+        "projectPath": "C:\\Users\\phili\\Documents\\GitHub\\ProjetB34\\Timesheet-II\\Timesheet-II\\Timesheet-II.csproj",
+        "packagesPath": "C:\\Users\\phili\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\phili\\Documents\\GitHub\\ProjetB34\\Timesheet-II\\Timesheet-II\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
-          "C:\\Users\\jdsfe\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Users\\phili\\AppData\\Roaming\\NuGet\\NuGet.Config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
         "originalTargetFrameworks": [

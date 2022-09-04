@@ -11,6 +11,7 @@ using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
+using Timesheet_II.Model;
 
 namespace Timesheet_II
 {
@@ -24,12 +25,20 @@ namespace Timesheet_II
             InitializeComponent();
         }
 
+        public static Employee employee = new Employee();
+        public static Employee[] ListOfEmployees = new Employee[1];
+
         private void btnLogin_Click(object sender, RoutedEventArgs e)
         {
-            if (txtBxEmployeeId.Text == "admin" && psswrdBx.Password == "admin" && rbtEmployee.IsChecked ==true)
-            {
+            if (txtBxEmployeeId.Text == "345" && psswrdBx.Password == "admin" && rbtEmployee.IsChecked ==true)
+            {                                               
+                int employeeId= Int32.Parse(txtBxEmployeeId.Text);
+                Employee employee = new Employee(employeeId);
+                ListOfEmployees[0] = employee;
+
                 Punchcard punchcard = new Punchcard();
                 this.Visibility = Visibility.Hidden;
+
                 punchcard.Show();
             }
             else if(txtBxEmployeeId.Text == "admin" && psswrdBx.Password == "admin" && rbtManager.IsChecked == true)

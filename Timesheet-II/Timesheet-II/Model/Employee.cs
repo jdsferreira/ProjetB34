@@ -18,6 +18,12 @@ namespace Timesheet_II.Model
         private int employeeID;
         private EmployeeType employeeType;
         private TimeCard timeCard;
+
+        public Employee()
+        {
+
+        }
+
         public Employee(int employeeID, TimeCard timeCard) : this(employeeID)
         {
             this.timeCard = timeCard;
