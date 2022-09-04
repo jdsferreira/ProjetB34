@@ -147,7 +147,52 @@ namespace Timesheet_II
 
         private void btnModify_Click(object sender, RoutedEventArgs e)
         {
-        // Philippe : En cours de réflexion
+            Project project = new Project
+            {
+                ProjectId = int.Parse(txtProject.Text),
+            };
+
+            if (cbxWeekDays.Text == "Lundi")
+            {
+                modifierDuration(project);
+            }
+            else if (cbxWeekDays.Text == "Mardi")
+            {
+                modifierDuration(project);
+            }
+            else if (cbxWeekDays.Text == "Mercredi")
+            {
+                modifierDuration(project);
+            }
+            else if (cbxWeekDays.Text == "Jeudi")
+            {
+                modifierDuration(project);
+            }
+            else if (cbxWeekDays.Text == "Vendredi")
+            {
+                modifierDuration(project);
+            }
+            else if (cbxWeekDays.Text == "Samedi")
+            {
+                modifierDuration(project);
+            }
+            else if (cbxWeekDays.Text == "Dimanche")
+            {
+                modifierDuration(project);
+            }
+        }
+
+        private void modifierDuration(Project project)
+        {
+            // Hypothèse : Il n'y a pas une infinité de projets, mais quelques-unes et ils ont leur code préétabli
+            if (txtProject.Text == "900")
+            {
+                project.Duration = int.Parse(txtDuration.Text);
+            }
+            if (txtProject.Text == "1100")
+            {
+                project.Duration = int.Parse(txtDuration.Text);
+            }
         }
 
         private void btnDelete_Click(object sender, RoutedEventArgs e)
