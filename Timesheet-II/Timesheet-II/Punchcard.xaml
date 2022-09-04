@@ -72,20 +72,15 @@
         </StackPanel>
 
         <!-- liste des jours avec temps et projets -->
-        <ListView x:Name="listViewDays" Grid.Row="3" Grid.ColumnSpan="4" Margin="10,0,10,10" >
-            <ListView.View>
+        <StackPanel  Orientation ="Horizontal" Grid.Row="3"  Grid.ColumnSpan="4" Margin="12,0,0,0" HorizontalAlignment="Left" VerticalAlignment="Top" Height="318" Width="980" >
+            <TextBlock x:Name="txtLundi" Height="313" Margin="0,5,0,5" TextWrapping="Wrap" Text="Lundi" VerticalAlignment="Top" Width="135" />
+            <TextBlock x:Name="txtMardi" Height="313" Margin="0,5,0,5" TextWrapping="Wrap" Text="Mardi" VerticalAlignment="Top" Width="137" />
+            <TextBlock x:Name="txtMercredi" Height="313" Margin="0,5,0,5" TextWrapping="Wrap" Text="Mercredi" VerticalAlignment="Top" Width="135" />
+            <TextBlock x:Name="txtJeudi" Height="312" Margin="0,5,0,5" TextWrapping="Wrap" Text="Jeudi" VerticalAlignment="Top" Width="135" />
+            <TextBlock x:Name="txtVendredi" Height="311" Margin="0,5,0,5" TextWrapping="Wrap" Text="Vendredi" VerticalAlignment="Top" Width="135" />
+            <TextBlock x:Name="txtSamedi" Height="313" Margin="0,5,0,5" TextWrapping="Wrap" Text="Samedi" VerticalAlignment="Top" Width="135" />
+            <TextBlock x:Name="txtDimanche" Height="313" Margin="0,5,0,5" TextWrapping="Wrap" Text="Dimanche" VerticalAlignment="Top" Width="135" />
 
-                <GridView x:Name="grdDays">
-                    <GridViewColumn Header="Lundi" Width="135" />
-                    <GridViewColumn Header="Mardi" Width="135" />
-                    <GridViewColumn Header="Mercredi" Width="135" />
-                    <GridViewColumn Header="Jeudi" Width="135" />
-                    <GridViewColumn Header="Vendredi" Width="135" />
-                    <GridViewColumn Header="Samedi" Width="135" />
-                    <GridViewColumn Header="Dimanche" Width="135" />
-                </GridView>
-            </ListView.View>
-        </ListView>
-
+        </StackPanel>
     </Grid>
 </Window>
