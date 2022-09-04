@@ -20,26 +20,34 @@ namespace Timesheet_II
     /// </summary>
     public partial class Login : Window
     {
+
+        public static string currentEmployeeId = "";
         public Login()
         {
             InitializeComponent();
         }
 
-        public static Employee[] ListOfEmployees = new Employee[1];
+        
 
         private void btnLogin_Click(object sender, RoutedEventArgs e)
         {
-            if (txtBxEmployeeId.Text == "345" && psswrdBx.Password == "admin" && rbtEmployee.IsChecked ==true)
-            {                                               
-                int employeeId= Int32.Parse(txtBxEmployeeId.Text);
-                Employee employee = new Employee(employeeId);
-                ListOfEmployees[0] = employee;
+            if (psswrdBx.Password == "admin" && rbtEmployee.IsChecked == true)
+                try
+                {
+                    Employee employee = new Employee(int.Parse(txtBxEmployeeId.Text));
 
-                Punchcard punchcard = new Punchcard();
-                this.Visibility = Visibility.Hidden;
+                    Punchcard punchcard = new Punchcard();
+                    this.Visibility = Visibility.Hidden;
+                    currentEmployeeId = employee.getEmployeeId().ToString();
 
-                punchcard.Show();
-            }
+                    punchcard.Show();
+                }
+                catch (System.FormatException)
+                {
+                    MessageBox.Show("Code non valide");
+                    txtBxEmployeeId.Clear();
+                    psswrdBx.Clear();
+                }
             else if(txtBxEmployeeId.Text == "admin" && psswrdBx.Password == "admin" && rbtManager.IsChecked == true)
             {
                 Validation validation = new Validation();

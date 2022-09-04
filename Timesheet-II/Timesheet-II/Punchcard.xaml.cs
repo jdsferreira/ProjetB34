@@ -37,6 +37,24 @@ namespace Timesheet_II
             InitializeComponent();
         }
 
+        private void WindowLoaded(object sender, RoutedEventArgs e)
+        {
+
+            txtId.Text = Login.currentEmployeeId;
+
+            List<string> weekDays = new List<string> {"Lundi",
+                                                      "Mardi",
+                                                      "Mercredi",
+                                                      "Jeudi",
+                                                      "Vendredi",
+                                                      "Samedi",
+                                                      "Dimanche"};
+
+            cbxWeekDays.ItemsSource = weekDays;
+
+
+        }
+
         private void btnQuit_Click(object sender, RoutedEventArgs e)
         {
             this.Close();
@@ -88,24 +106,7 @@ namespace Timesheet_II
             holidays.Add(new DateTime(currentTime.Year, 12, 26));
         }
 
-        private void WindowLoaded(object sender, RoutedEventArgs e)
-        {
-
-            int employeeNumber = Login.ListOfEmployees[0].getEmployeeId();
-            txtId.Text = employeeNumber.ToString();
-
-            List<string> weekDays = new List<string> {"Lundi",
-                                                      "Mardi",
-                                                      "Mercredi",
-                                                      "Jeudi",
-                                                      "Vendredi",
-                                                      "Samedi",
-                                                      "Dimanche"};
-
-            cbxWeekDays.ItemsSource = weekDays;
-            
-
-        }
+        
 
         private void btnAddClick(object sender, RoutedEventArgs e)
         {

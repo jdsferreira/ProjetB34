@@ -12,7 +12,7 @@
     <Grid >
         <!-- identification de l'employé -->
         <Label x:Name="lblEmployeeId" Content="Employé ID" HorizontalAlignment="Left" Height="20" Margin="43,58,0,0" VerticalAlignment="Top" Width="73" FontWeight="Bold" FontFamily="Arial" FontSize="10" />
-        <TextBox x:Name="txtBxEmployeeId" HorizontalAlignment="Center" Height="20" Margin="0,78,0,0" TextWrapping="NoWrap" Text="345" VerticalAlignment="Top" Width="210" FontFamily="Arial" FontSize="10" VerticalContentAlignment="Center" TabIndex="1"/>
+        <TextBox x:Name="txtBxEmployeeId" HorizontalAlignment="Center" Height="20" Margin="0,78,0,0" TextWrapping="NoWrap"  VerticalAlignment="Top" Width="210" FontFamily="Arial" FontSize="10" VerticalContentAlignment="Center" TabIndex="1"/>
         <Label x:Name="lblPassword" Content="Mot de passe" HorizontalAlignment="Left" Height="20" Margin="43,106,0,0" VerticalAlignment="Top" Width="73" FontWeight="Bold" FontFamily="Arial" FontSize="10" />
         <PasswordBox x:Name="psswrdBx" HorizontalAlignment="Center" Height="20" Margin="0,126,0,0" VerticalAlignment="Top" Width="210" FontFamily="Arial" FontSize="10"  RenderTransformOrigin="0.509,-1.242" VerticalContentAlignment="Center" TabIndex="2" Password="admin"/>
 
