@@ -91,11 +91,8 @@ namespace Timesheet_II
         private void WindowLoaded(object sender, RoutedEventArgs e)
         {
 
-            int number = Login.ListOfEmployees[0].getEmployeeId();
-            txtId.Text = number.ToString();
-
-            //Employee employee = new Employee();
-            //int number = employee.getEmployeeId();
+            int employeeNumber = Login.ListOfEmployees[0].getEmployeeId();
+            txtId.Text = employeeNumber.ToString();
 
             List<string> weekDays = new List<string> {"Lundi",
                                                       "Mardi",

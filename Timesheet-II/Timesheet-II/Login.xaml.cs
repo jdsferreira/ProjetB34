@@ -25,7 +25,6 @@ namespace Timesheet_II
             InitializeComponent();
         }
 
-        public static Employee employee = new Employee();
         public static Employee[] ListOfEmployees = new Employee[1];
 
         private void btnLogin_Click(object sender, RoutedEventArgs e)
