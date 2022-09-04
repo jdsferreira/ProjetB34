@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.3.32825.248
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Timesheet_Json", "Timesheet_Json\Timesheet_Json.csproj", "{87F5C83D-6C33-4F6B-95DE-5108A5059C3D}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{87F5C83D-6C33-4F6B-95DE-5108A5059C3D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{87F5C83D-6C33-4F6B-95DE-5108A5059C3D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{87F5C83D-6C33-4F6B-95DE-5108A5059C3D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{87F5C83D-6C33-4F6B-95DE-5108A5059C3D}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {E7FC0950-A0B4-4A92-9FAC-E6757407CE6A}
+	EndGlobalSection
+EndGlobal
