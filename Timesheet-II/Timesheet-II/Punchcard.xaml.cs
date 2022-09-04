@@ -145,6 +145,46 @@ namespace Timesheet_II
 
         }
 
+        private void btnModify_Click(object sender, RoutedEventArgs e)
+        {
+        // Philippe : En cours de réflexion
+        }
 
+        private void btnDelete_Click(object sender, RoutedEventArgs e)
+        {
+            Project project = new Project
+            {
+                ProjectId = int.Parse(txtProject.Text),
+                Duration = int.Parse(txtDuration.Text)
+            };
+            if (cbxWeekDays.Text == "Lundi")
+            {
+                day1.Remove(project);
+            }
+            else if (cbxWeekDays.Text == "Mardi")
+            {
+                day2.Remove(project);
+            }
+            else if (cbxWeekDays.Text == "Mercredi")
+            {
+                day3.Remove(project);
+            }
+            else if (cbxWeekDays.Text == "Jeudi")
+            {
+                day4.Remove(project);
+            }
+            else if (cbxWeekDays.Text == "Vendredi")
+            {
+                day5.Remove(project);
+            }
+            else if (cbxWeekDays.Text == "Samedi")
+            {
+                weekend1.Remove(project);
+            }
+            else if (cbxWeekDays.Text == "Dimanche")
+            {
+                weekend2.Remove(project);
+            }
+        }
     }
 }
