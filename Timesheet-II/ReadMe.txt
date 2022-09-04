@@ -16,6 +16,8 @@ Main : vide --> se load. Il faut trouver la bonne architecture
 
 Login.xaml
 	- page de connexion
+	- nom d'utilisateur des employés: son Id. Mot de passe: admin
+	- nom d'utilisateur des responsables: admin. Mot de passe: admin
 
 Punchcard.xaml
 	- feuille de temps pour saisie par les employés
