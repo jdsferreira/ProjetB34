@@ -32,15 +32,26 @@ namespace Timesheet_II
         private void btnLogin_Click(object sender, RoutedEventArgs e)
         {
             if (psswrdBx.Password == "admin" && rbtEmployee.IsChecked == true)
+            {
                 try
                 {
-                    Employee employee = new Employee(int.Parse(txtBxEmployeeId.Text));
+                    if ((int.Parse(txtBxEmployeeId.Text)) > 0)
+                    {
+                        Employee employee = new Employee(int.Parse(txtBxEmployeeId.Text));
 
-                    Punchcard punchcard = new Punchcard();
-                    this.Visibility = Visibility.Hidden;
-                    currentEmployeeId = employee.getEmployeeId().ToString();
+                        Punchcard punchcard = new Punchcard();
+                        this.Visibility = Visibility.Hidden;
+                        currentEmployeeId = employee.getEmployeeId().ToString();
 
-                    punchcard.Show();
+                        punchcard.Show();
+                    }
+                    else
+                    {
+                        MessageBox.Show("Code non valide");
+                        txtBxEmployeeId.Clear();
+                        psswrdBx.Clear();
+                    }
+
                 }
                 catch (System.FormatException)
                 {
@@ -48,6 +59,7 @@ namespace Timesheet_II
                     txtBxEmployeeId.Clear();
                     psswrdBx.Clear();
                 }
+            }
             else if(txtBxEmployeeId.Text == "admin" && psswrdBx.Password == "admin" && rbtManager.IsChecked == true)
             {
                 Validation validation = new Validation();

@@ -20,18 +20,20 @@ namespace Timesheet_II
     /// Logique d'interaction pour Punchcard.xaml
     /// </summary>
 
-    
+
     public partial class Punchcard : Window
     {
         const int NB_DAYS_WEEK = 7;
-       
-        static List<Project> day1 = new List<Project>();
-        static List<Project> day2 = new List<Project>();
-        static List<Project> day3 = new List<Project>();
-        static List<Project> day4 = new List<Project>();
-        static List<Project> day5 = new List<Project>();
-        static List<Project> weekend1 = new List<Project>();
-        static List<Project> weekend2 = new List<Project>();
+        /* Ce sera remplacé par le TimeCard TODO faire l'implantation des listViews vers le TimeCard
+          static List<Project> day1 = new List<Project>();
+          static List<Project> day2 = new List<Project>();
+          static List<Project> day3 = new List<Project>();
+          static List<Project> day4 = new List<Project>();
+          static List<Project> day5 = new List<Project>();
+          static List<Project> weekend1 = new List<Project>();
+          static List<Project> weekend2 = new List<Project>();
+        */
+
         public Punchcard()
         {
             InitializeComponent();
@@ -54,19 +56,19 @@ namespace Timesheet_II
 
 
         }
-
-        private void btnQuit_Click(object sender, RoutedEventArgs e)
+        private void btnQuitClick(object sender, RoutedEventArgs e)
         {
             this.Close();
             Login login = new Login();
             login.ShowDialog();
+
         }
 
         private void selectMondayDate(object sender, SelectionChangedEventArgs e)
         {
             List<DateTime> daysOfWeek = new List<DateTime>();
-            
-       
+
+
             if (txtDay1Date.SelectedDate.Value.Date.DayOfWeek.ToString() == "Monday")
             {
                 daysOfWeek.Add(txtDay1Date.SelectedDate.Value.Date);
@@ -106,131 +108,167 @@ namespace Timesheet_II
             holidays.Add(new DateTime(currentTime.Year, 12, 26));
         }
 
-        
 
         private void btnAddClick(object sender, RoutedEventArgs e)
         {
-            Project project = new Project
-            {
-                ProjectId = int.Parse(txtProject.Text),
-                Duration = int.Parse(txtDuration.Text)
-            };
-            if(cbxWeekDays.Text == "Lundi")
-            {
-                day1.Add(project);
-            }
-            else if (cbxWeekDays.Text == "Mardi")
-            {
-                day2.Add(project);
-            }
-            else if (cbxWeekDays.Text == "Mercredi")
-            {
-                day3.Add(project);
-            }
-            else if (cbxWeekDays.Text == "Jeudi")
-            {
-                day4.Add(project);
-            }
-            else if (cbxWeekDays.Text == "Vendredi")
-            {
-                day5.Add(project);
-            }
-            else if (cbxWeekDays.Text == "Samedi")
-            {
-                weekend1.Add(project);
-            }
-            else if (cbxWeekDays.Text == "Dimanche")
-            {
-                weekend2.Add(project);
-            }
-
-        }
-
-        private void btnModify_Click(object sender, RoutedEventArgs e)
-        {
-            Project project = new Project
-            {
-                ProjectId = int.Parse(txtProject.Text),
-            };
 
             if (cbxWeekDays.Text == "Lundi")
             {
-                modifierDuration(project);
+                try
+                {
+                    if ((int.Parse(txtProject.Text) > 0 && (int.Parse(txtDuration.Text)) > 0))
+                    {
+                        lstDay1.Items.Add(new Project { ProjectId = int.Parse(txtProject.Text), Duration = int.Parse(txtDuration.Text) });
+                    }
+                    else
+                    {
+                        MessageBox.Show("Projet ou duration non valides");
+                        txtProject.Clear();
+                        txtDuration.Clear();
+                    }
+                }
+                catch (System.FormatException)
+                {
+                    MessageBox.Show("Projet ou duration non valides");
+                    txtProject.Clear();
+                    txtDuration.Clear();
+                }
+
             }
             else if (cbxWeekDays.Text == "Mardi")
             {
-                modifierDuration(project);
+                try
+                {
+                    if ((int.Parse(txtProject.Text) > 0 && (int.Parse(txtDuration.Text)) > 0))
+                    {
+                        lstDay2.Items.Add(new Project { ProjectId = int.Parse(txtProject.Text), Duration = int.Parse(txtDuration.Text) });
+                    }
+                    else
+                    {
+                        MessageBox.Show("Projet ou duration non valides");
+                        txtProject.Clear();
+                        txtDuration.Clear();
+                    }
+                }
+                catch (System.FormatException)
+                {
+                    MessageBox.Show("Projet ou duration non valides");
+                    txtProject.Clear();
+                    txtDuration.Clear();
+                }
             }
             else if (cbxWeekDays.Text == "Mercredi")
             {
-                modifierDuration(project);
+                try
+                {
+                    if ((int.Parse(txtProject.Text) > 0 && (int.Parse(txtDuration.Text)) > 0))
+                    {
+                        lstDay3.Items.Add(new Project { ProjectId = int.Parse(txtProject.Text), Duration = int.Parse(txtDuration.Text) });
+                    }
+                    else
+                    {
+                        MessageBox.Show("Projet ou duration non valides");
+                        txtProject.Clear();
+                        txtDuration.Clear();
+                    }
+                }
+                catch (System.FormatException)
+                {
+                    MessageBox.Show("Projet ou duration non valides");
+                    txtProject.Clear();
+                    txtDuration.Clear();
+                }
             }
             else if (cbxWeekDays.Text == "Jeudi")
             {
-                modifierDuration(project);
+                try
+                {
+                    if ((int.Parse(txtProject.Text) > 0 && (int.Parse(txtDuration.Text)) > 0))
+                    {
+                        lstDay4.Items.Add(new Project { ProjectId = int.Parse(txtProject.Text), Duration = int.Parse(txtDuration.Text) });
+                    }
+                    else
+                    {
+                        MessageBox.Show("Projet ou duration non valides");
+                        txtProject.Clear();
+                        txtDuration.Clear();
+                    }
+                }
+                catch (System.FormatException)
+                {
+                    MessageBox.Show("Projet ou duration non valides");
+                    txtProject.Clear();
+                    txtDuration.Clear();
+                }
             }
             else if (cbxWeekDays.Text == "Vendredi")
             {
-                modifierDuration(project);
+                try
+                {
+                    if ((int.Parse(txtProject.Text) > 0 && (int.Parse(txtDuration.Text)) > 0))
+                    {
+                        lstDay5.Items.Add(new Project { ProjectId = int.Parse(txtProject.Text), Duration = int.Parse(txtDuration.Text) });
+                    }
+                    else
+                    {
+                        MessageBox.Show("Projet ou duration non valides");
+                        txtProject.Clear();
+                        txtDuration.Clear();
+                    }
+                }
+                catch (System.FormatException)
+                {
+                    MessageBox.Show("Projet ou duration non valides");
+                    txtProject.Clear();
+                    txtDuration.Clear();
+                }
             }
             else if (cbxWeekDays.Text == "Samedi")
             {
-                modifierDuration(project);
+                try
+                {
+                    if ((int.Parse(txtProject.Text) > 0 && (int.Parse(txtDuration.Text)) > 0))
+                    {
+                        lstWeekend1.Items.Add(new Project { ProjectId = int.Parse(txtProject.Text), Duration = int.Parse(txtDuration.Text) });
+                    }
+                    else
+                    {
+                        MessageBox.Show("Projet ou duration non valides");
+                        txtProject.Clear();
+                        txtDuration.Clear();
+                    }
+                }
+                catch (System.FormatException)
+                {
+                    MessageBox.Show("Projet ou duration non valides");
+                    txtProject.Clear();
+                    txtDuration.Clear();
+                }
             }
             else if (cbxWeekDays.Text == "Dimanche")
             {
-                modifierDuration(project);
+                try
+                {
+                    if ((int.Parse(txtProject.Text) > 0 && (int.Parse(txtDuration.Text)) > 0))
+                    {
+                        lstWeekend2.Items.Add(new Project { ProjectId = int.Parse(txtProject.Text), Duration = int.Parse(txtDuration.Text) });
+                    }
+                    else
+                    {
+                        MessageBox.Show("Projet ou duration non valides");
+                        txtProject.Clear();
+                        txtDuration.Clear();
+                    }
+                }
+                catch (System.FormatException)
+                {
+                    MessageBox.Show("Projet ou duration non valides");
+                    txtProject.Clear();
+                    txtDuration.Clear();
+                }
             }
+
         }
 
-        private void modifierDuration(Project project)
-        {
-            // Hypothèse : Il n'y a pas une infinité de projets, mais quelques-unes et ils ont leur code préétabli
-            if (txtProject.Text == "900")
-            {
-                project.Duration = int.Parse(txtDuration.Text);
-            }
-            if (txtProject.Text == "1100")
-            {
-                project.Duration = int.Parse(txtDuration.Text);
-            }
-        }
-
-        private void btnDelete_Click(object sender, RoutedEventArgs e)
-        {
-            Project project = new Project
-            {
-                ProjectId = int.Parse(txtProject.Text),
-                Duration = int.Parse(txtDuration.Text)
-            };
-            if (cbxWeekDays.Text == "Lundi")
-            {
-                day1.Remove(project);
-            }
-            else if (cbxWeekDays.Text == "Mardi")
-            {
-                day2.Remove(project);
-            }
-            else if (cbxWeekDays.Text == "Mercredi")
-            {
-                day3.Remove(project);
-            }
-            else if (cbxWeekDays.Text == "Jeudi")
-            {
-                day4.Remove(project);
-            }
-            else if (cbxWeekDays.Text == "Vendredi")
-            {
-                day5.Remove(project);
-            }
-            else if (cbxWeekDays.Text == "Samedi")
-            {
-                weekend1.Remove(project);
-            }
-            else if (cbxWeekDays.Text == "Dimanche")
-            {
-                weekend2.Remove(project);
-            }
-        }
     }
 }
