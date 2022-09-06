@@ -165,5 +165,81 @@ namespace Timesheet_II
 
         }
 
+        void showProject(Project p)
+        {
+            txtProject.Text = p.ProjectId.ToString();
+            txtDuration.Text = p.Duration.ToString();
+
+        }
+
+        private void lstDay1_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            var selectedItem = lstDay1.SelectedItem as Project;
+
+            if (selectedItem != null)
+            {
+                showProject(selectedItem);
+            }
+        }
+
+        private void lstDay2_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            var selectedItem = lstDay2.SelectedItem as Project;
+
+            if (selectedItem != null)
+            {
+                showProject(selectedItem);
+            }
+        }
+
+        private void lstDay3_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            var selectedItem = lstDay3.SelectedItem as Project;
+
+            if (selectedItem != null)
+            {
+                showProject(selectedItem);
+            }
+        }
+
+        private void lstDay4_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            var selectedItem = lstDay4.SelectedItem as Project;
+
+            if (selectedItem != null)
+            {
+                showProject(selectedItem);
+            }
+        }
+
+        private void lstDay5_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            var selectedItem = lstDay5.SelectedItem as Project;
+
+            if (selectedItem != null)
+            {
+                showProject(selectedItem);
+            }
+        }
+
+        private void lstWeekend1_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            var selectedItem = lstWeekend1.SelectedItem as Project;
+
+            if (selectedItem != null)
+            {
+                showProject(selectedItem);
+            }
+        }
+
+        private void lstWeekend2_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            var selectedItem = lstWeekend2.SelectedItem as Project;
+
+            if (selectedItem != null)
+            {
+                showProject(selectedItem);
+            }
+        }
     }
 }
