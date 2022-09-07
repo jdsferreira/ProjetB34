@@ -311,5 +311,83 @@ namespace Timesheet_II
                 txtDuration.Clear();
             }
         }
+
+        private void btnModify_Click(object sender, RoutedEventArgs e)
+        {
+            var selectedItem1 = lstDay1.SelectedItem as Project;
+            var selectedItem2 = lstDay2.SelectedItem as Project;
+            var selectedItem3 = lstDay3.SelectedItem as Project;
+            var selectedItem4 = lstDay4.SelectedItem as Project;
+            var selectedItem5 = lstDay5.SelectedItem as Project;
+            var selectedItem6 = lstWeekend1.SelectedItem as Project;
+            var selectedItem7 = lstWeekend2.SelectedItem as Project;
+
+            try
+            {
+                if ((int.Parse(txtProject.Text) > 0 && (int.Parse(txtDuration.Text)) > 0))
+                {
+                    if (cbxWeekDays.Text == "Lundi" && selectedItem1 != null)
+                    {
+                        selectedItem1.ProjectId = int.Parse(txtProject.Text);
+                        selectedItem1.Duration = int.Parse(txtDuration.Text);
+                        lstDay1.Items.Refresh();
+                    }
+                    else if (cbxWeekDays.Text == "Mardi" && selectedItem2 != null)
+                    {
+                        selectedItem2.ProjectId = int.Parse(txtProject.Text);
+                        selectedItem2.Duration = int.Parse(txtDuration.Text);
+                        lstDay2.Items.Refresh();
+                    }
+                    else if (cbxWeekDays.Text == "Mercredi" && selectedItem3 != null)
+                    {
+                        selectedItem3.ProjectId = int.Parse(txtProject.Text);
+                        selectedItem3.Duration = int.Parse(txtDuration.Text);
+                        lstDay3.Items.Refresh();
+                    }
+                    else if (cbxWeekDays.Text == "Jeudi" && selectedItem4 != null)
+                    {
+                        selectedItem4.ProjectId = int.Parse(txtProject.Text);
+                        selectedItem4.Duration = int.Parse(txtDuration.Text);
+                        lstDay4.Items.Refresh();
+                    }
+                    else if (cbxWeekDays.Text == "Vendredi" && selectedItem5 != null)
+                    {
+                        selectedItem5.ProjectId = int.Parse(txtProject.Text);
+                        selectedItem5.Duration = int.Parse(txtDuration.Text);
+                        lstDay5.Items.Refresh();
+                    }
+                    else if (cbxWeekDays.Text == "Samedi" && selectedItem6 != null)
+                    {
+                        selectedItem6.ProjectId = int.Parse(txtProject.Text);
+                        selectedItem6.Duration = int.Parse(txtDuration.Text);
+                        lstWeekend1.Items.Refresh();
+                    }
+                    else if (cbxWeekDays.Text == "Dimanche" && selectedItem7 != null)
+                    {
+                        selectedItem7.ProjectId = int.Parse(txtProject.Text);
+                        selectedItem7.Duration = int.Parse(txtDuration.Text);
+                        lstWeekend2.Items.Refresh();
+                    }
+                    else
+                    {
+                        MessageBox.Show("Veuillez cliquer sur un projet pour le sélectionner");
+                        txtProject.Clear();
+                        txtDuration.Clear();
+                    }
+                }
+                else
+                {
+                    MessageBox.Show("Projet ou duration non valides");
+                    txtProject.Clear();
+                    txtDuration.Clear();
+                }
+            }
+            catch (System.FormatException)
+            {
+                MessageBox.Show("Projet ou duration non valides");
+                txtProject.Clear();
+                txtDuration.Clear();
+            }
+        }
     }
 }
