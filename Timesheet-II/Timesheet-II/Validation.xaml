@@ -5,45 +5,122 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:Timesheet_II"
         mc:Ignorable="d"
-        Title="Validation" Height="450" Width="800"
+        Title="Validation" Height="650" Width="1000"
         WindowStartupLocation="CenterScreen">
     
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="80" />
             <RowDefinition Height="20" />
+            <RowDefinition Height="20"/>
+            <RowDefinition />
             <RowDefinition />
         </Grid.RowDefinitions>
 
         <Grid.ColumnDefinitions>
-            <ColumnDefinition />
-            <ColumnDefinition Width="287" />
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="*" />
         </Grid.ColumnDefinitions>
 
         <!-- recherhce de l'employé -->
-        <StackPanel >
+        <StackPanel Grid.ColumnSpan="3">
             <DockPanel Margin="10,10,0,0" VerticalAlignment="Stretch">
                 <Label x:Name="lblEmployeeId" Content="ID de d'employé : " Width="100" VerticalContentAlignment="Center" FontFamily="Arial" FontWeight="Bold"/>
                 <TextBox x:Name="txtId" HorizontalAlignment="Left" VerticalAlignment="Center" 
 	                                    VerticalContentAlignment="Center" FontFamily="Arial" MaxLines="1" 
 	                                    Text="entrer le # de l'employé" TabIndex="1" />
             </DockPanel>
-            <Button x:Name="btnFind" Content="Trouver" Width="120" Height="30" Margin="110,5,10,0" TabIndex="2" HorizontalAlignment="Left" />
+            <Button x:Name="btnFind" Content="Trouver" Width="120" Height="30" Margin="110,5,10,0" TabIndex="2" HorizontalAlignment="Left" Click="btnFind_Click" />
         </StackPanel>
         
         <!-- boutons de validation -->
-        <WrapPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center" >
-            <Button x:Name="btnValidate" Content="Valider" Grid.Column="1" Width="120" Height="30" Margin="0,0,10,0" TabIndex="3" />
-            <Button x:Name="btnReject" Content="Rejeter" Grid.Column="1" Width="120" Height="30" Margin="0,10,0,10" TabIndex="4" />
+        <WrapPanel Grid.Column="6" Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center" >
+            <Button x:Name="btnValidate" Content="Valider" Grid.Column="1" Width="100" Height="30" Margin="0,0,10,0" TabIndex="3" />
+            <Button x:Name="btnReject" Content="Rejeter" Grid.Column="1" Width="100" Height="30" Margin="0,10,0,10" TabIndex="4" />
         </WrapPanel>
             
-        <TextBlock x:Name="txtBlkInstruction" Grid.Row="1" Grid.ColumnSpan="2" FontFamily="Arial" FontSize="14" Height="22" 
+        <TextBlock x:Name="txtBlkInstruction" Grid.Row="1" Grid.ColumnSpan="7" FontFamily="Arial" FontSize="14" Height="22" 
                                         HorizontalAlignment="Center" FontWeight="Bold"><Run Text="Merci de confimer ou rejeter les heures de l'employé."/>
         </TextBlock>
 
+        <!-- label pour les jours de la semaine -->
+
+        <TextBlock x:Name="lblMonday" Grid.Row="2" Grid.Column="0" Text="Lundi" FontFamily="Arial" HorizontalAlignment="Center"  VerticalAlignment="Center"/>
+        <TextBlock x:Name="lblTuesday" Grid.Row="2" Grid.Column="1" Text="Mardi" FontFamily="Arial" HorizontalAlignment="Center"  VerticalAlignment="Center"/>
+        <TextBlock x:Name="lblWedsnay" Grid.Row="2" Grid.Column="2" Text="Mercredi" FontFamily="Arial" HorizontalAlignment="Center"  VerticalAlignment="Center"/>
+        <TextBlock x:Name="lblThursday" Grid.Row="2" Grid.Column="3" Text="Jeudi"  FontFamily="Arial" HorizontalAlignment="Center"  VerticalAlignment="Center"/>
+        <TextBlock x:Name="lblFriday" Grid.Row="2" Grid.Column="4" Text="Vendredi"  FontFamily="Arial" HorizontalAlignment="Center"  VerticalAlignment="Center"/>
+        <TextBlock x:Name="lblSaturday" Grid.Row="2" Grid.Column="5" Text="Samedi"  FontFamily="Arial" HorizontalAlignment="Center"  VerticalAlignment="Center"/>
+        <TextBlock x:Name="lblSunday" Grid.Row="2" Grid.Column="6" Text="Dimanche"  FontFamily="Arial" HorizontalAlignment="Center"  VerticalAlignment="Center"/>
+        <!-- listes des jours avec temps et projets -->
+        <ListView x:Name="lstDay1" Grid.Row="3"  Margin="10,0,0,10"  >
+            <ListView.View>
+                <GridView x:Name="grdDay1">
+                    <GridViewColumn Header="Id Projet" DisplayMemberBinding="{Binding ProjectId}" Width="63" />
+                    <GridViewColumn Header="Duration"  DisplayMemberBinding="{Binding Duration}" Width="63" />
+                </GridView>
+            </ListView.View>
+        </ListView>
+        <ListView x:Name="lstDay2" Grid.Row="3" Grid.Column="1" Margin="0,0,0,10"  >
+            <ListView.View>
+                <GridView x:Name="grdDay2">
+                    <GridViewColumn Header="Id Projet" DisplayMemberBinding="{Binding ProjectId}" Width="68" />
+                    <GridViewColumn Header="Duration" DisplayMemberBinding="{Binding Duration}" Width="69" />
+                </GridView>
+            </ListView.View>
+        </ListView>
+        <ListView x:Name="lstDay3" Grid.Row="3" Grid.Column="2" Margin="0,0,0,10"  >
+            <ListView.View>
+                <GridView x:Name="grdDay3">
+                    <GridViewColumn Header="Id Projet" DisplayMemberBinding="{Binding ProjectId}" Width="68" />
+                    <GridViewColumn Header="Duration" DisplayMemberBinding="{Binding Duration}" Width="69" />
+                </GridView>
+            </ListView.View>
+        </ListView>
+        <ListView x:Name="lstDay4" Grid.Row="3" Grid.Column="3" Margin="0,0,0,10"  >
+            <ListView.View>
+                <GridView x:Name="grdDay4">
+                    <GridViewColumn Header="Id Projet" DisplayMemberBinding="{Binding ProjectId}" Width="68" />
+                    <GridViewColumn Header="Duration" DisplayMemberBinding="{Binding Duration}" Width="69" />
+                </GridView>
+            </ListView.View>
+        </ListView>
+        <ListView x:Name="lstDay5" Grid.Row="3" Grid.Column="4" Margin="0,0,0,10"  >
+            <ListView.View>
+                <GridView x:Name="grdDay5">
+                    <GridViewColumn Header="Id Projet" DisplayMemberBinding="{Binding ProjectId}" Width="68" />
+                    <GridViewColumn Header="Duration" DisplayMemberBinding="{Binding Duration}"  Width="69" />
+                </GridView>
+            </ListView.View>
+        </ListView>
+        <ListView x:Name="lstWeekend1" Grid.Row="3" Grid.Column="5" Margin="0,0,0,10"  >
+            <ListView.View>
+                <GridView x:Name="grdWeekend1">
+                    <GridViewColumn Header="Id Projet"  DisplayMemberBinding="{Binding ProjectId}"  Width="68" />
+                    <GridViewColumn Header="Duration" DisplayMemberBinding="{Binding Duration}" Width="69" />
+                </GridView>
+            </ListView.View>
+        </ListView>
+        <ListView x:Name="lstWeekend2" Grid.Row="3" Grid.Column="6" Margin="0,0,10,10"  >
+            <ListView.View>
+                <GridView x:Name="grdWeekend2">
+                    <GridViewColumn Header="Id Projet" DisplayMemberBinding="{Binding ProjectId}" Width="64" />
+                    <GridViewColumn Header="Duration" DisplayMemberBinding="{Binding Duration}"  Width="63" />
+                </GridView>
+            </ListView.View>
+        </ListView>
+
+
+
+
         <!-- messages d’erreur seront affichés directement ci-dessous -->
-        <StackPanel Grid.ColumnSpan="2" Grid.Row="2" Margin="10,10,10,10">
-            <TextBlock Background="LightCyan" Height="310">
+        <StackPanel Grid.ColumnSpan="7" Grid.Row="4" Margin="10,10,10,10">
+            <TextBlock Background="LightCyan" Height="237" >
                 Afficher ici les messages des résultats du Timesheet
             </TextBlock>
         </StackPanel>

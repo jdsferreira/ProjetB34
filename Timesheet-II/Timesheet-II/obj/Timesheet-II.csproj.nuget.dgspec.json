@@ -1,20 +1,20 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\phili\\Documents\\GitHub\\ProjetB34\\Timesheet-II\\Timesheet-II\\Timesheet-II.csproj": {}
+    "C:\\SAUVEGARDE\\Sprint2\\Timesheet-II\\Timesheet-II\\Timesheet-II.csproj": {}
   },
   "projects": {
-    "C:\\Users\\phili\\Documents\\GitHub\\ProjetB34\\Timesheet-II\\Timesheet-II\\Timesheet-II.csproj": {
+    "C:\\SAUVEGARDE\\Sprint2\\Timesheet-II\\Timesheet-II\\Timesheet-II.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\phili\\Documents\\GitHub\\ProjetB34\\Timesheet-II\\Timesheet-II\\Timesheet-II.csproj",
+        "projectUniqueName": "C:\\SAUVEGARDE\\Sprint2\\Timesheet-II\\Timesheet-II\\Timesheet-II.csproj",
         "projectName": "Timesheet-II",
-        "projectPath": "C:\\Users\\phili\\Documents\\GitHub\\ProjetB34\\Timesheet-II\\Timesheet-II\\Timesheet-II.csproj",
-        "packagesPath": "C:\\Users\\phili\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\phili\\Documents\\GitHub\\ProjetB34\\Timesheet-II\\Timesheet-II\\obj\\",
+        "projectPath": "C:\\SAUVEGARDE\\Sprint2\\Timesheet-II\\Timesheet-II\\Timesheet-II.csproj",
+        "packagesPath": "C:\\Users\\jdsfe\\.nuget\\packages\\",
+        "outputPath": "C:\\SAUVEGARDE\\Sprint2\\Timesheet-II\\Timesheet-II\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
-          "C:\\Users\\phili\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Users\\jdsfe\\AppData\\Roaming\\NuGet\\NuGet.Config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
         "originalTargetFrameworks": [
@@ -39,6 +39,12 @@
       "frameworks": {
         "net6.0-windows7.0": {
           "targetAlias": "net6.0-windows",
+          "dependencies": {
+            "Newtonsoft.Json": {
+              "target": "Package",
+              "version": "[13.0.1, )"
+            }
+          },
           "imports": [
             "net461",
             "net462",

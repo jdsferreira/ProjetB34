@@ -11,7 +11,7 @@ using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
-using Timesheet_II.Model;
+using Timesheet_II.model;
 
 namespace Timesheet_II
 {
@@ -41,7 +41,7 @@ namespace Timesheet_II
 
                         Punchcard punchcard = new Punchcard();
                         this.Visibility = Visibility.Hidden;
-                        currentEmployeeId = employee.getEmployeeId().ToString();
+                        currentEmployeeId = employee.EmployeeID.ToString();
 
                         punchcard.Show();
                     }

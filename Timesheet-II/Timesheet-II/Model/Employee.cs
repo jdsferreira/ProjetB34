@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Timesheet_II.Model
+namespace Timesheet_II.model
 {
     public class Employee
     {
@@ -35,25 +35,18 @@ namespace Timesheet_II.Model
 
         }
 
-        public TimeCard getTimeCard()
+        public TimeCard TimeCard { get; set; }
+        public int EmployeeID
         {
-            return timeCard;
-        }
-        public void setTimeCard(TimeCard timeCard)
-        {
-            this.timeCard = timeCard;
-        }
-        public void setEmployeeId(int employeeID)
-        {
-            if (employeeType > 0)
+            get { return employeeID; }
+            set
             {
-                this.employeeID = employeeID;
+                if (employeeType > 0)
+                {
+                    employeeID = value;
+                }
+                updateEmployeeType();
             }
-            updateEmployeeType();
-        }
-        public int getEmployeeId()
-        {
-            return employeeID;
         }
 
         public EmployeeType getEmployeeType()

@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Timesheet_II.Model
+namespace Timesheet_II.model
 {
     public class TimeCard
     {

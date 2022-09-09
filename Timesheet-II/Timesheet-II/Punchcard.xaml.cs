@@ -11,7 +11,7 @@ using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
-using Timesheet_II.Model;
+using Timesheet_II.model;
 
 
 namespace Timesheet_II

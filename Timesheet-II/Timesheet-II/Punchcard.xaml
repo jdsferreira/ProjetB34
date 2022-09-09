@@ -73,6 +73,7 @@
             <TextBox x:Name="txtWeekend1Date" Height="30" Margin="0,5,0,5" TextWrapping="Wrap" Text="TextBox" VerticalAlignment="Top" Width="140" />
             <TextBox x:Name="txtWeekend2Date" HorizontalAlignment="Left" Height="30" Margin="0,5,0,5" TextWrapping="Wrap" Text="TextBox" VerticalAlignment="Top" Width="135" />
         </StackPanel>
+       
         <!-- label pour les jours de la semaine -->
 
         <TextBlock x:Name="lblMonday" Grid.Row="3" Grid.Column="0" Text="Lundi" FontFamily="Arial" HorizontalAlignment="Center"  VerticalAlignment="Center"/>
