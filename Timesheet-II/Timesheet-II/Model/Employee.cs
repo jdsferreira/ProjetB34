@@ -16,8 +16,33 @@ namespace Timesheet_II.model
         }
 
         private int employeeID;
+        public int EmployeeID
+        {
+            set
+            {
+                employeeID = value;
+                updateEmployeeType();
+            }
+            get
+            {
+                return employeeID;
+            }
+
+        }
         private EmployeeType employeeType;
         private TimeCard timeCard;
+        public TimeCard TimeCard
+        {
+            set
+            {
+                timeCard = value;
+            }
+            get
+            {
+                return timeCard;
+            }
+        }
+
 
         public Employee()
         {
@@ -35,19 +60,6 @@ namespace Timesheet_II.model
 
         }
 
-        public TimeCard TimeCard { get; set; }
-        public int EmployeeID
-        {
-            get { return employeeID; }
-            set
-            {
-                if (employeeType > 0)
-                {
-                    employeeID = value;
-                }
-                updateEmployeeType();
-            }
-        }
 
         public EmployeeType getEmployeeType()
         {
@@ -68,6 +80,10 @@ namespace Timesheet_II.model
             {
                 employeeType = EmployeeType.EXPLOITATION;
             }
+        }
+        public override string ToString()
+        {
+            return "ID : " + EmployeeID + "\nTimecard : " + TimeCard;
         }
     }
 }

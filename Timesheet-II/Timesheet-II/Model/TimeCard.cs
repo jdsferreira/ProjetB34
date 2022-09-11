@@ -8,23 +8,39 @@ namespace Timesheet_II.model
 {
     public class TimeCard
     {
-        private DayOfWeek[] daysOfWeek;
+        private WeekDay[] daysOfWeek;
+        public WeekDay[] DaysOfWeek
+        {
+            set
+            {
+                daysOfWeek = value;
+            }
+            get
+            {
+                return daysOfWeek;
+            }
+        }
 
         public TimeCard()
         { }
-        public TimeCard(DayOfWeek[] daysOfWeek)
+        public TimeCard(WeekDay[] daysOfWeek)
         {
             this.daysOfWeek = daysOfWeek;
         }
 
-        public DayOfWeek[] getDaysOfWeek()
+        /*public WeekDay[] getDaysOfWeek()
         {
             return daysOfWeek;
-        }
+        }*/
 
-        public void setDaysOfWeek(DayOfWeek[] daysOfWeek)
+
+        public override string ToString()
         {
-            this.daysOfWeek = daysOfWeek;
+            string output = "";
+            foreach (WeekDay weekDay in daysOfWeek)
+                output += weekDay.ToString();
+            return output + "\n";
         }
     }
 }
+

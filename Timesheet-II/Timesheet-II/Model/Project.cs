@@ -17,7 +17,31 @@ namespace Timesheet_II.model
             SICK_LEAVE
         }
         private int projectId;
+        public int ProjectId
+        {
+            set
+            {
+                projectId = value;
+            }
+            get
+            {
+                return projectId;
+            }
+        }
         private int duration;
+        public int Duration
+        {
+            set
+            {
+                duration = value;
+            }
+
+            get
+            {
+                return duration;
+            }
+
+        }
         private ProjectType projectType;         //Type du projet : énumération de type ProjectType
 
         public Project()
@@ -35,9 +59,7 @@ namespace Timesheet_II.model
 
         }
 
-        public int ProjectId { get; set; }
-        public int Duration { get; set; }
-        public ProjectType Project_Type { get; set; }
+
 
         /*
          * Cette méthode est une méthode interne qui permet de mettre à jour le type d'un projet
@@ -64,6 +86,9 @@ namespace Timesheet_II.model
 
         }
 
-        
+        public override string ToString()
+        {
+            return "ProjectID : " + projectId + ", Duration : " + duration + "\n";
+        }
     }
 }

@@ -12,11 +12,10 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
 using System.Text.Json;
-using Newtonsoft.Json;
-using System.Text.Json;
+
+
 
 using Timesheet_II.model;
-using Timesheet_II.jsonClasses;
 using Timesheet_II.utils;
 using System.IO;
 
@@ -36,7 +35,7 @@ namespace Timesheet_II
         }
 
         private void btnFind_Click(object sender, RoutedEventArgs e)
-        {
+        { /*
             int employeeId;
             JsonObject timeCardData;
             if (txtId.Text != null)
@@ -94,10 +93,10 @@ namespace Timesheet_II
                 }
 
                 
-            }
-                
+            }*/
 
-        }
+
+        } 
 
     }
 }

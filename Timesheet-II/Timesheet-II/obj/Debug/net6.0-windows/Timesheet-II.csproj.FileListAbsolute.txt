@@ -86,16 +86,10 @@ C:\Users\jdsfe\Documents\GitHub\ProjetB34\Timesheet-II\Timesheet-II\bin\Debug\ne
 C:\Users\jdsfe\Documents\GitHub\ProjetB34\Timesheet-II\Timesheet-II\bin\Debug\net6.0-windows\Timesheet-II.pdb
 C:\Users\jdsfe\Documents\GitHub\ProjetB34\Timesheet-II\Timesheet-II\obj\Debug\net6.0-windows\Timesheet-II.csproj.AssemblyReference.cache
 C:\Users\jdsfe\Documents\GitHub\ProjetB34\Timesheet-II\Timesheet-II\obj\Debug\net6.0-windows\Login.g.cs
-C:\Users\jdsfe\Documents\GitHub\ProjetB34\Timesheet-II\Timesheet-II\obj\Debug\net6.0-windows\MainWindow.g.cs
-C:\Users\jdsfe\Documents\GitHub\ProjetB34\Timesheet-II\Timesheet-II\obj\Debug\net6.0-windows\Punchcard.g.cs
-C:\Users\jdsfe\Documents\GitHub\ProjetB34\Timesheet-II\Timesheet-II\obj\Debug\net6.0-windows\Validation.g.cs
 C:\Users\jdsfe\Documents\GitHub\ProjetB34\Timesheet-II\Timesheet-II\obj\Debug\net6.0-windows\App.g.cs
 C:\Users\jdsfe\Documents\GitHub\ProjetB34\Timesheet-II\Timesheet-II\obj\Debug\net6.0-windows\Timesheet-II_MarkupCompile.cache
 C:\Users\jdsfe\Documents\GitHub\ProjetB34\Timesheet-II\Timesheet-II\obj\Debug\net6.0-windows\Timesheet-II_MarkupCompile.lref
 C:\Users\jdsfe\Documents\GitHub\ProjetB34\Timesheet-II\Timesheet-II\obj\Debug\net6.0-windows\Login.baml
-C:\Users\jdsfe\Documents\GitHub\ProjetB34\Timesheet-II\Timesheet-II\obj\Debug\net6.0-windows\MainWindow.baml
-C:\Users\jdsfe\Documents\GitHub\ProjetB34\Timesheet-II\Timesheet-II\obj\Debug\net6.0-windows\Punchcard.baml
-C:\Users\jdsfe\Documents\GitHub\ProjetB34\Timesheet-II\Timesheet-II\obj\Debug\net6.0-windows\Validation.baml
 C:\Users\jdsfe\Documents\GitHub\ProjetB34\Timesheet-II\Timesheet-II\obj\Debug\net6.0-windows\Timesheet-II.g.resources
 C:\Users\jdsfe\Documents\GitHub\ProjetB34\Timesheet-II\Timesheet-II\obj\Debug\net6.0-windows\Timesheet-II.GeneratedMSBuildEditorConfig.editorconfig
 C:\Users\jdsfe\Documents\GitHub\ProjetB34\Timesheet-II\Timesheet-II\obj\Debug\net6.0-windows\Timesheet-II.AssemblyInfoInputs.cache
@@ -162,3 +156,9 @@ F:\Natacha\Projet\ProjetB34\Timesheet-II\Timesheet-II\obj\Debug\net6.0-windows\T
 F:\Natacha\Projet\ProjetB34\Timesheet-II\Timesheet-II\obj\Debug\net6.0-windows\ValidationUI.g.cs
 F:\Natacha\Projet\ProjetB34\Timesheet-II\Timesheet-II\obj\Debug\net6.0-windows\TimeCardUI.baml
 F:\Natacha\Projet\ProjetB34\Timesheet-II\Timesheet-II\obj\Debug\net6.0-windows\ValidationUI.baml
+C:\Users\jdsfe\Documents\GitHub\ProjetB34\Timesheet-II\Timesheet-II\obj\Debug\net6.0-windows\TimeCardUI.g.cs
+C:\Users\jdsfe\Documents\GitHub\ProjetB34\Timesheet-II\Timesheet-II\obj\Debug\net6.0-windows\ValidationUI.g.cs
+C:\Users\jdsfe\Documents\GitHub\ProjetB34\Timesheet-II\Timesheet-II\bin\Debug\net6.0-windows\System.Text.Json.dll
+C:\Users\jdsfe\Documents\GitHub\ProjetB34\Timesheet-II\Timesheet-II\obj\Debug\net6.0-windows\TimeCardUI.baml
+C:\Users\jdsfe\Documents\GitHub\ProjetB34\Timesheet-II\Timesheet-II\obj\Debug\net6.0-windows\ValidationUI.baml
+C:\Users\jdsfe\Documents\GitHub\ProjetB34\Timesheet-II\Timesheet-II\obj\Debug\net6.0-windows\Timesheet-II.csproj.CopyComplete
