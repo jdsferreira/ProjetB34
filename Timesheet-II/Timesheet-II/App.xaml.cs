@@ -15,11 +15,10 @@ namespace Timesheet_II
     /// </summary>
     public partial class App : Application
     {
-        
-
-
-
-        
-
+        App()
+        {
+            Login login = new Login();
+            login.ShowDialog();
+        }
     }
 }

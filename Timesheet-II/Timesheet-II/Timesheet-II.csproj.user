@@ -10,10 +10,10 @@
     <Compile Update="Login.xaml.cs">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Update="Punchcard.xaml.cs">
+    <Compile Update="TimeCardUI.xaml.cs">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Update="Validation.xaml.cs">
+    <Compile Update="ValidationUI.xaml.cs">
       <SubType>Code</SubType>
     </Compile>
   </ItemGroup>
@@ -21,13 +21,10 @@
     <Page Update="Login.xaml">
       <SubType>Designer</SubType>
     </Page>
-    <Page Update="MainWindow.xaml">
+    <Page Update="TimeCardUI.xaml">
       <SubType>Designer</SubType>
     </Page>
-    <Page Update="Punchcard.xaml">
-      <SubType>Designer</SubType>
-    </Page>
-    <Page Update="Validation.xaml">
+    <Page Update="ValidationUI.xaml">
       <SubType>Designer</SubType>
     </Page>
   </ItemGroup>

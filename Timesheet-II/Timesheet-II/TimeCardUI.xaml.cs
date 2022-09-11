@@ -21,8 +21,11 @@ namespace Timesheet_II
     /// </summary>
 
 
-    public partial class Punchcard : Window
+    public partial class TimeCardUI : Window
     {
+        //Model.WeekDay[] daysOfWeek = new Model.WeekDay[7];
+        Employee employee;
+
         const int NB_DAYS_WEEK = 7;
         /* Ce sera remplacé par le TimeCard TODO faire l'implantation des listViews vers le TimeCard
           static List<Project> day1 = new List<Project>();
@@ -34,8 +37,9 @@ namespace Timesheet_II
           static List<Project> weekend2 = new List<Project>();
         */
 
-        public Punchcard()
+        public TimeCardUI(int employeeID)
         {
+            employee = new Employee(employeeID);
             InitializeComponent();
         }
 

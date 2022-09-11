@@ -27,12 +27,11 @@ namespace Timesheet_II
     /// <summary>
     /// Logique d'interaction pour Validation.xaml
     /// </summary>
-    public partial class Validation : Window
+    public partial class ValidationUI : Window
     {
-        public Validation()
+        public ValidationUI()
         {
             InitializeComponent();
-
 
         }
 

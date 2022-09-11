@@ -1,16 +1,6 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using System.Text.RegularExpressions;
 using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Shapes;
 using Timesheet_II.model;
 
 namespace Timesheet_II
@@ -27,53 +17,59 @@ namespace Timesheet_II
             InitializeComponent();
         }
 
-        
-
         private void btnLogin_Click(object sender, RoutedEventArgs e)
         {
-            if (psswrdBx.Password == "admin" && rbtEmployee.IsChecked == true)
+            if (rbtEmployee.IsChecked == true)
             {
-                try
+                if (validateEmployeeID(txtBxEmployeeId.Text) && psswrdBx.Password.Equals("admin"))
                 {
-                    if ((int.Parse(txtBxEmployeeId.Text)) > 0)
-                    {
-                        Employee employee = new Employee(int.Parse(txtBxEmployeeId.Text));
-
-                        Punchcard punchcard = new Punchcard();
-                        this.Visibility = Visibility.Hidden;
-                        currentEmployeeId = employee.EmployeeID.ToString();
-
-                        punchcard.Show();
-                    }
-                    else
-                    {
-                        MessageBox.Show("Code non valide");
-                        txtBxEmployeeId.Clear();
-                        psswrdBx.Clear();
-                    }
-
+                    int employeeID = Int32.Parse(txtBxEmployeeId.Text);
+                    TimeCardUI timeCardUI = new TimeCardUI(employeeID);
+                    Close();
+                    timeCardUI.ShowDialog();
                 }
-                catch (System.FormatException)
+                else
                 {
-                    MessageBox.Show("Code non valide");
-                    txtBxEmployeeId.Clear();
-                    psswrdBx.Clear();
+                    MessageBox.Show("Identifiant de l'employé ou mot de passe invalide", "Erreur : connexion impossible",
+                        MessageBoxButton.OK, MessageBoxImage.Error);
+                }
+
+            }
+            else if (rbtManager.IsChecked == true)
+            {
+                if (txtBxEmployeeId.Text.Equals("admin") && psswrdBx.Password.Equals("admin"))
+                {
+                    ValidationUI validation = new ValidationUI();
+                    Close();
+                    validation.ShowDialog();
+                }
+                else
+                {
+                    MessageBox.Show("Identifiant ou mot de passe invalide", "Erreur : connexion impossible",
+                        MessageBoxButton.OK, MessageBoxImage.Error);
                 }
             }
-            else if(txtBxEmployeeId.Text == "admin" && psswrdBx.Password == "admin" && rbtManager.IsChecked == true)
-            {
-                Validation validation = new Validation();
-                this.Visibility = Visibility.Hidden;
-                validation.Show();
-            }
+        }
 
-            else
-            {
-                MessageBox.Show("Code non valide");
-                txtBxEmployeeId.Clear();
-                psswrdBx.Clear();
-            }
+        private bool validateEmployeeID(string employeeID)
+        {
+            String motif = "^[0-9]+$";
+            Regex er = new Regex(motif);
+            return er.IsMatch(employeeID) && Int32.Parse(txtBxEmployeeId.Text) > 0;
+        }
 
+        private void handleRadioButtonCheck(object sender, RoutedEventArgs e)
+        {
+            if (rbtEmployee.IsChecked == true)
+            {
+                lblEmployeeId.Content = "Employé ID";
+                txtBxEmployeeId.Text = "";
+            }
+            else if (rbtManager.IsChecked == true)
+            {
+                lblEmployeeId.Content = "Utilisateur";
+                txtBxEmployeeId.Text = "admin";
+            }
         }
 
         private void btnCancel_Click(object sender, RoutedEventArgs e)

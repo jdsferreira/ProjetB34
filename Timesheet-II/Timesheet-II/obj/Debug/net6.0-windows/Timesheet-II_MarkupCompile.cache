@@ -4,17 +4,17 @@
 winexe
 C#
 .cs
-C:\SAUVEGARDE\Sprint2\Timesheet-II\Timesheet-II\obj\Debug\net6.0-windows\
+F:\Natacha\Projet\ProjetB34\Timesheet-II\Timesheet-II\obj\Debug\net6.0-windows\
 Timesheet_II
 none
 false
 TRACE;DEBUG;NET;NET6_0;NETCOREAPP
-C:\SAUVEGARDE\Sprint2\Timesheet-II\Timesheet-II\App.xaml
-4-1586075545
+F:\Natacha\Projet\ProjetB34\Timesheet-II\Timesheet-II\App.xaml
+3-558587401
 
-191526757410
-195-908477908
-Login.xaml;MainWindow.xaml;Punchcard.xaml;Validation.xaml;
+18259881765
+1951848390663
+Login.xaml;TimeCardUI.xaml;ValidationUI.xaml;
 
 False
 

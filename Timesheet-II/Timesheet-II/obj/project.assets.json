@@ -48,19 +48,24 @@
     ]
   },
   "packageFolders": {
-    "C:\\Users\\jdsfe\\.nuget\\packages\\": {}
+    "C:\\Users\\Le PC du Gamer\\.nuget\\packages\\": {},
+    "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages": {}
   },
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\SAUVEGARDE\\Sprint2\\Timesheet-II\\Timesheet-II\\Timesheet-II.csproj",
+      "projectUniqueName": "F:\\Natacha\\Projet\\ProjetB34\\Timesheet-II\\Timesheet-II\\Timesheet-II.csproj",
       "projectName": "Timesheet-II",
-      "projectPath": "C:\\SAUVEGARDE\\Sprint2\\Timesheet-II\\Timesheet-II\\Timesheet-II.csproj",
-      "packagesPath": "C:\\Users\\jdsfe\\.nuget\\packages\\",
-      "outputPath": "C:\\SAUVEGARDE\\Sprint2\\Timesheet-II\\Timesheet-II\\obj\\",
+      "projectPath": "F:\\Natacha\\Projet\\ProjetB34\\Timesheet-II\\Timesheet-II\\Timesheet-II.csproj",
+      "packagesPath": "C:\\Users\\Le PC du Gamer\\.nuget\\packages\\",
+      "outputPath": "F:\\Natacha\\Projet\\ProjetB34\\Timesheet-II\\Timesheet-II\\obj\\",
       "projectStyle": "PackageReference",
+      "fallbackFolders": [
+        "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
+      ],
       "configFilePaths": [
-        "C:\\Users\\jdsfe\\AppData\\Roaming\\NuGet\\NuGet.Config",
+        "C:\\Users\\Le PC du Gamer\\AppData\\Roaming\\NuGet\\NuGet.Config",
+        "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
         "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
       ],
       "originalTargetFrameworks": [
@@ -109,7 +114,7 @@
             "privateAssets": "none"
           }
         },
-        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\6.0.301\\RuntimeIdentifierGraph.json"
+        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\6.0.303\\RuntimeIdentifierGraph.json"
       }
     }
   }
