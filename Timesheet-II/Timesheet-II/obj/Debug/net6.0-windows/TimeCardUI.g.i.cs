@@ -365,7 +365,7 @@ namespace Timesheet_II {
                 return;
             }
             _contentLoaded = true;
-            System.Uri resourceLocater = new System.Uri("/Timesheet-II;component/timecardui.xaml", System.UriKind.Relative);
+            System.Uri resourceLocater = new System.Uri("/Timesheet-II;V1.0.0.0;component/timecardui.xaml", System.UriKind.Relative);
             
             #line 1 "..\..\..\TimeCardUI.xaml"
             System.Windows.Application.LoadComponent(this, resourceLocater);

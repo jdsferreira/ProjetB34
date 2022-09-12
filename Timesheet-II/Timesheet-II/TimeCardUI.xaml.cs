@@ -559,13 +559,13 @@ namespace Timesheet_II
                 }
                 else
                 {
-                    MessageBox.Show("Projet ou duration non valides");
+                    MessageBox.Show("Projet ou durée invalide");
                     unselectAllPunchcard();
                 }
             }
             catch (System.FormatException)
             {
-                MessageBox.Show("Projet ou duration non valides");
+                MessageBox.Show("Projet ou durée invalide");
                 unselectAllPunchcard();
             }
         }
