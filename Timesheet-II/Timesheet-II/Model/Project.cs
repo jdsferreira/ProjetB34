@@ -11,7 +11,7 @@ namespace Timesheet_II.model
         public enum ProjectType
         {
 
-            HOMEWORK,
+            TELEWORK,
             OFFICE,
             HOLIDAY,
             SICK_LEAVE
@@ -22,6 +22,7 @@ namespace Timesheet_II.model
             set
             {
                 projectId = value;
+                updateProjectType();
             }
             get
             {
@@ -43,6 +44,12 @@ namespace Timesheet_II.model
 
         }
         private ProjectType projectType;         //Type du projet : énumération de type ProjectType
+        public ProjectType TypeOfProject
+        {
+            get{
+                return projectType;
+            }
+}
 
         public Project()
         { }
@@ -77,7 +84,7 @@ namespace Timesheet_II.model
             }
             else if (projectId > 900)
             {
-                projectType = ProjectType.HOMEWORK;
+                projectType = ProjectType.TELEWORK;
             }
             else
             {
@@ -88,7 +95,8 @@ namespace Timesheet_II.model
 
         public override string ToString()
         {
-            return "ProjectID : " + projectId + ", Duration : " + duration + "\n";
+            return "ProjectID : " + projectId + ", Duration : " + duration + "\n" + 
+                ", Type : " + projectType;
         }
     }
 }
