@@ -134,7 +134,6 @@ F:\Natacha\Projet\ProjetB34\Timesheet-II\Timesheet-II\bin\Debug\net6.0-windows\T
 F:\Natacha\Projet\ProjetB34\Timesheet-II\Timesheet-II\bin\Debug\net6.0-windows\Timesheet-II.runtimeconfig.json
 F:\Natacha\Projet\ProjetB34\Timesheet-II\Timesheet-II\bin\Debug\net6.0-windows\Timesheet-II.dll
 F:\Natacha\Projet\ProjetB34\Timesheet-II\Timesheet-II\bin\Debug\net6.0-windows\Timesheet-II.pdb
-F:\Natacha\Projet\ProjetB34\Timesheet-II\Timesheet-II\bin\Debug\net6.0-windows\Newtonsoft.Json.dll
 F:\Natacha\Projet\ProjetB34\Timesheet-II\Timesheet-II\obj\Debug\net6.0-windows\Timesheet-II.csproj.AssemblyReference.cache
 F:\Natacha\Projet\ProjetB34\Timesheet-II\Timesheet-II\obj\Debug\net6.0-windows\Login.g.cs
 F:\Natacha\Projet\ProjetB34\Timesheet-II\Timesheet-II\obj\Debug\net6.0-windows\App.g.cs
@@ -162,3 +161,4 @@ C:\Users\jdsfe\Documents\GitHub\ProjetB34\Timesheet-II\Timesheet-II\bin\Debug\ne
 C:\Users\jdsfe\Documents\GitHub\ProjetB34\Timesheet-II\Timesheet-II\obj\Debug\net6.0-windows\TimeCardUI.baml
 C:\Users\jdsfe\Documents\GitHub\ProjetB34\Timesheet-II\Timesheet-II\obj\Debug\net6.0-windows\ValidationUI.baml
 C:\Users\jdsfe\Documents\GitHub\ProjetB34\Timesheet-II\Timesheet-II\obj\Debug\net6.0-windows\Timesheet-II.csproj.CopyComplete
+F:\Natacha\Projet\ProjetB34\Timesheet-II\Timesheet-II\bin\Debug\net6.0-windows\System.Text.Json.dll

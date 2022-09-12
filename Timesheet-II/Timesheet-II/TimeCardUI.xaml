@@ -5,7 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:Timesheet_II"
         mc:Ignorable="d"
-        Title="Punchcard" Height="650" Width="1000"
+        Title="Feuille de temps" Height="650" Width="1000"
         WindowStartupLocation="CenterScreen" Loaded="WindowLoaded">
     <Grid>
         <Grid.RowDefinitions>
