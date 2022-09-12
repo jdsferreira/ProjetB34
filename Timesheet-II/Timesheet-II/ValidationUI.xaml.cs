@@ -6,6 +6,8 @@ using System.IO;
 using Microsoft.Win32;
 using System.Windows.Controls;
 using Timesheet_II.utils;
+using System.Collections.Generic;
+using System.Collections.ObjectModel;
 
 //using ICSharpCode.AvalonEdit.Utils;
 
@@ -44,15 +46,20 @@ namespace Timesheet_II
                     employee = EmployeeController.jsonToEmployee(jsonData);
                     if(employee != null)
                     {
+                        txbResults.Text = string.Empty;
                         //MessageBox.Show("Employé : " + employee.ToString());
                         /*
-                         * On met à jour les listes des projets des jours de la semaine
+                         * On met à jour les listes des projets des jours de la semaine. La mise à jour
+                         * doit se faire avec une collection de type ObservableCollection afin de mettre
+                         *  à jour la liste avec les bonnes données lors du chargement d'une nouvelle 
+                         *  feuille de temps
                          */
-                        for(int i = 0; i < daysListView.Length; i++)
+                        for (int i = 0; i < daysListView.Length; i++)
                         {
-                            daysListView[i].ItemsSource = employee.TimeCard.DaysOfWeek[i].ProjectList;
-                        }
-                        txtId.Text = employee.EmployeeID.ToString();
+                            ObservableCollection<Project> sourceCollection = new ObservableCollection<Project>(employee.TimeCard.DaysOfWeek[i].ProjectList);
+                            daysListView[i].ItemsSource = sourceCollection;
+                    }
+                    txtId.Text = employee.EmployeeID.ToString();
                         /*
                          * On active le bouton de validation de la carte
                          */
@@ -105,6 +112,7 @@ namespace Timesheet_II
             daysListView[5] = lstWeekend1;
             daysListView[6] = lstWeekend2;
             btnValidate.IsEnabled = false;
+            txbResults.Text = string.Empty;
         }
 
         private void btnValidateClick(object sender, RoutedEventArgs e)

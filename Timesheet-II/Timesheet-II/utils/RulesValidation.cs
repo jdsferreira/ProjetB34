@@ -152,17 +152,17 @@ namespace Timesheet_II.utils
                     {
                         if (projectList.Count > 1)
                         {
-                            messages.addMessage(weekDay + " : " +
+                            messages.addMessage(weekDay.DayValue + " : " +
                                 "Une autre activité professionnelle A EU LIEU durant la journée de congé maladie");
                         }
                         if(project.Duration != 420)
                         {
-                            messages.addMessage(weekDay + " : " +
+                            messages.addMessage(weekDay.DayValue + " : " +
                                 "la journée de congé maladie a été chargé avec UNE DURÉE AUTRE QUE 420 minutes");
                         }
                         if(weekDay.DayValue == Day.WEEKEND1 || weekDay.DayValue == Day.WEEKEND2)
                         {
-                            messages.addMessage(weekDay + " : " +
+                            messages.addMessage(weekDay.DayValue + " : " +
                                 "la journée de congé maladie à ÉTÉ PRISE LA FIN DE LA SEMAINE");
                         }
                         /*
@@ -198,23 +198,23 @@ namespace Timesheet_II.utils
                     {
                         if (!weekDay.isHoliDay())
                         {
-                            messages.addMessage(weekDay + " : n'est pas une journée fériée du Canada");
+                            messages.addMessage(weekDay.DayValue + " : n'est pas une journée fériée du Canada");
                         }
                         else
                         {
                             if (projectList.Count > 1 &&  Calculation.getOfficeWorkTimePerDay(weekDay) > 7)
                             {
-                                messages.addMessage(weekDay + " : " +
+                                messages.addMessage(weekDay.DayValue + " : " +
                                     "Il n'est pas permis de travailler AU BUREAU durant un congé férié");
                             }
                             if (project.Duration != 420)
                             {
-                                messages.addMessage(weekDay + " : " +
+                                messages.addMessage(weekDay.DayValue + " : " +
                                     "la journée de congé férié a été chargé avec UNE DURÉE AUTRE QUE 420 minutes");
                             }
                             if (weekDay.DayValue == Day.WEEKEND1 || weekDay.DayValue == Day.WEEKEND2)
                             {
-                                messages.addMessage(weekDay + " : " +
+                                messages.addMessage(weekDay.DayValue + " : " +
                                     "la journée de congé fériée à ÉTÉ PRISE LA FIN DE LA SEMAINE");
                             }
                         }
