@@ -29,17 +29,17 @@
         <StackPanel Grid.ColumnSpan="4">
             <DockPanel Margin="10,10,0,0" VerticalAlignment="Stretch">
                 <Label x:Name="lblEmployeeId" Content="ID de d'employé : " Width="116" VerticalContentAlignment="Center" FontFamily="Arial" FontWeight="Bold"/>
-                <TextBox x:Name="txtId" VerticalContentAlignment="Center" FontFamily="Arial" MaxLines="1" Text="//afficher le num de l'employee ici" TabIndex="0" IsEnabled="False" FontWeight="Bold" Width="203" RenderTransformOrigin="0.5,0.5" />
+                <TextBox x:Name="txtId" VerticalContentAlignment="Center" FontFamily="Arial" MaxLines="1" TabIndex="0" IsEnabled="False" FontWeight="Bold" Width="426" RenderTransformOrigin="0.5,0.5" />
             </DockPanel>
-            <DockPanel Margin="10,10,0,0" Width="560">
-                <Label x:Name="lblPickDate" Content="Sélectionnez une date dans la semaine : " Width="246" VerticalContentAlignment="Center" FontFamily="Arial" FontWeight="Bold"/>
-                <DatePicker x:Name="dtpSelectedDay" Height="30" Margin="0,5,0,5" Width="130" SelectedDateChanged="handlePickDate" />
+            <DockPanel Margin="10,10,0,0" Width="498" RenderTransformOrigin="0,0.5" HorizontalAlignment="Left">
+                <Label x:Name="lblPickDate" Content="Sélectionner une date dans la semaine : " Width="245" VerticalContentAlignment="Center" FontFamily="Arial" FontWeight="Bold"/>
+                <DatePicker x:Name="dtpSelectedDay" Margin="0,5,0,5" Width="170" TabIndex="1" ToolTip="Vous devez choisir une date" SelectedDateChanged="handlePickDate" RenderTransformOrigin="0,0.5" Height="30" FontFamily="Arial" HorizontalAlignment="Center" VerticalAlignment="Center" />
             </DockPanel>
             <WrapPanel Margin="5, 0, 5, 0">
                 <TextBlock x:Name="txbStart" Margin="5" Height="15"></TextBlock>
                 <TextBlock x:Name="txbEnd" Margin="5" Height="15"></TextBlock>
             </WrapPanel>
-            <TextBlock x:Name="txtBlkInstruction" Margin="16,0,0,0" FontFamily="Arial" FontSize="14" Height="22" VerticalAlignment="Center" HorizontalAlignment="Left"><Run Text="Merci de saisir votre temps pour chaque jour et projet."/></TextBlock>
+            <TextBlock x:Name="txtBlkInstruction" Margin="16,0,0,0" FontFamily="Arial" FontSize="14" Height="25" HorizontalAlignment="Left"><Run Text="Merci de saisir votre temps pour chaque jour et projet."/></TextBlock>
         </StackPanel>
 
         <!-- section de saisie -->
@@ -48,28 +48,31 @@
             <!-- jour de la semaine -->
             <DockPanel Margin="0,0,0,10" Grid.ColumnSpan="2" VerticalAlignment="Stretch">
                 <TextBlock x:Name="lblWeekDays" Text="Jour :" Width="40" HorizontalAlignment="Left" VerticalAlignment="Center" FontFamily="Arial"/>
-                <ComboBox x:Name="cbxWeekDays" DockPanel.Dock="Right" HorizontalContentAlignment="Left" TabIndex="7" Height="20" Width="200" IsEditable="True" IsReadOnly="True"/>
+                <ComboBox x:Name="cbxWeekDays" DockPanel.Dock="Right" HorizontalContentAlignment="Left" Height="20" Width="200" IsEditable="True" 
+                          IsReadOnly="True" TabIndex="2" ToolTip="Veuillez sélectionner une journée"/>
             </DockPanel>
             <!-- projet -->
             <DockPanel Margin="0,0,0,10"  Grid.ColumnSpan="2" VerticalAlignment="Stretch">
                 <TextBlock x:Name="lblProject" Text="Projet:" Width="40" FontFamily="Arial" VerticalAlignment="Center"/>
-                <TextBox x:Name="txtProject" Width="200" DockPanel.Dock="Right" TabIndex="2" Text="entrer le numéro de projet" VerticalContentAlignment="Center" HorizontalContentAlignment="Left" FontFamily="Arial" Height="20"/>
+                <TextBox x:Name="txtProject" Width="200" DockPanel.Dock="Right" TabIndex="3" VerticalContentAlignment="Center" HorizontalContentAlignment="Left" ToolTip="Veuillez entrer le numéro de projet" FontFamily="Arial" Height="20"/>
             </DockPanel>
             <!-- durée -->
             <DockPanel Margin="0,0,0,10"  Grid.ColumnSpan="2" VerticalAlignment="Stretch">
                 <TextBlock x:Name="lblDuration" Text="Durée:" Width="40" FontFamily="Arial" VerticalAlignment="Center"/>
-                <TextBox x:Name="txtDuration" Width="200" DockPanel.Dock="Right" TabIndex="3" MaxLines="1" Text="minutes" HorizontalContentAlignment="Left" VerticalContentAlignment="Center" FontFamily="Arial" Height="20"/>
+                <TextBox x:Name="txtDuration" Width="200" DockPanel.Dock="Right" MaxLines="1" HorizontalContentAlignment="Left" VerticalContentAlignment="Center" 
+                                FontFamily="Arial" Height="20" TabIndex="4" ToolTip="Veuillez entrer la durée du projet en minutes" />
             </DockPanel>
         </StackPanel>
 
         <!-- boutons -->
         <WrapPanel Grid.Column="2" Grid.Row="1" Margin="10,10,10,10" Grid.ColumnSpan="2">
-            <Button x:Name="btnAdd" Content="Ajouter" Width="170" Height="30" Margin="0,0,0,10" TabIndex="4" Click="btnAddClick" />
+            <Button x:Name="btnAdd" Content="Ajouter" Width="170" Height="30" Margin="0,0,0,10" TabIndex="5" Click="btnAddClick" />
             <Button x:Name="btnModify" Content="Modifier" Width="170" Height="30" TabIndex="5" Click="btnModify_Click" />
-            <Button x:Name="btnDelete" Content="Supprimer" Width="170" Height="30" Margin="0,10,0,0" TabIndex="5" Click="btnDelete_Click" />
+            <Button x:Name="btnDelete" Content="Supprimer" Width="170" Height="30" Margin="0,10,0,0" TabIndex="6" Click="btnDelete_Click" />
         </WrapPanel>
-
-        <Button x:Name="btnQuit" Content="Enregistrer" Width="122" Height="30" Grid.Column="6" Grid.Row="1" Margin="0,110,0,0" TabIndex="5" VerticalAlignment="Top" HorizontalAlignment="Center" Click="btnQuitClick" />
+        
+        <Button x:Name="btnSave" Content="Enregistrer" Width="122" Height="30" Grid.Column="6" Grid.Row="1" Margin="0,70,0,0" TabIndex="7" VerticalAlignment="Top" HorizontalAlignment="Center" Click="btnSaveClick" />
+        <Button x:Name="btnQuit" Content="Quitter" Width="122" Height="30" Grid.Column="6" Grid.Row="1" Margin="0,110,0,0" TabIndex="8" VerticalAlignment="Top" HorizontalAlignment="Center" Click="btnQuitClick" />
 
         <!-- label pour les jours de la semaine -->
 
@@ -80,8 +83,6 @@
         <TextBlock x:Name="lblFriday" Grid.Row="2" Grid.Column="4" Text="Vendredi"  FontFamily="Arial" HorizontalAlignment="Center"  VerticalAlignment="Center"/>
         <TextBlock x:Name="lblSaturday" Grid.Row="2" Grid.Column="5" Text="Samedi"  FontFamily="Arial" HorizontalAlignment="Center"  VerticalAlignment="Center"/>
         <TextBlock x:Name="lblSunday" Grid.Row="2" Grid.Column="6" Text="Dimanche"  FontFamily="Arial" HorizontalAlignment="Center"  VerticalAlignment="Center"/>
-
-
 
         <!-- listes des jours avec temps et projets -->
         <ListView x:Name="lstDay1" Grid.Row="4"  Margin="10,0,0,10" SelectionChanged="lstDay1_SelectionChanged" >

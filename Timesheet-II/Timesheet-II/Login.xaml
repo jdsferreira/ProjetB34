@@ -19,7 +19,7 @@
         <StackPanel Margin="43,114,44,93">
             <Label x:Name="lblEmployeeId" Content="Employé ID" HorizontalAlignment="Left" Height="20" VerticalAlignment="Top" Width="73" FontWeight="Bold" FontFamily="Arial" FontSize="10" />
             <TextBox x:Name="txtBxEmployeeId" Text="admin" HorizontalAlignment="Center" Height="20" TextWrapping="NoWrap"  VerticalAlignment="Top" 
-                     Width="210" FontFamily="Arial" FontSize="10" VerticalContentAlignment="Center" TabIndex="1"/>
+                     Width="210" FontFamily="Arial" FontSize="10" VerticalContentAlignment="Center" ToolTip="Veuillez votre votre numéro d'employé" TabIndex="1"/>
             <Label x:Name="lblPassword" Content="Mot de passe" HorizontalAlignment="Left" Height="20" VerticalAlignment="Top" Width="73" FontWeight="Bold" FontFamily="Arial" FontSize="10" />
             <PasswordBox x:Name="psswrdBx" HorizontalAlignment="Center" Height="20" VerticalAlignment="Top" Width="210" FontFamily="Arial" FontSize="10"  
                          RenderTransformOrigin="0.509,-1.242" VerticalContentAlignment="Center" TabIndex="2" Password="admin"/>
@@ -33,7 +33,7 @@
                          VerticalContentAlignment="Center" HorizontalAlignment="Center" VerticalAlignment="Center" Checked="handleRadioButtonCheck" TabIndex="4" />
         </WrapPanel>
 
-        <!-- boutons de conexion / cancel -->
+        <!-- boutons de connexion / cancel -->
         <WrapPanel  Margin="45,222,40,37" RenderTransformOrigin="0.498,0.642">
             <Button x:Name="btnLogin" Content="Se connecter" HorizontalAlignment="Center" Height="30" VerticalAlignment="Top" Width="100" RenderTransformOrigin="0.495,-1.999" FontFamily="Arial" 
                     FontSize="10" TabIndex="5" Click="btnLogin_Click" />

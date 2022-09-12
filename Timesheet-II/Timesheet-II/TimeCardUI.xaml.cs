@@ -80,15 +80,7 @@ namespace Timesheet_II
                 weekDays[i] = new WeekDay((WeekDay.Day)i);
             }
         }
-        private void btnQuitClick(object sender, RoutedEventArgs e)
-        {
-            //Création du fichier Json avec les données de la feuille de temps de l'employé
-            ProcessingJsonData.createJsonFile(employee);
-
-            this.Close();
-            Login login = new Login();
-            login.ShowDialog();
-        }
+        
 
         private void handlePickDate(object sender, SelectionChangedEventArgs e)
         {
@@ -308,7 +300,8 @@ namespace Timesheet_II
             }
         }
 
-        //méthode servant à effacer toutes les valeurs selectionnés dans la feuille de temps. Utile lorsque que l'utilisiteur fait une erreur de selection pour effacer ou modifier un projet dans la feuille. 
+        //méthode servant à effacer toutes les valeurs selectionnés dans la feuille de temps. Utile lorsque que
+        //l'utilisiteur fait une erreur de selection pour effacer ou modifier un projet dans la feuille. 
         private void unselectAllPunchcard()
         {
             lstDay1.SelectedItems.Clear();
@@ -576,5 +569,18 @@ namespace Timesheet_II
                 unselectAllPunchcard();
             }
         }
+        private void btnSaveClick(object sender, RoutedEventArgs e)
+        {
+            //Création du fichier Json avec les données de la feuille de temps de l'employé
+            ProcessingJsonData.createJsonFile(employee);
+        }
+
+        private void btnQuitClick(object sender, RoutedEventArgs e)
+        {
+            this.Close();
+            Login login = new Login();
+            login.ShowDialog();
+        }
+
     }
 }

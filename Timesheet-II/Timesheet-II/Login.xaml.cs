@@ -64,11 +64,13 @@ namespace Timesheet_II
             {
                 lblEmployeeId.Content = "Employé ID";
                 txtBxEmployeeId.Text = "";
+                txtBxEmployeeId.ToolTip = "Entrez votre numéro d'employé";
             }
             else if (rbtManager.IsChecked == true)
             {
                 lblEmployeeId.Content = "Utilisateur";
                 txtBxEmployeeId.Text = "admin";
+                txtBxEmployeeId.ToolTip = "Réservé à l'utilisateur admin";
             }
         }
 
