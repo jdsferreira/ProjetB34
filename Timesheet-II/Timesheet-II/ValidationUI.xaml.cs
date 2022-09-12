@@ -1,102 +1,134 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Shapes;
-using System.Text.Json;
-
-
-
+using Timesheet_II.Controller;
 using Timesheet_II.model;
-using Timesheet_II.utils;
 using System.IO;
+using Microsoft.Win32;
+using System.Windows.Controls;
+using Timesheet_II.utils;
 
 //using ICSharpCode.AvalonEdit.Utils;
 
 namespace Timesheet_II
 {
     /// <summary>
-    /// Logique d'interaction pour Validation.xaml
+    /// Logique d'interaction pour ValidationUI.xaml
     /// </summary>
     public partial class ValidationUI : Window
     {
+        Employee employee;
+        /* L'attribut daysListView est un tableau d'objet ListView qui servira à faciliter la gestion
+         * de l'affichage des listes des projets pour chaque jour de la semaine
+         */
+        ListView[] daysListView;
         public ValidationUI()
         {
             InitializeComponent();
+            daysListView = new ListView[7];
 
         }
 
-        private void btnFind_Click(object sender, RoutedEventArgs e)
-        { /*
-            int employeeId;
-            JsonObject timeCardData;
-            if (txtId.Text != null)
+        private void btnFind_Click(object sender, RoutedEventArgs ex)
+        {
+
+            OpenFileDialog openFileDialog = new OpenFileDialog();
+            openFileDialog.Title = "Sélectionner une carte de temps";
+            openFileDialog.Filter = "Fichiers JSON (*.json)|*.json";
+            openFileDialog.InitialDirectory = @"Data\";
+            if (openFileDialog.ShowDialog() == true)
             {
-                try
-                {
-                    employeeId = int.Parse(txtId.Text);
-                    timeCardData = ProcessingJsonData.loadData(employeeId);
-                    MessageBox.Show("Id de l'employé : " + timeCardData.NumeroEmploye);
-                    MessageBox.Show("Projet 1 id : " + timeCardData.Jour1[0].Projet);
-                    MessageBox.Show("Projet 3 duration : " + timeCardData.Jour1[2].Minutes);
-                    MessageBox.Show("Type du Projet 1 id : " + timeCardData.Jour1[0].Projet.GetType());
+                string fileName = openFileDialog.FileName;
+                string jsonData = EmployeeController.loadJsonData(fileName);
 
-                    lstDay1.Items.Clear();
-                    lstDay2.Items.Clear();
-                    lstDay3.Items.Clear();
-                    lstDay4.Items.Clear();
-                    lstDay5.Items.Clear();
-                    lstWeekend1.Items.Clear();
-                    lstWeekend2.Items.Clear();
+                if(!string.IsNullOrEmpty(jsonData)) {
+                    employee = EmployeeController.jsonToEmployee(jsonData);
+                    if(employee != null)
+                    {
+                        //MessageBox.Show("Employé : " + employee.ToString());
+                        /*
+                         * On met à jour les listes des projets des jours de la semaine
+                         */
+                        for(int i = 0; i < daysListView.Length; i++)
+                        {
+                            daysListView[i].ItemsSource = employee.TimeCard.DaysOfWeek[i].ProjectList;
+                        }
+                        txtId.Text = employee.EmployeeID.ToString();
+                        /*
+                         * On active le bouton de validation de la carte
+                         */
+                        btnValidate.IsEnabled = true;
 
-                    for (int i = 0; i < timeCardData.Jour1.Count; i++)
-                    {
-                        lstDay1.Items.Add(new Project { ProjectId = timeCardData.Jour1[i].Projet, Duration = timeCardData.Jour1[i].Minutes });
                     }
-                    for (int i = 0; i < timeCardData.Jour2.Count; i++)
+                    else
                     {
-                        lstDay2.Items.Add(new Project { ProjectId = timeCardData.Jour2[i].Projet, Duration = timeCardData.Jour2[i].Minutes });
+                        MessageBox.Show("Un problème est survenue lors du chargement de la feuille de temps",
+                                        "Erreur!", MessageBoxButton.OK, MessageBoxImage.Error);
                     }
-                    for (int i = 0; i < timeCardData.Jour3.Count; i++)
-                    {
-                        lstDay3.Items.Add(new Project { ProjectId = timeCardData.Jour3[i].Projet, Duration = timeCardData.Jour3[i].Minutes });
-                    }
-                    for (int i = 0; i < timeCardData.Jour4.Count; i++)
-                    {
-                        lstDay4.Items.Add(new Project { ProjectId = timeCardData.Jour4[i].Projet, Duration = timeCardData.Jour4[i].Minutes });
-                    }
-                    for (int i = 0; i < timeCardData.Weekend1.Count; i++)
-                    {
-                        lstWeekend1.Items.Add(new Project { ProjectId = timeCardData.Weekend1[i].Projet, Duration = timeCardData.Weekend1[i].Minutes });
-                    }
-                    for (int i = 0; i < timeCardData.Weekend2.Count; i++)
-                    {
-                        lstWeekend2.Items.Add(new Project { ProjectId = timeCardData.Weekend2[i].Projet, Duration = timeCardData.Weekend2[i].Minutes });
-                    }
-
-
-
+                    
                 }
-                catch (FileNotFoundException ex)
+                else
                 {
-                    MessageBox.Show("Impossible de trouver le fichier timesheet.json : " + ex.Message);
-                    txtId.Clear();//TODO DÉCOUVRIR COMMENT ÉVITER L'EXCEPTION D'ARRETER L'APPLICATION
-                   
+                    MessageBox.Show("Un problème est survenue lors du chargement de la feuille de temps",
+                                        "Erreur!", MessageBoxButton.OK, MessageBoxImage.Error);
                 }
 
-                
-            }*/
 
 
-        } 
 
+            }
+            else
+            {
+                MessageBox.Show("Aucune feuille de temps n'a été sélectionné", "Attention",
+                                MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+        }
+
+            private void btnQuitterClic(object sender, RoutedEventArgs e)
+        {
+            this.Close();
+            new Login().ShowDialog();
+        }
+
+        private void handleClosingWindow(object sender, System.ComponentModel.CancelEventArgs e)
+        {
+            Environment.Exit(0);
+        }
+
+
+        private void handleWindowLoaded(object sender, RoutedEventArgs e)
+        {
+            daysListView[0] = lstDay1;
+            daysListView[1] = lstDay2;
+            daysListView[2] = lstDay3;
+            daysListView[3] = lstDay4;
+            daysListView[4] = lstDay5;
+            daysListView[5] = lstWeekend1;
+            daysListView[6] = lstWeekend2;
+            btnValidate.IsEnabled = false;
+        }
+
+        private void btnValidateClick(object sender, RoutedEventArgs e)
+        {
+            Message messages = new Message();
+            //MessageBox.Show(Calculation.getOfficeWorkTimePerWeek(employee.TimeCard.DaysOfWeek).ToString());
+            /*
+             * On appelle les méthode de validation de la classe RulesValidation afin de lancer
+             * une série de validatation sur la feuille de temps 
+             */
+            string result = EmployeeController.validateTimeCard(employee, messages);
+            if (!string.IsNullOrEmpty(result))
+            {
+                txbResults.Text = result;
+            }
+            else
+            {
+                txbResults.Text = "La feuille de temps est valide";
+            }
+        }
+
+        private void btnQuitClic(object sender, RoutedEventArgs e)
+        {
+            Environment.Exit(0);
+        }
     }
 }
