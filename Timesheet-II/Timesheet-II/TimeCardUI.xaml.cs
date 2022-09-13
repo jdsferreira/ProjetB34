@@ -25,20 +25,18 @@ namespace Timesheet_II
     public partial class TimeCardUI : Window
     {
         const int NB_DAYS_WEEK = 7;
-        WeekDay[] weekDays = new WeekDay[NB_DAYS_WEEK];
+        WeekDay[] weekDays;
         Employee employee;
-        List<Project> projectListDay1 = new List<Project>();
-        List<Project> projectListDay2 = new List<Project>();
-        List<Project> projectListDay3 = new List<Project>();
-        List<Project> projectListDay4 = new List<Project>();
-        List<Project> projectListDay5 = new List<Project>();
-        List<Project> projectListWknd1 = new List<Project>();
-        List<Project> projectListWknd2 = new List<Project>();
+        ListView[] daysListView;
+        List<Project>[] projectDayLists;
         List<string> daysList;
-
+     
         public TimeCardUI(int employeeID)
         {
             employee = new Employee(employeeID);
+            weekDays = new WeekDay[NB_DAYS_WEEK];
+            daysListView = new ListView[NB_DAYS_WEEK];
+            projectDayLists = new List<Project>[NB_DAYS_WEEK];
             InitializeComponent();
         }
 
@@ -55,21 +53,32 @@ namespace Timesheet_II
             //On initialise l'attribut day pour chaque objet WeekDay du tableau daysOfWeek
             initDaysOfWeek();
 
-            // On attribue un liste de projets pour chaque jour de la feuille de temps
-            weekDays[0].ProjectList = projectListDay1;
-            weekDays[1].ProjectList = projectListDay2;
-            weekDays[2].ProjectList = projectListDay3;
-            weekDays[3].ProjectList = projectListDay4;
-            weekDays[4].ProjectList = projectListDay5;
-            weekDays[5].ProjectList = projectListWknd1;
-            weekDays[6].ProjectList = projectListWknd2;
+            //Attribution des listViews de chaque jour de la semaine au tableau daysListView
+            daysListView[0] = lstDay1;
+            daysListView[1] = lstDay2;
+            daysListView[2] = lstDay3;
+            daysListView[3] = lstDay4;
+            daysListView[4] = lstDay5;
+            daysListView[5] = lstWeekend1;
+            daysListView[6] = lstWeekend2;
 
+            //Initialisation d'une liste de projets pour chaque jour de la semaine
+            for (int i = 0; i < NB_DAYS_WEEK; i++)
+            {
+                projectDayLists[i] = new List<Project>();
+            }
+
+            // On attribue un liste de projets pour chaque jour de la feuille de temps
+            for (int i = 0; i < NB_DAYS_WEEK; i++)
+            {
+                weekDays[i].ProjectList = projectDayLists[i];
+            }
+           
             //Désactivation des boutons des gestion des projets
             btnAdd.IsEnabled = false;
             btnDelete.IsEnabled = false;
             btnModify.IsEnabled = false;
             btnQuit.IsEnabled = false;
-
 
         }
 
@@ -80,7 +89,28 @@ namespace Timesheet_II
                 weekDays[i] = new WeekDay((WeekDay.Day)i);
             }
         }
-        
+
+        private void btnSaveClick(object sender, RoutedEventArgs e)
+        {
+            //Création du fichier Json avec les données de la feuille de temps de l'employé
+
+            string dateMonday = weekDays[0].DayDate.ToString("ddMMyyyy");
+            ProcessingJsonData.createJsonFile(employee, dateMonday);
+        }
+        private void btnQuitClick(object sender, RoutedEventArgs e)
+        {
+            
+            MessageBoxResult result = MessageBox.Show("Êtes-vous sûr(e) de vouloir quitter?", "Attention", MessageBoxButton.YesNo, MessageBoxImage.Question);
+            if (result == MessageBoxResult.Yes)
+            {
+                this.Close();
+                Login login = new Login();
+                login.ShowDialog();
+
+            }
+
+                
+        }
 
         private void handlePickDate(object sender, SelectionChangedEventArgs e)
         {
@@ -108,22 +138,15 @@ namespace Timesheet_II
             txbEnd.Text = " au " + weekDays[6].DayDate.ToString("dddd dd MMMM yyyy");
 
 
-            //Création d'une liste DateTime avec les dates de la liste weekDays (de la feuille de temps)
-            //Cette liste affichera la date de chaque jour de la semaine dans le combobox
-            List<DateTime> dateDaysOfWeek = new List<DateTime>();
-            for (int i = 0; i < NB_DAYS_WEEK; i++)
-            {
-                dateDaysOfWeek.Add(weekDays[i].DayDate);
-            }
-
+            
             //Peuplement du combobox des jours avec les jours de la semaine
-            daysList = new List<string> {"Lundi " + dateDaysOfWeek[0].ToString("dd/MM/yyyy"),
-                                         "Mardi " + dateDaysOfWeek[1].ToString("dd/MM/yyyy"),
-                                         "Mercredi " + dateDaysOfWeek[2].ToString("dd/MM/yyyy"),
-                                         "Jeudi " + dateDaysOfWeek[3].ToString("dd/MM/yyyy"),
-                                         "Vendredi " + dateDaysOfWeek[4].ToString("dd/MM/yyyy"),
-                                         "Samedi " + dateDaysOfWeek[5].ToString("dd/MM/yyyy"),
-                                         "Dimanche " + dateDaysOfWeek[6].ToString("dd/MM/yyyy")};
+            daysList = new List<string> {"Lundi " + weekDays[0].DayDate.ToString("dd/MM/yyyy"),
+                                         "Mardi " + weekDays[1].DayDate.ToString("dd/MM/yyyy"),
+                                         "Mercredi " + weekDays[2].DayDate.ToString("dd/MM/yyyy"),
+                                         "Jeudi " + weekDays[3].DayDate.ToString("dd/MM/yyyy"),
+                                         "Vendredi " + weekDays[4].DayDate.ToString("dd/MM/yyyy"),
+                                         "Samedi " + weekDays[5].DayDate.ToString("dd/MM/yyyy"),
+                                         "Dimanche " + weekDays[6].DayDate.ToString("dd/MM/yyyy")};
 
             cbxWeekDays.ItemsSource = daysList;
            
@@ -141,64 +164,31 @@ namespace Timesheet_II
             {
                 if ((int.Parse(txtProject.Text) > 0 && (int.Parse(txtDuration.Text)) > 0))
                 {
-                    if (cbxWeekDays.Text == daysList[0])
-                    {
-                        //Affichage dans l'interface
-                        lstDay1.Items.Add(new Project { ProjectId = int.Parse(txtProject.Text), Duration = int.Parse(txtDuration.Text) });
-                        //Ajout du projet à la journée du TimeCard de l'objet employee
-                        projectListDay1.Add(new Project { ProjectId = int.Parse(txtProject.Text), Duration = int.Parse(txtDuration.Text) });
+                    for(int i = 0; i < NB_DAYS_WEEK; i++)
 
+                    {   Project project = (new Project { ProjectId = int.Parse(txtProject.Text), Duration = int.Parse(txtDuration.Text) });
+                        if (cbxWeekDays.Text == daysList[i])
+                        {
+                           /* for(int j = 0; j < projectDayLists[i].Count; j++)
+                            {
+                                if (projectDayLists[i].)
+                            }*/
+                            if (!projectDayLists[i].Contains(project))
+                            {
+                                //Affichage dans l'interface
+                                daysListView[i].Items.Add(project);
+                                //Ajout du projet à la journée du TimeCard de l'objet employee
+                                projectDayLists[i].Add(project);
+                            }
+                            else
+                            {
+                                MessageBox.Show("Projet déjà ajouté à la journée");
+                            }
+                            
 
-                    }
-                    else if (cbxWeekDays.Text == daysList[1])
-                    {
-                        lstDay2.Items.Add(new Project { ProjectId = int.Parse(txtProject.Text), Duration = int.Parse(txtDuration.Text) });
+                        }
+                    } 
 
-
-
-                        projectListDay2.Add(new Project { ProjectId = int.Parse(txtProject.Text), Duration = int.Parse(txtDuration.Text) });
-
-
-                    }
-                    else if (cbxWeekDays.Text == daysList[2])
-                    {
-                        lstDay3.Items.Add(new Project { ProjectId = int.Parse(txtProject.Text), Duration = int.Parse(txtDuration.Text) });
-
-                        projectListDay3.Add(new Project { ProjectId = int.Parse(txtProject.Text), Duration = int.Parse(txtDuration.Text) });
-
-
-                    }
-                    else if (cbxWeekDays.Text == daysList[3])
-                    {
-                        lstDay4.Items.Add(new Project { ProjectId = int.Parse(txtProject.Text), Duration = int.Parse(txtDuration.Text) });
-
-                        projectListDay4.Add(new Project { ProjectId = int.Parse(txtProject.Text), Duration = int.Parse(txtDuration.Text) });
-
-
-                    }
-                    else if (cbxWeekDays.Text == daysList[4])
-                    {
-                        lstDay5.Items.Add(new Project { ProjectId = int.Parse(txtProject.Text), Duration = int.Parse(txtDuration.Text) });
-
-                        projectListDay5.Add(new Project { ProjectId = int.Parse(txtProject.Text), Duration = int.Parse(txtDuration.Text) });
-
-
-                    }
-                    else if (cbxWeekDays.Text == daysList[5])
-                    {
-                        lstWeekend1.Items.Add(new Project { ProjectId = int.Parse(txtProject.Text), Duration = int.Parse(txtDuration.Text) });
-
-                        projectListWknd1.Add(new Project { ProjectId = int.Parse(txtProject.Text), Duration = int.Parse(txtDuration.Text) });
-
-
-                    }
-                    else if (cbxWeekDays.Text == daysList[6])
-                    {
-                        lstWeekend2.Items.Add(new Project { ProjectId = int.Parse(txtProject.Text), Duration = int.Parse(txtDuration.Text) });
-
-                        projectListWknd2.Add(new Project { ProjectId = int.Parse(txtProject.Text), Duration = int.Parse(txtDuration.Text) });
-
-                    }
                 }
                 else
                 {
@@ -212,6 +202,97 @@ namespace Timesheet_II
                 unselectAllPunchcard();
             }
 
+        }
+
+        
+
+        private void btnDelete_Click(object sender, RoutedEventArgs e)
+        {
+            Project[] selectedProject = new Project[NB_DAYS_WEEK];
+            for(int i = 0; i< NB_DAYS_WEEK; i++)
+            {
+                selectedProject[i] = daysListView[i].SelectedItem as Project;
+            }
+                    
+            try
+            {                
+                if ((int.Parse(txtProject.Text) > 0 && (int.Parse(txtDuration.Text)) > 0))
+                {
+                    for (int i = 0; i < NB_DAYS_WEEK; i++)
+                    {
+                        if (cbxWeekDays.Text == daysList[i])
+                        {
+                            int index = daysListView[i].SelectedIndex;
+
+                            if (index >= 0)
+                            {
+                                daysListView[i].Items.Remove(selectedProject[i]);
+                                projectDayLists[i].RemoveAt(index);
+                            }
+                            else
+                            {
+                                MessageBox.Show("Veuillez selectionner un projet dans la feuille de temps");
+                                unselectAllPunchcard();
+                            }
+                        }
+
+                    }
+                            
+                }
+                
+            }
+            catch (System.FormatException)
+            {
+                MessageBox.Show("Projet ou duration non valides");
+                unselectAllPunchcard();
+            }
+        }
+
+        private void btnModify_Click(object sender, RoutedEventArgs e)
+        {
+            Project[] selectedProject = new Project[NB_DAYS_WEEK];
+            for (int i = 0; i < NB_DAYS_WEEK; i++)
+            {
+                selectedProject[i] = daysListView[i].SelectedItem as Project;
+            }
+
+            try
+            {
+                if ((int.Parse(txtProject.Text) > 0 && (int.Parse(txtDuration.Text)) > 0))
+                {
+                    for (int i = 0; i < NB_DAYS_WEEK; i++)
+                    {
+                        if (cbxWeekDays.Text == daysList[i] && selectedProject[i] != null)
+                        {
+                            int index = daysListView[i].SelectedIndex;
+
+                            if (index >= 0)
+                            {
+                                selectedProject[i].ProjectId = int.Parse(txtProject.Text);
+                                selectedProject[i].Duration = int.Parse(txtDuration.Text);
+                                daysListView[i].Items.Refresh();
+
+                                projectDayLists[i][index].ProjectId = int.Parse(txtProject.Text);
+                                projectDayLists[i][index].Duration = int.Parse(txtDuration.Text);
+                            }
+                            else
+                            {
+                                MessageBox.Show("Veuillez selectionner un projet dans la feuille de temps");
+                                unselectAllPunchcard();
+                            }
+
+                        }
+
+                    }
+  
+                }
+    
+            }
+            catch (System.FormatException)
+            {
+                MessageBox.Show("Projet ou duration non valides");
+                unselectAllPunchcard();
+            }
         }
 
         /*Groupe de méthodes pour afficher la journée et les projects selectionnés sur les listes de la feuille de temps de l'employé. Cela servira à visualiser le bon projet dans la bonne journée avant de le modifier ou effacer quand l'utilisateur le sélectionne. 
@@ -300,287 +381,16 @@ namespace Timesheet_II
             }
         }
 
-        //méthode servant à effacer toutes les valeurs selectionnés dans la feuille de temps. Utile lorsque que
-        //l'utilisiteur fait une erreur de selection pour effacer ou modifier un projet dans la feuille. 
+        //méthode servant à effacer toutes les valeurs selectionnés dans la feuille de temps. Utile lorsque que l'utilisiteur fait une erreur de selection pour effacer ou modifier un projet dans la feuille. 
         private void unselectAllPunchcard()
         {
-            lstDay1.SelectedItems.Clear();
-            lstDay2.SelectedItems.Clear();
-            lstDay3.SelectedItems.Clear();
-            lstDay4.SelectedItems.Clear();
-            lstDay5.SelectedItems.Clear();
-            lstWeekend1.SelectedItems.Clear();
-            lstWeekend2.SelectedItems.Clear();
+            for (int i = 0; i < NB_DAYS_WEEK; i++)
+            {
+                daysListView[i].SelectedItems.Clear();
+            }
             cbxWeekDays.SelectedItem = null;
             txtProject.Clear();
             txtDuration.Clear();
         }
-
-        private void btnDelete_Click(object sender, RoutedEventArgs e)
-        {
-            var selectedItem1 = lstDay1.SelectedItem as Project;
-            var selectedItem2 = lstDay2.SelectedItem as Project;
-            var selectedItem3 = lstDay3.SelectedItem as Project;
-            var selectedItem4 = lstDay4.SelectedItem as Project;
-            var selectedItem5 = lstDay5.SelectedItem as Project;
-            var selectedItem6 = lstWeekend1.SelectedItem as Project;
-            var selectedItem7 = lstWeekend2.SelectedItem as Project;
-
-            try
-            {
-                if ((int.Parse(txtProject.Text) > 0 && (int.Parse(txtDuration.Text)) > 0))
-                {
-                    if (cbxWeekDays.Text == daysList[0])
-                    {
-                        int index = lstDay1.SelectedIndex;
-
-                        if (index > 0)
-                        {
-                            lstDay1.Items.Remove(selectedItem1);
-                            projectListDay1.RemoveAt(index);
-                        }
-                        else
-                        {
-                            MessageBox.Show("Veuillez selectionner un projet dans la feuille de temps");
-                            unselectAllPunchcard();
-                        }
-
-
-                    }
-                    else if (cbxWeekDays.Text == daysList[1])
-                    {
-                        int index = lstDay2.SelectedIndex;
-
-                        if (index > 0)
-                        {
-                            lstDay2.Items.Remove(selectedItem2);
-                            projectListDay2.RemoveAt(index);
-                        }
-                        else
-                        {
-                            MessageBox.Show("Veuillez selectionner un projet dans la feuille de temps");
-                            unselectAllPunchcard();
-                        }
-
-
-
-                    }
-                    else if (cbxWeekDays.Text == daysList[2])
-                    {
-                        int index = lstDay3.SelectedIndex;
-
-                        if (index > 0)
-                        {
-                            lstDay3.Items.Remove(selectedItem3);
-                            projectListDay3.RemoveAt(index);
-                        }
-                        else
-                        {
-                            MessageBox.Show("Veuillez selectionner un projet dans la feuille de temps");
-                            unselectAllPunchcard();
-                        }
-
-
-                    }
-                    else if (cbxWeekDays.Text == daysList[3])
-                    {
-                        int index = lstDay4.SelectedIndex;
-
-                        if (index > 0)
-                        {
-                            lstDay4.Items.Remove(selectedItem4);
-                            projectListDay4.RemoveAt(index);
-                        }
-                        else
-                        {
-                            MessageBox.Show("Veuillez selectionner un projet dans la feuille de temps");
-                            unselectAllPunchcard();
-                        }
-
-
-                    }
-                    else if (cbxWeekDays.Text == daysList[4])
-                    {
-                        int index = lstDay5.SelectedIndex;
-
-                        if (index > 0)
-                        {
-                            lstDay5.Items.Remove(selectedItem5);
-                            projectListDay5.RemoveAt(index);
-                        }
-                        else
-                        {
-                            MessageBox.Show("Veuillez selectionner un projet dans la feuille de temps");
-                            unselectAllPunchcard();
-                        }
-
-
-                    }
-                    else if (cbxWeekDays.Text == daysList[5])
-                    {
-                        int index = lstWeekend1.SelectedIndex;
-
-                        if (index > 0)
-                        {
-                            lstWeekend1.Items.Remove(selectedItem6);
-                            projectListWknd1.RemoveAt(index);
-                        }
-                        else
-                        {
-                            MessageBox.Show("Veuillez selectionner un projet dans la feuille de temps");
-                            unselectAllPunchcard();
-                        }
-
-
-                    }
-                    else if (cbxWeekDays.Text == daysList[6])
-                    {
-                        int index = lstWeekend2.SelectedIndex;
-
-                        if (index > 0)
-                        {
-                            lstWeekend2.Items.Remove(selectedItem7);
-                            projectListWknd2.RemoveAt(index);
-                        }
-                        else
-                        {
-                            MessageBox.Show("Veuillez selectionner un projet dans la feuille de temps");
-                            unselectAllPunchcard();
-                        }
-
-
-                    }
-                }
-                else
-                {
-                    MessageBox.Show("Veuillez selectionner un projet");
-                    unselectAllPunchcard();
-                }
-            }
-            catch (System.FormatException)
-            {
-                MessageBox.Show("Projet ou duration non valides");
-                unselectAllPunchcard();
-            }
-        }
-
-        private void btnModify_Click(object sender, RoutedEventArgs e)
-        {
-            var selectedItem1 = lstDay1.SelectedItem as Project;
-            var selectedItem2 = lstDay2.SelectedItem as Project;
-            var selectedItem3 = lstDay3.SelectedItem as Project;
-            var selectedItem4 = lstDay4.SelectedItem as Project;
-            var selectedItem5 = lstDay5.SelectedItem as Project;
-            var selectedItem6 = lstWeekend1.SelectedItem as Project;
-            var selectedItem7 = lstWeekend2.SelectedItem as Project;
-
-            try
-            {
-                if ((int.Parse(txtProject.Text) > 0 && (int.Parse(txtDuration.Text)) > 0))
-                {
-                    if (cbxWeekDays.Text == daysList[0] && selectedItem1 != null)
-                    {
-                        int index = lstDay1.SelectedIndex;
-                        selectedItem1.ProjectId = int.Parse(txtProject.Text);
-                        selectedItem1.Duration = int.Parse(txtDuration.Text);
-                        lstDay1.Items.Refresh();
-
-                        projectListDay1[index].ProjectId = int.Parse(txtProject.Text);
-                        projectListDay1[index].Duration = int.Parse(txtDuration.Text);
-
-                    }
-                    else if (cbxWeekDays.Text == daysList[1] && selectedItem2 != null)
-                    {
-                        int index = lstDay2.SelectedIndex;
-                        selectedItem2.ProjectId = int.Parse(txtProject.Text);
-                        selectedItem2.Duration = int.Parse(txtDuration.Text);
-                        lstDay2.Items.Refresh();
-
-                        projectListDay2[index].ProjectId = int.Parse(txtProject.Text);
-                        projectListDay2[index].Duration = int.Parse(txtDuration.Text);
-                    }
-                    else if (cbxWeekDays.Text == daysList[2] && selectedItem3 != null)
-                    {
-                        int index = lstDay3.SelectedIndex;
-                        selectedItem3.ProjectId = int.Parse(txtProject.Text);
-                        selectedItem3.Duration = int.Parse(txtDuration.Text);
-                        lstDay3.Items.Refresh();
-
-                        projectListDay3[index].ProjectId = int.Parse(txtProject.Text);
-                        projectListDay3[index].Duration = int.Parse(txtDuration.Text);
-                    }
-                    else if (cbxWeekDays.Text == daysList[3] && selectedItem4 != null)
-                    {
-                        int index = lstDay3.SelectedIndex;
-                        selectedItem4.ProjectId = int.Parse(txtProject.Text);
-                        selectedItem4.Duration = int.Parse(txtDuration.Text);
-                        lstDay4.Items.Refresh();
-
-                        projectListDay4[index].ProjectId = int.Parse(txtProject.Text);
-                        projectListDay4[index].Duration = int.Parse(txtDuration.Text);
-                    }
-                    else if (cbxWeekDays.Text == daysList[4] && selectedItem5 != null)
-                    {
-                        int index = lstDay5.SelectedIndex;
-                        selectedItem5.ProjectId = int.Parse(txtProject.Text);
-                        selectedItem5.Duration = int.Parse(txtDuration.Text);
-                        lstDay5.Items.Refresh();
-
-                        projectListDay5[index].ProjectId = int.Parse(txtProject.Text);
-                        projectListDay5[index].Duration = int.Parse(txtDuration.Text);
-                    }
-                    else if (cbxWeekDays.Text == daysList[5] && selectedItem6 != null)
-                    {
-                        int index = lstWeekend1.SelectedIndex;
-                        selectedItem6.ProjectId = int.Parse(txtProject.Text);
-                        selectedItem6.Duration = int.Parse(txtDuration.Text);
-                        lstWeekend1.Items.Refresh();
-
-                        projectListWknd1[index].ProjectId = int.Parse(txtProject.Text);
-                        projectListWknd1[index].Duration = int.Parse(txtDuration.Text);
-
-
-                    }
-                    else if (cbxWeekDays.Text == daysList[6] && selectedItem7 != null)
-                    {
-                        int index = lstWeekend2.SelectedIndex;
-                        selectedItem7.ProjectId = int.Parse(txtProject.Text);
-                        selectedItem7.Duration = int.Parse(txtDuration.Text);
-                        lstWeekend2.Items.Refresh();
-
-                        projectListWknd2[index].ProjectId = int.Parse(txtProject.Text);
-                        projectListWknd2[index].Duration = int.Parse(txtDuration.Text);
-                    }
-                    else
-                    {
-                        MessageBox.Show("Veuillez cliquer sur un projet pour le sélectionner");
-                        unselectAllPunchcard();
-                    }
-                }
-                else
-                {
-                    MessageBox.Show("Projet ou durée invalide");
-                    unselectAllPunchcard();
-                }
-            }
-            catch (System.FormatException)
-            {
-                MessageBox.Show("Projet ou durée invalide");
-                unselectAllPunchcard();
-            }
-        }
-        private void btnSaveClick(object sender, RoutedEventArgs e)
-        {
-            //Création du fichier Json avec les données de la feuille de temps de l'employé
-            ProcessingJsonData.createJsonFile(employee);
-        }
-
-        private void btnQuitClick(object sender, RoutedEventArgs e)
-        {
-            this.Close();
-            Login login = new Login();
-            login.ShowDialog();
-        }
-
     }
 }
