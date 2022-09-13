@@ -31,7 +31,7 @@ namespace Timesheet_II
         ListView[] daysListView;
         List<Project>[] projectDayLists;
         List<string> daysList;
-     
+
         public TimeCardUI(int employeeID)
         {
             employee = new Employee(employeeID);
@@ -43,46 +43,28 @@ namespace Timesheet_II
 
         private void WindowLoaded(object sender, RoutedEventArgs e)
         {
-
             TimeCard timeCard = new TimeCard();
             timeCard.DaysOfWeek = weekDays;
             employee.TimeCard = timeCard;
 
-            //On récupère l'ID de l'employée qui s'est connecté
             txtId.Text = employee.EmployeeID.ToString();
 
-            //On initialise l'attribut day pour chaque objet WeekDay du tableau daysOfWeek
+            disableControlButtons();
             initDaysOfWeek();
+            populateDaysListView();
+            initProjectDayLists();
+            assignProjectDayLists();
+        }
 
-            //Attribution des listViews de chaque jour de la semaine au tableau daysListView
-            daysListView[0] = lstDay1;
-            daysListView[1] = lstDay2;
-            daysListView[2] = lstDay3;
-            daysListView[3] = lstDay4;
-            daysListView[4] = lstDay5;
-            daysListView[5] = lstWeekend1;
-            daysListView[6] = lstWeekend2;
-
-            //Initialisation d'une liste de projets pour chaque jour de la semaine
-            for (int i = 0; i < NB_DAYS_WEEK; i++)
-            {
-                projectDayLists[i] = new List<Project>();
-            }
-
-            // On attribue un liste de projets pour chaque jour de la feuille de temps
-            for (int i = 0; i < NB_DAYS_WEEK; i++)
-            {
-                weekDays[i].ProjectList = projectDayLists[i];
-            }
-           
-            //Désactivation des boutons des gestion des projets
+        private void disableControlButtons()
+        {
             btnAdd.IsEnabled = false;
             btnDelete.IsEnabled = false;
             btnModify.IsEnabled = false;
-            btnQuit.IsEnabled = false;
-
+            btnSave.IsEnabled = false;
         }
 
+        //Initialise l'attribut "day" pour chaque objet "WeekDay" du tableau "daysOfWeek[]"
         private void initDaysOfWeek()
         {
             for (int i = 0; i < weekDays.Length; i++)
@@ -91,59 +73,85 @@ namespace Timesheet_II
             }
         }
 
+        //Attribue une listView pour chaque jour de la semaine au tableau daysListView
+        private void populateDaysListView()
+        {
+            daysListView[0] = lstDay1;
+            daysListView[1] = lstDay2;
+            daysListView[2] = lstDay3;
+            daysListView[3] = lstDay4;
+            daysListView[4] = lstDay5;
+            daysListView[5] = lstWeekend1;
+            daysListView[6] = lstWeekend2;
+        }
+
+        //Initialise une liste de projets pour chaque jour de la semaine
+        private void initProjectDayLists()
+        {
+            for (int i = 0; i < NB_DAYS_WEEK; i++)
+            {
+                projectDayLists[i] = new List<Project>();
+            }
+        }
+
+        //Attribue un liste de projets pour chaque jour de la feuille de temps
+        private void assignProjectDayLists()
+        {
+            for (int i = 0; i < NB_DAYS_WEEK; i++)
+            {
+                weekDays[i].ProjectList = projectDayLists[i];
+            }
+        }
+
+        //Sauvegarde les entrées de la feuille de temps dans un fichier .json
         private void btnSaveClick(object sender, RoutedEventArgs e)
         {
-            dtpSelectedDay.IsEnabled = true;
             string dateMonday = weekDays[0].DayDate.ToString("ddMMyyyy");
             string fileName = "data\\emp" + employee.EmployeeID.ToString() + "-" + dateMonday + ".json";
 
-            // Verifier si fichier existe déja
-
-            bool result = File.Exists(fileName);
-            if (result == true)
+            bool fileExist = File.Exists(fileName);
+            if (fileExist)
             {
-                MessageBoxResult message = MessageBox.Show("Fichier existant êtes-vous sur de vouloir le remplacer", "Attention", MessageBoxButton.YesNo, MessageBoxImage.Question);
-                if (message == MessageBoxResult.Yes)
+                MessageBoxResult message = MessageBox.Show(
+                                            "Cette feuille de temps existe déjà. Voulez-vous la remplacer?",
+                                            "Attention", MessageBoxButton.YesNo, MessageBoxImage.Question);
+                if (message == MessageBoxResult.No)
                 {
-                    EmployeeController.createJsonFile(employee, dateMonday);
-                    clearAllData();
-
+                    return;
                 }
             }
-            else
-            {
-                //Création du fichier Json avec les données de la feuille de temps de l'employé
-
-                EmployeeController.createJsonFile(employee, dateMonday);
-                clearAllData();
-            }
-
-
-
+            dtpSelectedDay.IsEnabled = true;
+            EmployeeController.createJsonFile(employee, dateMonday);
+            clearAllData();
         }
+
         private void btnQuitClick(object sender, RoutedEventArgs e)
         {
-            
-            MessageBoxResult result = MessageBox.Show("Êtes-vous sûr(e) de vouloir quitter?", "Attention", MessageBoxButton.YesNo, MessageBoxImage.Question);
+            MessageBoxResult result = MessageBox.Show(
+                                        "Voulez-vous vraiment quitter?",
+                                        "Attention", MessageBoxButton.YesNo, MessageBoxImage.Question);
+
             if (result == MessageBoxResult.Yes)
             {
                 this.Close();
                 Login login = new Login();
                 login.ShowDialog();
-
             }
-
-                
         }
 
+        /*
+         *  Cette méthode récupère le jour de la semaine correspondant à la date sélectionné dans le datePicker.
+         *  Calcul le décalage par défaut si le jour sélectionné est un dimanche.
+         *  Appelle les fonctions pour relier les dates aux jours et populer le comboBox. 
+         */
         private void handlePickDate(object sender, SelectionChangedEventArgs e)
         {
-            //On récupère le jour de la semaine correspondant à la date sélectionné
             DayOfWeek dayOfWeek;
-            int offset;//Décalage par défaut si le jour sélectionné est dimanche
+            int offset;
             DateTime selectedDate = (DateTime)dtpSelectedDay.SelectedDate;
             dayOfWeek = selectedDate.DayOfWeek;
-            //Calcul du décalage entre le jours courant et un élément du tableau daysOfWeek
+
+            //Calcul du décalage entre le jour courant et un élément du tableau daysOfWeek
             foreach (WeekDay day in weekDays)
             {
                 if (dayOfWeek != DayOfWeek.Sunday)
@@ -157,90 +165,98 @@ namespace Timesheet_II
                 day.DayDate = selectedDate.AddDays(offset);
             }
 
-            //Liaison entre la listeview et le tableau daysOfWeek
+            linkListviewToDaysOfWeek();
+            daysList = populatCbxWeekDays();
+            cbxWeekDays.ItemsSource = daysList;
+            enableControlButtons();
+        }
+
+        //Liaison entre la listeview et le tableau daysOfWeek
+        private void linkListviewToDaysOfWeek()
+        {
             txbStart.Text = "Semaine du " + weekDays[0].DayDate.ToString("dddd dd MMMM yyyy");
             txbEnd.Text = " au " + weekDays[6].DayDate.ToString("dddd dd MMMM yyyy");
+        } 
 
 
-            
-            //Peuplement du combobox des jours avec les jours de la semaine
+        //Peuple le combobox des jours avec les journées de la semaine
+        private List<string> populatCbxWeekDays()
+        {
             daysList = new List<string> {"Lundi " + weekDays[0].DayDate.ToString("dd/MM/yyyy"),
-                                         "Mardi " + weekDays[1].DayDate.ToString("dd/MM/yyyy"),
-                                         "Mercredi " + weekDays[2].DayDate.ToString("dd/MM/yyyy"),
-                                         "Jeudi " + weekDays[3].DayDate.ToString("dd/MM/yyyy"),
-                                         "Vendredi " + weekDays[4].DayDate.ToString("dd/MM/yyyy"),
-                                         "Samedi " + weekDays[5].DayDate.ToString("dd/MM/yyyy"),
-                                         "Dimanche " + weekDays[6].DayDate.ToString("dd/MM/yyyy")};
+                                             "Mardi " + weekDays[1].DayDate.ToString("dd/MM/yyyy"),
+                                             "Mercredi " + weekDays[2].DayDate.ToString("dd/MM/yyyy"),
+                                             "Jeudi " + weekDays[3].DayDate.ToString("dd/MM/yyyy"),
+                                             "Vendredi " + weekDays[4].DayDate.ToString("dd/MM/yyyy"),
+                                             "Samedi " + weekDays[5].DayDate.ToString("dd/MM/yyyy"),
+                                             "Dimanche " + weekDays[6].DayDate.ToString("dd/MM/yyyy")};
+            return daysList;
+        }
 
-            cbxWeekDays.ItemsSource = daysList;
-           
-            //Activation des boutons de gestion après avoir sélectionné une date
+        //Activate les boutons de gestion
+        private void enableControlButtons()
+        {
             btnAdd.IsEnabled = true;
             btnDelete.IsEnabled = true;
             btnModify.IsEnabled = true;
-            btnQuit.IsEnabled = true;
+            btnSave.IsEnabled = true;
         }
 
-
+        //Ajoute un projet et une durée à la feuille de temps
         private void btnAddClick(object sender, RoutedEventArgs e)
         {
-            // desactive date picker
             dtpSelectedDay.IsEnabled = false;
             try
             {
                 if ((int.Parse(txtProject.Text) > 0 && (int.Parse(txtDuration.Text)) > 0))
                 {
                     for (int i = 0; i < NB_DAYS_WEEK; i++)
-
                     {
                         Project project = (new Project { ProjectId = int.Parse(txtProject.Text), Duration = int.Parse(txtDuration.Text) });
-
 
                         if (cbxWeekDays.Text == daysList[i])
                         {
 
                             if (!weekDays[i].containsProject(project.ProjectId))
                             {
-                                //Affichage dans l'interface
+                                //Affiche dans l'interface
                                 daysListView[i].Items.Add(project);
-                                //Ajout du projet à la journée du TimeCard de l'objet employee
+                                //Ajoute le projet à la journée du TimeCard de l'objet employee
                                 weekDays[i].addProject(project);
                             }
                             else
                             {
-                                MessageBox.Show("Ce projet existe déjà. Vous pouvez le modifier.");
+                                MessageBox.Show("Ce projet existe déjà. Vous pouvez utilisez l'option modifier.");
                             }
-
                         }
                     }
-
                 }
+                /*
                 else
                 {
-                    MessageBox.Show("Projet ou duration non valides");
-                    unselectAllPunchcard();
+                    MessageBox.Show("Projet ou durée invalide");
+                    clearSelectedProject();
                 }
+                */
             }
             catch (System.FormatException)
             {
-                MessageBox.Show("Projet ou duration non valides");
-                unselectAllPunchcard();
+                MessageBox.Show("Projet ou durée invalide");
+                clearSelectedProject();
             }
 
         }
 
-        
-
+        //Supprime un projet de la feuille de temps
         private void btnDelete_Click(object sender, RoutedEventArgs e)
         {
             Project[] selectedProject = new Project[NB_DAYS_WEEK];
-            for(int i = 0; i< NB_DAYS_WEEK; i++)
+            for (int i = 0; i < NB_DAYS_WEEK; i++)
             {
                 selectedProject[i] = daysListView[i].SelectedItem as Project;
             }
-                    
+
             try
-            {                
+            {
                 if ((int.Parse(txtProject.Text) > 0 && (int.Parse(txtDuration.Text)) > 0))
                 {
                     for (int i = 0; i < NB_DAYS_WEEK; i++)
@@ -257,20 +273,21 @@ namespace Timesheet_II
                             else
                             {
                                 MessageBox.Show("Veuillez selectionner un projet dans la feuille de temps");
-                                unselectAllPunchcard();
+                                clearSelectedProject();
                             }
                         }
 
                     }
-                            
+
                 }
-                
+
             }
             catch (System.FormatException)
             {
                 MessageBox.Show("Projet ou duration non valides");
-                unselectAllPunchcard();
+                clearSelectedProject();
             }
+
         }
 
         private void btnModify_Click(object sender, RoutedEventArgs e)
@@ -303,30 +320,31 @@ namespace Timesheet_II
                             else
                             {
                                 MessageBox.Show("Veuillez selectionner un projet dans la feuille de temps");
-                                unselectAllPunchcard();
+                                clearSelectedProject();
                             }
 
                         }
 
                     }
-  
+
                 }
-    
+
             }
             catch (System.FormatException)
             {
                 MessageBox.Show("Projet ou duration non valides");
-                unselectAllPunchcard();
+                clearSelectedProject();
             }
         }
 
-        /*Groupe de méthodes pour afficher la journée et les projects selectionnés sur les listes de la feuille de temps de l'employé. Cela servira à visualiser le bon projet dans la bonne journée avant de le modifier ou effacer quand l'utilisateur le sélectionne. 
+        /*
+         *  Groupe de méthodes qui affiche la journée et les projets selectionnées sur les listes de la feuille de temps de l'employé. 
+         *  Sert à visualiser le projet dans la journée quand l'utilisateur le sélectionne. 
          */
         void showProject(Project p)
         {
             txtProject.Text = p.ProjectId.ToString();
             txtDuration.Text = p.Duration.ToString();
-
         }
 
         private void lstDay1_SelectionChanged(object sender, SelectionChangedEventArgs e)
@@ -406,19 +424,23 @@ namespace Timesheet_II
             }
         }
 
-        //méthode servant à effacer toutes les valeurs selectionnés dans la feuille de temps. Utile lorsque que l'utilisiteur fait une erreur de selection pour effacer ou modifier un projet dans la feuille. 
-        private void unselectAllPunchcard()
+        /*
+         *  Cette méthode sert à effacer toutes les valeurs selectionnés dans la feuille de temps. 
+         *  Utile si l'utilisiteur fait une erreur de selection pour supprimer ou modifier un projet dans la feuille. 
+         */
+        private void clearSelectedProject()
         {
             for (int i = 0; i < NB_DAYS_WEEK; i++)
             {
                 daysListView[i].SelectedItems.Clear();
             }
-            cbxWeekDays.SelectedItem = null;
-            txtProject.Clear();
-            txtDuration.Clear();
+            clearEntries();
         }
 
-        //méthode servant à effacer la feuille de temps et les projectlists. Utile lorsque que l'utilisiteur enregistre une feuille de temps pour une semaine et qu'il décide de remplir une autre feuille de temps. 
+        /*
+         * Cette méthode sert à effacer la feuille de temps et les projectlists. Utile quand l'utilisiteur enregistre
+         * une feuille de temps pour une semaine et qu'il décide de remplir une autre feuille de temps. 
+        */ 
         private void clearAllData()
         {
             for (int i = 0; i < NB_DAYS_WEEK; i++)
@@ -427,9 +449,15 @@ namespace Timesheet_II
                 projectDayLists[i].Clear();
 
             }
+            clearEntries();
+        }
+
+        private void clearEntries()
+        {
             cbxWeekDays.SelectedItem = null;
             txtProject.Clear();
             txtDuration.Clear();
         }
+
     }
 }
