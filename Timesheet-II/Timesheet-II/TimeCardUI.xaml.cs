@@ -13,7 +13,7 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
 using Timesheet_II.model;
-using Timesheet_II.utils;
+using Timesheet_II.Controller;
 
 
 namespace Timesheet_II
@@ -105,7 +105,8 @@ namespace Timesheet_II
                 MessageBoxResult message = MessageBox.Show("Fichier existant êtes-vous sur de vouloir le remplacer", "Attention", MessageBoxButton.YesNo, MessageBoxImage.Question);
                 if (message == MessageBoxResult.Yes)
                 {
-                    ProcessingJsonData.createJsonFile(employee, dateMonday);
+                    EmployeeController.createJsonFile(employee, dateMonday);
+                    clearAllData();
 
                 }
             }
@@ -113,7 +114,8 @@ namespace Timesheet_II
             {
                 //Création du fichier Json avec les données de la feuille de temps de l'employé
 
-                ProcessingJsonData.createJsonFile(employee, dateMonday);
+                EmployeeController.createJsonFile(employee, dateMonday);
+                clearAllData();
             }
 
 
@@ -188,30 +190,29 @@ namespace Timesheet_II
             {
                 if ((int.Parse(txtProject.Text) > 0 && (int.Parse(txtDuration.Text)) > 0))
                 {
-                    for(int i = 0; i < NB_DAYS_WEEK; i++)
+                    for (int i = 0; i < NB_DAYS_WEEK; i++)
 
-                    {   Project project = (new Project { ProjectId = int.Parse(txtProject.Text), Duration = int.Parse(txtDuration.Text) });
+                    {
+                        Project project = (new Project { ProjectId = int.Parse(txtProject.Text), Duration = int.Parse(txtDuration.Text) });
+
+
                         if (cbxWeekDays.Text == daysList[i])
                         {
-                           /* for(int j = 0; j < projectDayLists[i].Count; j++)
-                            {
-                                if (projectDayLists[i].)
-                            }*/
-                            if (!projectDayLists[i].Contains(project))
+
+                            if (!weekDays[i].containsProject(project.ProjectId))
                             {
                                 //Affichage dans l'interface
                                 daysListView[i].Items.Add(project);
                                 //Ajout du projet à la journée du TimeCard de l'objet employee
-                                projectDayLists[i].Add(project);
+                                weekDays[i].addProject(project);
                             }
                             else
                             {
-                                MessageBox.Show("Projet déjà ajouté à la journée");
+                                MessageBox.Show("Ce projet existe déjà. Vous pouvez le modifier.");
                             }
-                            
 
                         }
-                    } 
+                    }
 
                 }
                 else
@@ -411,6 +412,20 @@ namespace Timesheet_II
             for (int i = 0; i < NB_DAYS_WEEK; i++)
             {
                 daysListView[i].SelectedItems.Clear();
+            }
+            cbxWeekDays.SelectedItem = null;
+            txtProject.Clear();
+            txtDuration.Clear();
+        }
+
+        //méthode servant à effacer la feuille de temps et les projectlists. Utile lorsque que l'utilisiteur enregistre une feuille de temps pour une semaine et qu'il décide de remplir une autre feuille de temps. 
+        private void clearAllData()
+        {
+            for (int i = 0; i < NB_DAYS_WEEK; i++)
+            {
+                daysListView[i].Items.Clear();
+                projectDayLists[i].Clear();
+
             }
             cbxWeekDays.SelectedItem = null;
             txtProject.Clear();

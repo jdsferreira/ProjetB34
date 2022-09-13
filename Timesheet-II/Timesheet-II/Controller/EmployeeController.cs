@@ -82,5 +82,43 @@ namespace Timesheet_II.Controller
             return messages.ToString();
 
         }
+
+        public static void createJsonFile(Employee employee, string dateMonday)
+        {
+
+
+            string fileName = "data\\emp" + employee.EmployeeID.ToString() + "-" + dateMonday + ".json";
+            try
+            {
+                JsonSerializerOptions serializingOptions = new JsonSerializerOptions { WriteIndented = true };
+
+
+                string employeeJson = JsonSerializer.Serialize<Employee>(employee, serializingOptions);
+
+                File.WriteAllText(fileName, employeeJson);
+
+                MessageBox.Show("Fichier enregistré avec succès.");
+            }
+            catch (FileNotFoundException e)
+            {
+                MessageBox.Show("Fichier introuvable : " + fileName);
+            }
+            catch (IOException e)
+            {
+                MessageBox.Show("Une erreur est survenue : " + e.Message);
+            }
+            catch (JsonException e)
+            {
+                MessageBox.Show("Erreur JSON : " + e.Message);
+            }
+            catch (Exception e)
+            {
+                MessageBox.Show("Erreur  : " + e.Message);
+
+                MessageBox.Show("Source  : " + e.StackTrace);
+            }
+
+
+        }
     }
 }

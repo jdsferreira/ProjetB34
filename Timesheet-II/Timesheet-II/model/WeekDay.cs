@@ -76,6 +76,20 @@ namespace Timesheet_II.model
             projectList.Add(project);
         }
 
+        public bool containsProject(int projectId)
+        {
+            foreach
+                (Project project in projectList)
+            {
+                if (project.ProjectId == projectId)
+                {
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
         /*public Day getDay()
         {
             return day;
