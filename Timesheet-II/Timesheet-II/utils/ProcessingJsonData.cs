@@ -45,11 +45,11 @@ namespace Timesheet_II.utils
 
         }*/
 
-        public static void createJsonFile(Employee employee)
+        public static void createJsonFile(Employee employee, string dateMonday)
         {
 
 
-            string fileName = "data\\" + employee.EmployeeID.ToString() + ".json";
+            string fileName = "data\\emp" + employee.EmployeeID.ToString() + "-" + dateMonday + ".json";
             try
             {
                 JsonSerializerOptions serializingOptions = new JsonSerializerOptions { WriteIndented = true };
@@ -62,7 +62,7 @@ namespace Timesheet_II.utils
                 // MessageBox.Show(employeeJson);
 
 
-                MessageBox.Show("Feuille de temps sauvegardée");
+                MessageBox.Show("Fichier enregistré avec succès.");
             }
             catch (FileNotFoundException e)
             {
