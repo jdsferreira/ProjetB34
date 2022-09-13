@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -92,10 +93,30 @@ namespace Timesheet_II
 
         private void btnSaveClick(object sender, RoutedEventArgs e)
         {
-            //Création du fichier Json avec les données de la feuille de temps de l'employé
-
             string dateMonday = weekDays[0].DayDate.ToString("ddMMyyyy");
-            ProcessingJsonData.createJsonFile(employee, dateMonday);
+            string fileName = "data\\emp" + employee.EmployeeID.ToString() + "-" + dateMonday + ".json";
+
+            // Verifier si fichier existe déja
+
+            bool result = File.Exists(fileName);
+            if (result == true)
+            {
+                MessageBoxResult message = MessageBox.Show("Fichier existant êtes-vous sur de vouloir le remplacer", "Attention", MessageBoxButton.YesNo, MessageBoxImage.Question);
+                if (message == MessageBoxResult.Yes)
+                {
+                    ProcessingJsonData.createJsonFile(employee, dateMonday);
+
+                }
+            }
+            else
+            {
+                //Création du fichier Json avec les données de la feuille de temps de l'employé
+
+                ProcessingJsonData.createJsonFile(employee, dateMonday);
+            }
+
+
+
         }
         private void btnQuitClick(object sender, RoutedEventArgs e)
         {
