@@ -93,6 +93,7 @@ namespace Timesheet_II
 
         private void btnSaveClick(object sender, RoutedEventArgs e)
         {
+            dtpSelectedDay.IsEnabled = true;
             string dateMonday = weekDays[0].DayDate.ToString("ddMMyyyy");
             string fileName = "data\\emp" + employee.EmployeeID.ToString() + "-" + dateMonday + ".json";
 
@@ -181,6 +182,8 @@ namespace Timesheet_II
 
         private void btnAddClick(object sender, RoutedEventArgs e)
         {
+            // desactive date picker
+            dtpSelectedDay.IsEnabled = false;
             try
             {
                 if ((int.Parse(txtProject.Text) > 0 && (int.Parse(txtDuration.Text)) > 0))
