@@ -19,78 +19,68 @@ namespace Timesheet_II
     public partial class ValidationUI : Window
     {
         Employee employee;
-        /* L'attribut daysListView est un tableau d'objet ListView qui servira à faciliter la gestion
-         * de l'affichage des listes des projets pour chaque jour de la semaine
+        /* 
+         *  L'attribut daysListView est un tableau d'objet ListView qui servira à faciliter la gestion
+         *  de l'affichage des listes des projets pour chaque jour de la semaine
          */
         ListView[] daysListView;
         public ValidationUI()
         {
             InitializeComponent();
             daysListView = new ListView[7];
-
         }
 
-        private void btnFind_Click(object sender, RoutedEventArgs ex)
+        private void btnLoadTimecard_Click(object sender, RoutedEventArgs ex)
         {
-
             OpenFileDialog openFileDialog = new OpenFileDialog();
             openFileDialog.Title = "Sélectionner une carte de temps";
             openFileDialog.Filter = "Fichiers JSON (*.json)|*.json";
             openFileDialog.InitialDirectory = @"Data\";
-            if (openFileDialog.ShowDialog() == true)
-            {
-                string fileName = openFileDialog.FileName;
-                string jsonData = EmployeeController.loadJsonData(fileName);
-
-                if(!string.IsNullOrEmpty(jsonData)) {
-                    employee = EmployeeController.jsonToEmployee(jsonData);
-                    if(employee != null)
-                    {
-                        txbResults.Text = string.Empty;
-                        //MessageBox.Show("Employé : " + employee.ToString());
-                        /*
-                         * On met à jour les listes des projets des jours de la semaine. La mise à jour
-                         * doit se faire avec une collection de type ObservableCollection afin de mettre
-                         *  à jour la liste avec les bonnes données lors du chargement d'une nouvelle 
-                         *  feuille de temps
-                         */
-                        for (int i = 0; i < daysListView.Length; i++)
-                        {
-                            ObservableCollection<Project> sourceCollection = new ObservableCollection<Project>(employee.TimeCard.DaysOfWeek[i].ProjectList);
-                            daysListView[i].ItemsSource = sourceCollection;
-                    }
-                    txtId.Text = employee.EmployeeID.ToString();
-                        /*
-                         * On active le bouton de validation de la carte
-                         */
-                        btnValidate.IsEnabled = true;
-
-                    }
-                    else
-                    {
-                        MessageBox.Show("Un problème est survenue lors du chargement de la feuille de temps",
-                                        "Erreur!", MessageBoxButton.OK, MessageBoxImage.Error);
-                    }
-                    
-                }
-                else
-                {
-                    MessageBox.Show("Un problème est survenue lors du chargement de la feuille de temps",
-                                        "Erreur!", MessageBoxButton.OK, MessageBoxImage.Error);
-                }
-
-
-
-
-            }
-            else
+            
+            if (openFileDialog.ShowDialog() == false)
             {
                 MessageBox.Show("Aucune feuille de temps n'a été sélectionné", "Attention",
                                 MessageBoxButton.OK, MessageBoxImage.Error);
+                return;
             }
+
+            string fileName = openFileDialog.FileName;
+            string jsonData = EmployeeController.loadJsonData(fileName);
+
+            if (string.IsNullOrEmpty(jsonData))
+            {
+                MessageBox.Show("Un problème est survenue lors du chargement de la feuille de temps",
+                                "Erreur!", MessageBoxButton.OK, MessageBoxImage.Error);
+                return;
+            }
+
+            employee = EmployeeController.jsonToEmployee(jsonData);
+            if(employee == null)
+            {
+                MessageBox.Show("Un problème est survenue lors du chargement de la feuille de temps",
+                                "Erreur!", MessageBoxButton.OK, MessageBoxImage.Error);
+                return;
+            }
+
+            txbResults.Text = string.Empty;
+            /*
+            *  Mise à jour des listes des projets des jours de la semaine. La mise à jour
+            *  doit se faire avec une collection de type ObservableCollection afin de mettre
+            *  à jour la liste avec les bonnes données lors du chargement d'une nouvelle 
+            *  feuille de temps
+            */
+            for (int i = 0; i < daysListView.Length; i++)
+            {
+                ObservableCollection<Project> sourceCollection = new ObservableCollection<Project>(employee.TimeCard.DaysOfWeek[i].ProjectList);
+                daysListView[i].ItemsSource = sourceCollection;
+            }
+            txtId.Text = employee.EmployeeID.ToString();
+            // Le bouton de validation de la carte s'active
+            btnValidate.IsEnabled = true;  
+            
         }
 
-            private void btnQuitterClic(object sender, RoutedEventArgs e)
+        private void btnQuitterClic(object sender, RoutedEventArgs e)
         {
             this.Close();
             new Login().ShowDialog();
@@ -115,14 +105,13 @@ namespace Timesheet_II
             txbResults.Text = string.Empty;
         }
 
+        /*
+         *  On appelle les méthode de validation de la classe RulesValidation afin de lancer
+         *  une série de validatation sur la feuille de temps 
+         */
         private void btnValidateClick(object sender, RoutedEventArgs e)
         {
             Message messages = new Message();
-            //MessageBox.Show(Calculation.getOfficeWorkTimePerWeek(employee.TimeCard.DaysOfWeek).ToString());
-            /*
-             * On appelle les méthode de validation de la classe RulesValidation afin de lancer
-             * une série de validatation sur la feuille de temps 
-             */
             string result = EmployeeController.validateTimeCard(employee, messages);
             if (!string.IsNullOrEmpty(result))
             {
