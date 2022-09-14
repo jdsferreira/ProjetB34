@@ -8,15 +8,12 @@ namespace Timesheet_II.utils
 {
     public class RulesValidation
     {
-        
-
-
-        /**
-        * Règles 1 et 2 : Cette methode verifie si l'employé a travaillé le nombre d'heures
-        * minimales au bureau par semaine excluant le télétravail.
-        * Remrque : les règles 1 et 2 sont mutuellement exclusive, et c'est ce qui justifie
-        * leur vérification dans une même méthode
-        */
+        /*
+         * Règles 1 et 2 : Cette methode verifie si l'employé a travaillé le nombre d'heures
+         * minimales au bureau par semaine excluant le télétravail.
+         * Remarque : les règles 1 et 2 sont mutuellement exclusive, et c'est ce qui justifie
+         * leur vérification dans une même méthode
+         */
         public static void verifyMinWorkHoursPerWeek(Employee employee, Message messages)
         {
             //Semaine de travail minimale pour les employés de production et d'exploitation
@@ -59,17 +56,17 @@ namespace Timesheet_II.utils
          * Règle 4 : Cette methode verifie que les employés de l’administration ne doivent pas faire
          * plus de 10 heures de télétravail par semaine.
          */
-        public static void verifyMaxTeleworkHoursPerWeekAdmin(Employee employee, Message messages)
+        public static void verifyMaxRemoteHoursPerWeekAdmin(Employee employee, Message messages)
         {
 
-            const double MAX_TELEWORK_HOURS_A_WEEK = 10;
+            const double MAX_REMOTEWORK_HOURS_A_WEEK = 10;
             WeekDay[] daysOfWeek = employee.TimeCard.DaysOfWeek;
             EmployeeType employeeType = employee.getEmployeeType();
             if (employeeType == EmployeeType.ADMINISTRATION)
             {
-                double totalHours = Calculation.getTeleWorkTimePerWeek(daysOfWeek);
+                double totalHours = Calculation.getRemoteWorkTimePerWeek(daysOfWeek);
 
-                if (totalHours > MAX_TELEWORK_HOURS_A_WEEK)
+                if (totalHours > MAX_REMOTEWORK_HOURS_A_WEEK)
                 {
                     messages.addMessage("Nombre maximal d'heures de télétravail par semaine DÉPASSÉ");
                 }
@@ -88,20 +85,21 @@ namespace Timesheet_II.utils
             {
                 MINIMUM_WORKED_HOURS_A_DAY = 4;
             }
+
             WeekDay[] daysOfWeek = employee.TimeCard.DaysOfWeek;
             for (int i = 0; i < daysOfWeek.Length; ++i)
             {
                 WeekDay weekDay = daysOfWeek[i];
-                if (weekDay.isBusinessDay())
+                if (!weekDay.isBusinessDay())
                 {
-                    double totalHours = Calculation.getOfficeWorkTimePerDay(weekDay);
+                    return;
+                }
 
-                    if (totalHours < MINIMUM_WORKED_HOURS_A_DAY)
-                    {
-                        String message = " : Nombre minimal d'heures de travail au bureau par jour ouvrable NON ATTEINT";
-                        messages.addMessage(weekDay.DayValue + message);
-
-                    }
+                double totalHours = Calculation.getOfficeWorkTimePerDay(weekDay);
+                if (totalHours < MINIMUM_WORKED_HOURS_A_DAY)
+                {
+                    String message = " : Nombre minimal d'heures de travail au bureau par jour ouvrable NON ATTEINT";
+                    messages.addMessage(weekDay.DayValue + message);
                 }
             }
         }
@@ -185,7 +183,6 @@ namespace Timesheet_II.utils
          *  -Le télétravail est autorisé durant une telle journée
          *  -Pas de journée de congé férié en fin de semaine.
          */
-
         public static void verifyHoliday(Employee employee, Message messages)
         {
             WeekDay[] daysOfWeek = employee.TimeCard.DaysOfWeek;

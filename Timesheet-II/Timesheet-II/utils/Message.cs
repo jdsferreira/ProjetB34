@@ -5,7 +5,8 @@ namespace Timesheet_II.utils
     public class Message
     {
         private List<String> messageList;
-        public List<String> MessageList { 
+        public List<String> MessageList 
+        { 
             get 
             { 
                 return messageList; 

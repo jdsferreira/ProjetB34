@@ -74,7 +74,7 @@ namespace Timesheet_II.Controller
         {
             RulesValidation.verifyMinWorkHoursPerWeek(employee, messages);
             RulesValidation.verifyMaxWorkHoursPerWeek(employee, messages);
-            RulesValidation.verifyMaxTeleworkHoursPerWeekAdmin(employee, messages);
+            RulesValidation.verifyMaxRemoteHoursPerWeekAdmin(employee, messages);
             RulesValidation.verifyMinimumWorkedHourPerBusinessDay(employee, messages);
             RulesValidation.verifyMaxTimePerDay(employee, messages);
             RulesValidation.verifySickLeave(employee, messages);
