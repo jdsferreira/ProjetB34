@@ -35,15 +35,6 @@ namespace Timesheet_II.Controller
             return employee;
         }
 
-        public static void employeeToJson(Employee employee)
-        {
-            /*
-             * Sérialiser l'employé vers une chaine JSON et écrire cette chaine dans un fichier 
-               <employeeID>.json dans le répertoire data (devrait s'appeler timecards_dir
-             */
-
-        }
-
         /*
          * Cette méthode retourne, sous forme d'une chaine de caractères, le contenu d'un fichier 
          * dont le nom (avec le chemin d'accès) lui a été passé en paramèrte.

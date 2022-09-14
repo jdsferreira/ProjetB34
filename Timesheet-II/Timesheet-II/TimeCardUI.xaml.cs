@@ -127,8 +127,14 @@ namespace Timesheet_II
 
         private void btnInitializeClick(object sender, RoutedEventArgs e)
         {
-            dtpSelectedDay.IsEnabled = true;
-            clearAllData();
+            MessageBoxResult message = MessageBox.Show(
+                                            "Toutes données non enregistré sera perdue. Voulez-vous continuer?",
+                                            "Attention", MessageBoxButton.YesNo, MessageBoxImage.Question);
+            if (message == MessageBoxResult.Yes)
+            {
+                dtpSelectedDay.IsEnabled = true;
+                clearAllData();
+            }
         }
 
         private void btnQuitClick(object sender, RoutedEventArgs e)
