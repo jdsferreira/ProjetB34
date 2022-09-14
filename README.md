@@ -14,6 +14,9 @@ Divers documents liés au projet (gestion du projets, modélisation UML, journau
 
 Contient le code source du projet, réalisée avec Visual Studio 2022
 
+###Feuilles_de_temps(tests)
+Contient des fichiers fichiers JSON représentant des feuilles de temps pour les tests sur l'interface graphique
+
 ##exécutable
 
 Le dossier executable-C# contient l'exécutable de l'application. Il s'agit d'une application à interface graphique qui démarre
