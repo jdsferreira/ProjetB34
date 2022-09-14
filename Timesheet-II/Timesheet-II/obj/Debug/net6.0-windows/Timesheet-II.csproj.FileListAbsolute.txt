@@ -1,0 +1,191 @@
+F:\Natacha\Rosemont\Session 5 - 2022-08-08\Projet - 420-B34-RO\Sprint 2\Timesheet-II\Timesheet-II\obj\Debug\net6.0-windows\Timesheet-II.csproj.AssemblyReference.cache
+F:\Natacha\Rosemont\Session 5 - 2022-08-08\Projet - 420-B34-RO\Sprint 2\Timesheet-II\Timesheet-II\obj\Debug\net6.0-windows\Login.g.cs
+F:\Natacha\Rosemont\Session 5 - 2022-08-08\Projet - 420-B34-RO\Sprint 2\Timesheet-II\Timesheet-II\obj\Debug\net6.0-windows\MainWindow.g.cs
+F:\Natacha\Rosemont\Session 5 - 2022-08-08\Projet - 420-B34-RO\Sprint 2\Timesheet-II\Timesheet-II\obj\Debug\net6.0-windows\App.g.cs
+F:\Natacha\Rosemont\Session 5 - 2022-08-08\Projet - 420-B34-RO\Sprint 2\Timesheet-II\Timesheet-II\obj\Debug\net6.0-windows\Timesheet-II_MarkupCompile.cache
+F:\Natacha\Rosemont\Session 5 - 2022-08-08\Projet - 420-B34-RO\Sprint 2\Timesheet-II\Timesheet-II\obj\Debug\net6.0-windows\Timesheet-II_MarkupCompile.lref
+F:\Natacha\Rosemont\Session 5 - 2022-08-08\Projet - 420-B34-RO\Sprint 2\Timesheet-II\Timesheet-II\bin\Debug\net6.0-windows\Timesheet-II.exe
+F:\Natacha\Rosemont\Session 5 - 2022-08-08\Projet - 420-B34-RO\Sprint 2\Timesheet-II\Timesheet-II\bin\Debug\net6.0-windows\Timesheet-II.deps.json
+F:\Natacha\Rosemont\Session 5 - 2022-08-08\Projet - 420-B34-RO\Sprint 2\Timesheet-II\Timesheet-II\bin\Debug\net6.0-windows\Timesheet-II.runtimeconfig.json
+F:\Natacha\Rosemont\Session 5 - 2022-08-08\Projet - 420-B34-RO\Sprint 2\Timesheet-II\Timesheet-II\bin\Debug\net6.0-windows\Timesheet-II.dll
+F:\Natacha\Rosemont\Session 5 - 2022-08-08\Projet - 420-B34-RO\Sprint 2\Timesheet-II\Timesheet-II\bin\Debug\net6.0-windows\Timesheet-II.pdb
+F:\Natacha\Rosemont\Session 5 - 2022-08-08\Projet - 420-B34-RO\Sprint 2\Timesheet-II\Timesheet-II\obj\Debug\net6.0-windows\Login.baml
+F:\Natacha\Rosemont\Session 5 - 2022-08-08\Projet - 420-B34-RO\Sprint 2\Timesheet-II\Timesheet-II\obj\Debug\net6.0-windows\MainWindow.baml
+F:\Natacha\Rosemont\Session 5 - 2022-08-08\Projet - 420-B34-RO\Sprint 2\Timesheet-II\Timesheet-II\obj\Debug\net6.0-windows\Timesheet-II.g.resources
+F:\Natacha\Rosemont\Session 5 - 2022-08-08\Projet - 420-B34-RO\Sprint 2\Timesheet-II\Timesheet-II\obj\Debug\net6.0-windows\Timesheet-II.GeneratedMSBuildEditorConfig.editorconfig
+F:\Natacha\Rosemont\Session 5 - 2022-08-08\Projet - 420-B34-RO\Sprint 2\Timesheet-II\Timesheet-II\obj\Debug\net6.0-windows\Timesheet-II.AssemblyInfoInputs.cache
+F:\Natacha\Rosemont\Session 5 - 2022-08-08\Projet - 420-B34-RO\Sprint 2\Timesheet-II\Timesheet-II\obj\Debug\net6.0-windows\Timesheet-II.AssemblyInfo.cs
+F:\Natacha\Rosemont\Session 5 - 2022-08-08\Projet - 420-B34-RO\Sprint 2\Timesheet-II\Timesheet-II\obj\Debug\net6.0-windows\Timesheet-II.csproj.CoreCompileInputs.cache
+F:\Natacha\Rosemont\Session 5 - 2022-08-08\Projet - 420-B34-RO\Sprint 2\Timesheet-II\Timesheet-II\obj\Debug\net6.0-windows\Timesheet-II.dll
+F:\Natacha\Rosemont\Session 5 - 2022-08-08\Projet - 420-B34-RO\Sprint 2\Timesheet-II\Timesheet-II\obj\Debug\net6.0-windows\refint\Timesheet-II.dll
+F:\Natacha\Rosemont\Session 5 - 2022-08-08\Projet - 420-B34-RO\Sprint 2\Timesheet-II\Timesheet-II\obj\Debug\net6.0-windows\Timesheet-II.pdb
+F:\Natacha\Rosemont\Session 5 - 2022-08-08\Projet - 420-B34-RO\Sprint 2\Timesheet-II\Timesheet-II\obj\Debug\net6.0-windows\Timesheet-II.genruntimeconfig.cache
+F:\Natacha\Rosemont\Session 5 - 2022-08-08\Projet - 420-B34-RO\Sprint 2\Timesheet-II\Timesheet-II\obj\Debug\net6.0-windows\ref\Timesheet-II.dll
+F:\Natacha\Rosemont\Session 5 - 2022-08-08\Projet - 420-B34-RO\Sprint 2\Timesheet-II\Timesheet-II\obj\Debug\net6.0-windows\Punchcard.g.cs
+F:\Natacha\Rosemont\Session 5 - 2022-08-08\Projet - 420-B34-RO\Sprint 2\Timesheet-II\Timesheet-II\obj\Debug\net6.0-windows\Validation.g.cs
+F:\Natacha\Rosemont\Session 5 - 2022-08-08\Projet - 420-B34-RO\Sprint 2\Timesheet-II\Timesheet-II\obj\Debug\net6.0-windows\Punchcard.baml
+F:\Natacha\Rosemont\Session 5 - 2022-08-08\Projet - 420-B34-RO\Sprint 2\Timesheet-II\Timesheet-II\obj\Debug\net6.0-windows\Validation.baml
+C:\Users\Jarvis\Documents\Wpf\Timesheet-II\Timesheet-II\bin\Debug\net6.0-windows\Timesheet-II.exe
+C:\Users\Jarvis\Documents\Wpf\Timesheet-II\Timesheet-II\bin\Debug\net6.0-windows\Timesheet-II.deps.json
+C:\Users\Jarvis\Documents\Wpf\Timesheet-II\Timesheet-II\bin\Debug\net6.0-windows\Timesheet-II.runtimeconfig.json
+C:\Users\Jarvis\Documents\Wpf\Timesheet-II\Timesheet-II\bin\Debug\net6.0-windows\Timesheet-II.dll
+C:\Users\Jarvis\Documents\Wpf\Timesheet-II\Timesheet-II\bin\Debug\net6.0-windows\Timesheet-II.pdb
+C:\Users\Jarvis\Documents\Wpf\Timesheet-II\Timesheet-II\obj\Debug\net6.0-windows\Timesheet-II.csproj.AssemblyReference.cache
+C:\Users\Jarvis\Documents\Wpf\Timesheet-II\Timesheet-II\obj\Debug\net6.0-windows\Login.g.cs
+C:\Users\Jarvis\Documents\Wpf\Timesheet-II\Timesheet-II\obj\Debug\net6.0-windows\MainWindow.g.cs
+C:\Users\Jarvis\Documents\Wpf\Timesheet-II\Timesheet-II\obj\Debug\net6.0-windows\Punchcard.g.cs
+C:\Users\Jarvis\Documents\Wpf\Timesheet-II\Timesheet-II\obj\Debug\net6.0-windows\Validation.g.cs
+C:\Users\Jarvis\Documents\Wpf\Timesheet-II\Timesheet-II\obj\Debug\net6.0-windows\App.g.cs
+C:\Users\Jarvis\Documents\Wpf\Timesheet-II\Timesheet-II\obj\Debug\net6.0-windows\Timesheet-II_MarkupCompile.cache
+C:\Users\Jarvis\Documents\Wpf\Timesheet-II\Timesheet-II\obj\Debug\net6.0-windows\Timesheet-II_MarkupCompile.lref
+C:\Users\Jarvis\Documents\Wpf\Timesheet-II\Timesheet-II\obj\Debug\net6.0-windows\Login.baml
+C:\Users\Jarvis\Documents\Wpf\Timesheet-II\Timesheet-II\obj\Debug\net6.0-windows\MainWindow.baml
+C:\Users\Jarvis\Documents\Wpf\Timesheet-II\Timesheet-II\obj\Debug\net6.0-windows\Punchcard.baml
+C:\Users\Jarvis\Documents\Wpf\Timesheet-II\Timesheet-II\obj\Debug\net6.0-windows\Validation.baml
+C:\Users\Jarvis\Documents\Wpf\Timesheet-II\Timesheet-II\obj\Debug\net6.0-windows\Timesheet-II.g.resources
+C:\Users\Jarvis\Documents\Wpf\Timesheet-II\Timesheet-II\obj\Debug\net6.0-windows\Timesheet-II.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Jarvis\Documents\Wpf\Timesheet-II\Timesheet-II\obj\Debug\net6.0-windows\Timesheet-II.AssemblyInfoInputs.cache
+C:\Users\Jarvis\Documents\Wpf\Timesheet-II\Timesheet-II\obj\Debug\net6.0-windows\Timesheet-II.AssemblyInfo.cs
+C:\Users\Jarvis\Documents\Wpf\Timesheet-II\Timesheet-II\obj\Debug\net6.0-windows\Timesheet-II.csproj.CoreCompileInputs.cache
+C:\Users\Jarvis\Documents\Wpf\Timesheet-II\Timesheet-II\obj\Debug\net6.0-windows\Timesheet-II.dll
+C:\Users\Jarvis\Documents\Wpf\Timesheet-II\Timesheet-II\obj\Debug\net6.0-windows\refint\Timesheet-II.dll
+C:\Users\Jarvis\Documents\Wpf\Timesheet-II\Timesheet-II\obj\Debug\net6.0-windows\Timesheet-II.pdb
+C:\Users\Jarvis\Documents\Wpf\Timesheet-II\Timesheet-II\obj\Debug\net6.0-windows\Timesheet-II.genruntimeconfig.cache
+C:\Users\Jarvis\Documents\Wpf\Timesheet-II\Timesheet-II\obj\Debug\net6.0-windows\ref\Timesheet-II.dll
+C:\Users\phili\Documents\GitHub\ProjetB34\Timesheet-II\Timesheet-II\bin\Debug\net6.0-windows\Timesheet-II.exe
+C:\Users\phili\Documents\GitHub\ProjetB34\Timesheet-II\Timesheet-II\bin\Debug\net6.0-windows\Timesheet-II.deps.json
+C:\Users\phili\Documents\GitHub\ProjetB34\Timesheet-II\Timesheet-II\bin\Debug\net6.0-windows\Timesheet-II.runtimeconfig.json
+C:\Users\phili\Documents\GitHub\ProjetB34\Timesheet-II\Timesheet-II\bin\Debug\net6.0-windows\Timesheet-II.dll
+C:\Users\phili\Documents\GitHub\ProjetB34\Timesheet-II\Timesheet-II\bin\Debug\net6.0-windows\Timesheet-II.pdb
+C:\Users\phili\Documents\GitHub\ProjetB34\Timesheet-II\Timesheet-II\obj\Debug\net6.0-windows\Timesheet-II.csproj.AssemblyReference.cache
+C:\Users\phili\Documents\GitHub\ProjetB34\Timesheet-II\Timesheet-II\obj\Debug\net6.0-windows\Login.g.cs
+C:\Users\phili\Documents\GitHub\ProjetB34\Timesheet-II\Timesheet-II\obj\Debug\net6.0-windows\MainWindow.g.cs
+C:\Users\phili\Documents\GitHub\ProjetB34\Timesheet-II\Timesheet-II\obj\Debug\net6.0-windows\Punchcard.g.cs
+C:\Users\phili\Documents\GitHub\ProjetB34\Timesheet-II\Timesheet-II\obj\Debug\net6.0-windows\Validation.g.cs
+C:\Users\phili\Documents\GitHub\ProjetB34\Timesheet-II\Timesheet-II\obj\Debug\net6.0-windows\App.g.cs
+C:\Users\phili\Documents\GitHub\ProjetB34\Timesheet-II\Timesheet-II\obj\Debug\net6.0-windows\Timesheet-II_MarkupCompile.cache
+C:\Users\phili\Documents\GitHub\ProjetB34\Timesheet-II\Timesheet-II\obj\Debug\net6.0-windows\Timesheet-II_MarkupCompile.lref
+C:\Users\phili\Documents\GitHub\ProjetB34\Timesheet-II\Timesheet-II\obj\Debug\net6.0-windows\Login.baml
+C:\Users\phili\Documents\GitHub\ProjetB34\Timesheet-II\Timesheet-II\obj\Debug\net6.0-windows\MainWindow.baml
+C:\Users\phili\Documents\GitHub\ProjetB34\Timesheet-II\Timesheet-II\obj\Debug\net6.0-windows\Punchcard.baml
+C:\Users\phili\Documents\GitHub\ProjetB34\Timesheet-II\Timesheet-II\obj\Debug\net6.0-windows\Validation.baml
+C:\Users\phili\Documents\GitHub\ProjetB34\Timesheet-II\Timesheet-II\obj\Debug\net6.0-windows\Timesheet-II.g.resources
+C:\Users\phili\Documents\GitHub\ProjetB34\Timesheet-II\Timesheet-II\obj\Debug\net6.0-windows\Timesheet-II.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\phili\Documents\GitHub\ProjetB34\Timesheet-II\Timesheet-II\obj\Debug\net6.0-windows\Timesheet-II.AssemblyInfoInputs.cache
+C:\Users\phili\Documents\GitHub\ProjetB34\Timesheet-II\Timesheet-II\obj\Debug\net6.0-windows\Timesheet-II.AssemblyInfo.cs
+C:\Users\phili\Documents\GitHub\ProjetB34\Timesheet-II\Timesheet-II\obj\Debug\net6.0-windows\Timesheet-II.csproj.CoreCompileInputs.cache
+C:\Users\phili\Documents\GitHub\ProjetB34\Timesheet-II\Timesheet-II\obj\Debug\net6.0-windows\Timesheet-II.dll
+C:\Users\phili\Documents\GitHub\ProjetB34\Timesheet-II\Timesheet-II\obj\Debug\net6.0-windows\refint\Timesheet-II.dll
+C:\Users\phili\Documents\GitHub\ProjetB34\Timesheet-II\Timesheet-II\obj\Debug\net6.0-windows\Timesheet-II.pdb
+C:\Users\phili\Documents\GitHub\ProjetB34\Timesheet-II\Timesheet-II\obj\Debug\net6.0-windows\Timesheet-II.genruntimeconfig.cache
+C:\Users\phili\Documents\GitHub\ProjetB34\Timesheet-II\Timesheet-II\obj\Debug\net6.0-windows\ref\Timesheet-II.dll
+C:\Users\jdsfe\Documents\GitHub\ProjetB34\Timesheet-II\Timesheet-II\bin\Debug\net6.0-windows\Timesheet-II.exe
+C:\Users\jdsfe\Documents\GitHub\ProjetB34\Timesheet-II\Timesheet-II\bin\Debug\net6.0-windows\Timesheet-II.deps.json
+C:\Users\jdsfe\Documents\GitHub\ProjetB34\Timesheet-II\Timesheet-II\bin\Debug\net6.0-windows\Timesheet-II.runtimeconfig.json
+C:\Users\jdsfe\Documents\GitHub\ProjetB34\Timesheet-II\Timesheet-II\bin\Debug\net6.0-windows\Timesheet-II.dll
+C:\Users\jdsfe\Documents\GitHub\ProjetB34\Timesheet-II\Timesheet-II\bin\Debug\net6.0-windows\Timesheet-II.pdb
+C:\Users\jdsfe\Documents\GitHub\ProjetB34\Timesheet-II\Timesheet-II\obj\Debug\net6.0-windows\Timesheet-II.csproj.AssemblyReference.cache
+C:\Users\jdsfe\Documents\GitHub\ProjetB34\Timesheet-II\Timesheet-II\obj\Debug\net6.0-windows\Login.g.cs
+C:\Users\jdsfe\Documents\GitHub\ProjetB34\Timesheet-II\Timesheet-II\obj\Debug\net6.0-windows\App.g.cs
+C:\Users\jdsfe\Documents\GitHub\ProjetB34\Timesheet-II\Timesheet-II\obj\Debug\net6.0-windows\Timesheet-II_MarkupCompile.cache
+C:\Users\jdsfe\Documents\GitHub\ProjetB34\Timesheet-II\Timesheet-II\obj\Debug\net6.0-windows\Timesheet-II_MarkupCompile.lref
+C:\Users\jdsfe\Documents\GitHub\ProjetB34\Timesheet-II\Timesheet-II\obj\Debug\net6.0-windows\Login.baml
+C:\Users\jdsfe\Documents\GitHub\ProjetB34\Timesheet-II\Timesheet-II\obj\Debug\net6.0-windows\Timesheet-II.g.resources
+C:\Users\jdsfe\Documents\GitHub\ProjetB34\Timesheet-II\Timesheet-II\obj\Debug\net6.0-windows\Timesheet-II.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\jdsfe\Documents\GitHub\ProjetB34\Timesheet-II\Timesheet-II\obj\Debug\net6.0-windows\Timesheet-II.AssemblyInfoInputs.cache
+C:\Users\jdsfe\Documents\GitHub\ProjetB34\Timesheet-II\Timesheet-II\obj\Debug\net6.0-windows\Timesheet-II.AssemblyInfo.cs
+C:\Users\jdsfe\Documents\GitHub\ProjetB34\Timesheet-II\Timesheet-II\obj\Debug\net6.0-windows\Timesheet-II.csproj.CoreCompileInputs.cache
+C:\Users\jdsfe\Documents\GitHub\ProjetB34\Timesheet-II\Timesheet-II\obj\Debug\net6.0-windows\Timesheet-II.dll
+C:\Users\jdsfe\Documents\GitHub\ProjetB34\Timesheet-II\Timesheet-II\obj\Debug\net6.0-windows\refint\Timesheet-II.dll
+C:\Users\jdsfe\Documents\GitHub\ProjetB34\Timesheet-II\Timesheet-II\obj\Debug\net6.0-windows\Timesheet-II.pdb
+C:\Users\jdsfe\Documents\GitHub\ProjetB34\Timesheet-II\Timesheet-II\obj\Debug\net6.0-windows\Timesheet-II.genruntimeconfig.cache
+C:\Users\jdsfe\Documents\GitHub\ProjetB34\Timesheet-II\Timesheet-II\obj\Debug\net6.0-windows\ref\Timesheet-II.dll
+C:\SAUVEGARDE\Sprint2\Timesheet-II\Timesheet-II\bin\Debug\net6.0-windows\Timesheet-II.exe
+C:\SAUVEGARDE\Sprint2\Timesheet-II\Timesheet-II\bin\Debug\net6.0-windows\Timesheet-II.deps.json
+C:\SAUVEGARDE\Sprint2\Timesheet-II\Timesheet-II\bin\Debug\net6.0-windows\Timesheet-II.runtimeconfig.json
+C:\SAUVEGARDE\Sprint2\Timesheet-II\Timesheet-II\bin\Debug\net6.0-windows\Timesheet-II.dll
+C:\SAUVEGARDE\Sprint2\Timesheet-II\Timesheet-II\bin\Debug\net6.0-windows\Timesheet-II.pdb
+C:\SAUVEGARDE\Sprint2\Timesheet-II\Timesheet-II\bin\Debug\net6.0-windows\Newtonsoft.Json.dll
+C:\SAUVEGARDE\Sprint2\Timesheet-II\Timesheet-II\obj\Debug\net6.0-windows\Timesheet-II.csproj.AssemblyReference.cache
+C:\SAUVEGARDE\Sprint2\Timesheet-II\Timesheet-II\obj\Debug\net6.0-windows\Login.g.cs
+C:\SAUVEGARDE\Sprint2\Timesheet-II\Timesheet-II\obj\Debug\net6.0-windows\MainWindow.g.cs
+C:\SAUVEGARDE\Sprint2\Timesheet-II\Timesheet-II\obj\Debug\net6.0-windows\Punchcard.g.cs
+C:\SAUVEGARDE\Sprint2\Timesheet-II\Timesheet-II\obj\Debug\net6.0-windows\Validation.g.cs
+C:\SAUVEGARDE\Sprint2\Timesheet-II\Timesheet-II\obj\Debug\net6.0-windows\App.g.cs
+C:\SAUVEGARDE\Sprint2\Timesheet-II\Timesheet-II\obj\Debug\net6.0-windows\Timesheet-II_MarkupCompile.cache
+C:\SAUVEGARDE\Sprint2\Timesheet-II\Timesheet-II\obj\Debug\net6.0-windows\Timesheet-II_MarkupCompile.lref
+C:\SAUVEGARDE\Sprint2\Timesheet-II\Timesheet-II\obj\Debug\net6.0-windows\Login.baml
+C:\SAUVEGARDE\Sprint2\Timesheet-II\Timesheet-II\obj\Debug\net6.0-windows\MainWindow.baml
+C:\SAUVEGARDE\Sprint2\Timesheet-II\Timesheet-II\obj\Debug\net6.0-windows\Punchcard.baml
+C:\SAUVEGARDE\Sprint2\Timesheet-II\Timesheet-II\obj\Debug\net6.0-windows\Validation.baml
+C:\SAUVEGARDE\Sprint2\Timesheet-II\Timesheet-II\obj\Debug\net6.0-windows\Timesheet-II.g.resources
+C:\SAUVEGARDE\Sprint2\Timesheet-II\Timesheet-II\obj\Debug\net6.0-windows\Timesheet-II.GeneratedMSBuildEditorConfig.editorconfig
+C:\SAUVEGARDE\Sprint2\Timesheet-II\Timesheet-II\obj\Debug\net6.0-windows\Timesheet-II.AssemblyInfoInputs.cache
+C:\SAUVEGARDE\Sprint2\Timesheet-II\Timesheet-II\obj\Debug\net6.0-windows\Timesheet-II.AssemblyInfo.cs
+C:\SAUVEGARDE\Sprint2\Timesheet-II\Timesheet-II\obj\Debug\net6.0-windows\Timesheet-II.csproj.CoreCompileInputs.cache
+C:\SAUVEGARDE\Sprint2\Timesheet-II\Timesheet-II\obj\Debug\net6.0-windows\Timesheet-II.csproj.CopyComplete
+C:\SAUVEGARDE\Sprint2\Timesheet-II\Timesheet-II\obj\Debug\net6.0-windows\Timesheet-II.dll
+C:\SAUVEGARDE\Sprint2\Timesheet-II\Timesheet-II\obj\Debug\net6.0-windows\refint\Timesheet-II.dll
+C:\SAUVEGARDE\Sprint2\Timesheet-II\Timesheet-II\obj\Debug\net6.0-windows\Timesheet-II.pdb
+C:\SAUVEGARDE\Sprint2\Timesheet-II\Timesheet-II\obj\Debug\net6.0-windows\Timesheet-II.genruntimeconfig.cache
+C:\SAUVEGARDE\Sprint2\Timesheet-II\Timesheet-II\obj\Debug\net6.0-windows\ref\Timesheet-II.dll
+F:\Natacha\Projet\ProjetB34\Timesheet-II\Timesheet-II\bin\Debug\net6.0-windows\Timesheet-II.exe
+F:\Natacha\Projet\ProjetB34\Timesheet-II\Timesheet-II\bin\Debug\net6.0-windows\Timesheet-II.deps.json
+F:\Natacha\Projet\ProjetB34\Timesheet-II\Timesheet-II\bin\Debug\net6.0-windows\Timesheet-II.runtimeconfig.json
+F:\Natacha\Projet\ProjetB34\Timesheet-II\Timesheet-II\bin\Debug\net6.0-windows\Timesheet-II.dll
+F:\Natacha\Projet\ProjetB34\Timesheet-II\Timesheet-II\bin\Debug\net6.0-windows\Timesheet-II.pdb
+F:\Natacha\Projet\ProjetB34\Timesheet-II\Timesheet-II\obj\Debug\net6.0-windows\Timesheet-II.csproj.AssemblyReference.cache
+F:\Natacha\Projet\ProjetB34\Timesheet-II\Timesheet-II\obj\Debug\net6.0-windows\Login.g.cs
+F:\Natacha\Projet\ProjetB34\Timesheet-II\Timesheet-II\obj\Debug\net6.0-windows\App.g.cs
+F:\Natacha\Projet\ProjetB34\Timesheet-II\Timesheet-II\obj\Debug\net6.0-windows\Timesheet-II_MarkupCompile.cache
+F:\Natacha\Projet\ProjetB34\Timesheet-II\Timesheet-II\obj\Debug\net6.0-windows\Timesheet-II_MarkupCompile.lref
+F:\Natacha\Projet\ProjetB34\Timesheet-II\Timesheet-II\obj\Debug\net6.0-windows\Login.baml
+F:\Natacha\Projet\ProjetB34\Timesheet-II\Timesheet-II\obj\Debug\net6.0-windows\Timesheet-II.g.resources
+F:\Natacha\Projet\ProjetB34\Timesheet-II\Timesheet-II\obj\Debug\net6.0-windows\Timesheet-II.GeneratedMSBuildEditorConfig.editorconfig
+F:\Natacha\Projet\ProjetB34\Timesheet-II\Timesheet-II\obj\Debug\net6.0-windows\Timesheet-II.AssemblyInfoInputs.cache
+F:\Natacha\Projet\ProjetB34\Timesheet-II\Timesheet-II\obj\Debug\net6.0-windows\Timesheet-II.AssemblyInfo.cs
+F:\Natacha\Projet\ProjetB34\Timesheet-II\Timesheet-II\obj\Debug\net6.0-windows\Timesheet-II.csproj.CoreCompileInputs.cache
+F:\Natacha\Projet\ProjetB34\Timesheet-II\Timesheet-II\obj\Debug\net6.0-windows\Timesheet-II.csproj.CopyComplete
+F:\Natacha\Projet\ProjetB34\Timesheet-II\Timesheet-II\obj\Debug\net6.0-windows\Timesheet-II.dll
+F:\Natacha\Projet\ProjetB34\Timesheet-II\Timesheet-II\obj\Debug\net6.0-windows\refint\Timesheet-II.dll
+F:\Natacha\Projet\ProjetB34\Timesheet-II\Timesheet-II\obj\Debug\net6.0-windows\Timesheet-II.pdb
+F:\Natacha\Projet\ProjetB34\Timesheet-II\Timesheet-II\obj\Debug\net6.0-windows\Timesheet-II.genruntimeconfig.cache
+F:\Natacha\Projet\ProjetB34\Timesheet-II\Timesheet-II\obj\Debug\net6.0-windows\ref\Timesheet-II.dll
+F:\Natacha\Projet\ProjetB34\Timesheet-II\Timesheet-II\obj\Debug\net6.0-windows\TimeCardUI.g.cs
+F:\Natacha\Projet\ProjetB34\Timesheet-II\Timesheet-II\obj\Debug\net6.0-windows\ValidationUI.g.cs
+F:\Natacha\Projet\ProjetB34\Timesheet-II\Timesheet-II\obj\Debug\net6.0-windows\TimeCardUI.baml
+F:\Natacha\Projet\ProjetB34\Timesheet-II\Timesheet-II\obj\Debug\net6.0-windows\ValidationUI.baml
+C:\Users\jdsfe\Documents\GitHub\ProjetB34\Timesheet-II\Timesheet-II\obj\Debug\net6.0-windows\TimeCardUI.g.cs
+C:\Users\jdsfe\Documents\GitHub\ProjetB34\Timesheet-II\Timesheet-II\obj\Debug\net6.0-windows\ValidationUI.g.cs
+C:\Users\jdsfe\Documents\GitHub\ProjetB34\Timesheet-II\Timesheet-II\bin\Debug\net6.0-windows\System.Text.Json.dll
+C:\Users\jdsfe\Documents\GitHub\ProjetB34\Timesheet-II\Timesheet-II\obj\Debug\net6.0-windows\TimeCardUI.baml
+C:\Users\jdsfe\Documents\GitHub\ProjetB34\Timesheet-II\Timesheet-II\obj\Debug\net6.0-windows\ValidationUI.baml
+C:\Users\jdsfe\Documents\GitHub\ProjetB34\Timesheet-II\Timesheet-II\obj\Debug\net6.0-windows\Timesheet-II.csproj.CopyComplete
+F:\Natacha\Projet\ProjetB34\Timesheet-II\Timesheet-II\bin\Debug\net6.0-windows\System.Text.Json.dll
+C:\Cours AEC\Session 5\Cours\Développement d'applications\projet\Projet\Version finale\Timesheet-II\Timesheet-II\bin\Debug\net6.0-windows\Timesheet-II.exe
+C:\Cours AEC\Session 5\Cours\Développement d'applications\projet\Projet\Version finale\Timesheet-II\Timesheet-II\bin\Debug\net6.0-windows\Timesheet-II.deps.json
+C:\Cours AEC\Session 5\Cours\Développement d'applications\projet\Projet\Version finale\Timesheet-II\Timesheet-II\bin\Debug\net6.0-windows\Timesheet-II.runtimeconfig.json
+C:\Cours AEC\Session 5\Cours\Développement d'applications\projet\Projet\Version finale\Timesheet-II\Timesheet-II\bin\Debug\net6.0-windows\Timesheet-II.dll
+C:\Cours AEC\Session 5\Cours\Développement d'applications\projet\Projet\Version finale\Timesheet-II\Timesheet-II\bin\Debug\net6.0-windows\Timesheet-II.pdb
+C:\Cours AEC\Session 5\Cours\Développement d'applications\projet\Projet\Version finale\Timesheet-II\Timesheet-II\bin\Debug\net6.0-windows\System.Text.Json.dll
+C:\Cours AEC\Session 5\Cours\Développement d'applications\projet\Projet\Version finale\Timesheet-II\Timesheet-II\obj\Debug\net6.0-windows\Timesheet-II.csproj.AssemblyReference.cache
+C:\Cours AEC\Session 5\Cours\Développement d'applications\projet\Projet\Version finale\Timesheet-II\Timesheet-II\obj\Debug\net6.0-windows\Login.g.cs
+C:\Cours AEC\Session 5\Cours\Développement d'applications\projet\Projet\Version finale\Timesheet-II\Timesheet-II\obj\Debug\net6.0-windows\TimeCardUI.g.cs
+C:\Cours AEC\Session 5\Cours\Développement d'applications\projet\Projet\Version finale\Timesheet-II\Timesheet-II\obj\Debug\net6.0-windows\ValidationUI.g.cs
+C:\Cours AEC\Session 5\Cours\Développement d'applications\projet\Projet\Version finale\Timesheet-II\Timesheet-II\obj\Debug\net6.0-windows\App.g.cs
+C:\Cours AEC\Session 5\Cours\Développement d'applications\projet\Projet\Version finale\Timesheet-II\Timesheet-II\obj\Debug\net6.0-windows\Timesheet-II_MarkupCompile.cache
+C:\Cours AEC\Session 5\Cours\Développement d'applications\projet\Projet\Version finale\Timesheet-II\Timesheet-II\obj\Debug\net6.0-windows\Timesheet-II_MarkupCompile.lref
+C:\Cours AEC\Session 5\Cours\Développement d'applications\projet\Projet\Version finale\Timesheet-II\Timesheet-II\obj\Debug\net6.0-windows\Login.baml
+C:\Cours AEC\Session 5\Cours\Développement d'applications\projet\Projet\Version finale\Timesheet-II\Timesheet-II\obj\Debug\net6.0-windows\TimeCardUI.baml
+C:\Cours AEC\Session 5\Cours\Développement d'applications\projet\Projet\Version finale\Timesheet-II\Timesheet-II\obj\Debug\net6.0-windows\ValidationUI.baml
+C:\Cours AEC\Session 5\Cours\Développement d'applications\projet\Projet\Version finale\Timesheet-II\Timesheet-II\obj\Debug\net6.0-windows\Timesheet-II.g.resources
+C:\Cours AEC\Session 5\Cours\Développement d'applications\projet\Projet\Version finale\Timesheet-II\Timesheet-II\obj\Debug\net6.0-windows\Timesheet-II.GeneratedMSBuildEditorConfig.editorconfig
+C:\Cours AEC\Session 5\Cours\Développement d'applications\projet\Projet\Version finale\Timesheet-II\Timesheet-II\obj\Debug\net6.0-windows\Timesheet-II.AssemblyInfoInputs.cache
+C:\Cours AEC\Session 5\Cours\Développement d'applications\projet\Projet\Version finale\Timesheet-II\Timesheet-II\obj\Debug\net6.0-windows\Timesheet-II.AssemblyInfo.cs
+C:\Cours AEC\Session 5\Cours\Développement d'applications\projet\Projet\Version finale\Timesheet-II\Timesheet-II\obj\Debug\net6.0-windows\Timesheet-II.csproj.CoreCompileInputs.cache
+C:\Cours AEC\Session 5\Cours\Développement d'applications\projet\Projet\Version finale\Timesheet-II\Timesheet-II\obj\Debug\net6.0-windows\Timesheet-II.csproj.CopyComplete
+C:\Cours AEC\Session 5\Cours\Développement d'applications\projet\Projet\Version finale\Timesheet-II\Timesheet-II\obj\Debug\net6.0-windows\Timesheet-II.dll
+C:\Cours AEC\Session 5\Cours\Développement d'applications\projet\Projet\Version finale\Timesheet-II\Timesheet-II\obj\Debug\net6.0-windows\refint\Timesheet-II.dll
+C:\Cours AEC\Session 5\Cours\Développement d'applications\projet\Projet\Version finale\Timesheet-II\Timesheet-II\obj\Debug\net6.0-windows\Timesheet-II.pdb
+C:\Cours AEC\Session 5\Cours\Développement d'applications\projet\Projet\Version finale\Timesheet-II\Timesheet-II\obj\Debug\net6.0-windows\Timesheet-II.genruntimeconfig.cache
+C:\Cours AEC\Session 5\Cours\Développement d'applications\projet\Projet\Version finale\Timesheet-II\Timesheet-II\obj\Debug\net6.0-windows\ref\Timesheet-II.dll

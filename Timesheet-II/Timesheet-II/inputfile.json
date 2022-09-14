@@ -1,0 +1,49 @@
+{
+  "numero employe": 1100,
+  "jour1": [
+    {
+      "projet": 400,
+      "minutes": 300
+    },
+    {
+      "projet": 500,
+      "minutes": 210
+    },
+    {
+      "projet": 990,
+      "minutes": 100
+    }
+  ],
+
+  "jour2": [
+    {
+      "projet": 400,
+      "minutes": 500
+    }
+  ],
+  "jour3": [
+    {
+      "projet": 400,
+      "minutes": 450
+    }
+  ],
+  "jour4": [
+    {
+      "projet": 500,
+      "minutes": 435
+    }
+  ],
+  "jour5": [
+    {
+        "projet": 500,
+        "minutes": 500
+      }
+  ],
+  "weekend1": [],
+  "weekend2": [
+    {
+      "projet": 950,
+      "minutes": 400
+    }
+  ]
+}
