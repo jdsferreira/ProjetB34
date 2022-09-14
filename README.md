@@ -2,7 +2,7 @@
 
 ##Spécifications
 
-Le projet a été compilé avec la JDK 11, minimum requis pour exécuter le programme.
+Le projet a été compilé avec le SDK .NET6, minimum requis pour exécuter le programme.
 
 ##Contenu des répertoires
 
@@ -10,16 +10,15 @@ Le projet a été compilé avec la JDK 11, minimum requis pour exécuter le prog
 
 Divers documents liés au projet (gestion du projets, modélisation UML, journaux de bord des membres)
 
-###TimeSheet 
+###TimeSheetII
 
-Contient le code source du projet, réalisée avec l'IDE ItelliJ.
+Contient le code source du projet, réalisée avec Visual Studio 2022
 
 ##exécutable
 
-Le dossier exécutable contient l'exécutable TimeSheet.jar, qui doit être exécuté en ligne de commande, comme suit : 
+Le dossier executable-C# contient l'exécutable de l'application. Il s'agit d'une application à interface graphique qui démarre
+sur une fenêtre de login (connexion). Celle propose deux options : 
+*L'option Employée : connexion avec **un numéro d'employé** et le mot de passe **admin**
+*L'option Responsable : connexion avec l'identifiant **admin** et le mot de passe **admin**.
 
-__java -jar TimeSheet.jar inputfile.json result.json__, avec
-
-_inputfile.json_ : fichier d'entrées au format JSON, contenant les données de la feuille de temps à valider.
-
-_result.json_ : fichier de sortie contenant les résultats de la validation
+Pour simplifier, les mots de passe ont été préenregistrés dans l'interface. Même remarque pour l'identifiant du responsable.
