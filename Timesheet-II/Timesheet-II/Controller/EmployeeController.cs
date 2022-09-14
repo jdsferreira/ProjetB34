@@ -92,12 +92,11 @@ namespace Timesheet_II.Controller
             {
                 JsonSerializerOptions serializingOptions = new JsonSerializerOptions { WriteIndented = true };
 
-
                 string employeeJson = JsonSerializer.Serialize<Employee>(employee, serializingOptions);
 
                 File.WriteAllText(fileName, employeeJson);
 
-                MessageBox.Show("Fichier enregistré avec succès.");
+                MessageBox.Show("Feuille de temps enregistrée avec succès.");
             }
             catch (FileNotFoundException e)
             {

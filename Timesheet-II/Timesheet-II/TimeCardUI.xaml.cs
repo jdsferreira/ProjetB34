@@ -125,6 +125,12 @@ namespace Timesheet_II
             clearAllData();
         }
 
+        private void btnInitializeClick(object sender, RoutedEventArgs e)
+        {
+            dtpSelectedDay.IsEnabled = true;
+            clearAllData();
+        }
+
         private void btnQuitClick(object sender, RoutedEventArgs e)
         {
             MessageBoxResult result = MessageBox.Show(
