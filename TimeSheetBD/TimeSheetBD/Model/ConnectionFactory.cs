@@ -6,7 +6,7 @@ namespace TimeSheetBD.Model
     public class ConnectionFactory
     {
         private static MySqlConnection connection = null;
-        private static string connexionString = @"server=localhost;userid=root;database=contacts";
+        private static string connexionString = @"server=localhost;userid=root;database=TimeSheetDB";
         public static MySqlConnection getConnection()
         {
             try
