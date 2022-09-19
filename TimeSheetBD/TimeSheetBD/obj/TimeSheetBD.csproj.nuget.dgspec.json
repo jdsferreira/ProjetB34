@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Cours AEC\\Session 5\\Cours\\Développement d'applications\\projet\\Projet\\Projet_sprint3\\TimeSheetBD\\TimeSheetBD.csproj": {}
+    "C:\\Cours AEC\\Session 5\\Cours\\Développement d'applications\\projet\\Projet\\Projet sprint3\\TimeSheetBD\\TimeSheetBD\\TimeSheetBD.csproj": {}
   },
   "projects": {
-    "C:\\Cours AEC\\Session 5\\Cours\\Développement d'applications\\projet\\Projet\\Projet_sprint3\\TimeSheetBD\\TimeSheetBD.csproj": {
+    "C:\\Cours AEC\\Session 5\\Cours\\Développement d'applications\\projet\\Projet\\Projet sprint3\\TimeSheetBD\\TimeSheetBD\\TimeSheetBD.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Cours AEC\\Session 5\\Cours\\Développement d'applications\\projet\\Projet\\Projet_sprint3\\TimeSheetBD\\TimeSheetBD.csproj",
+        "projectUniqueName": "C:\\Cours AEC\\Session 5\\Cours\\Développement d'applications\\projet\\Projet\\Projet sprint3\\TimeSheetBD\\TimeSheetBD\\TimeSheetBD.csproj",
         "projectName": "TimeSheetBD",
-        "projectPath": "C:\\Cours AEC\\Session 5\\Cours\\Développement d'applications\\projet\\Projet\\Projet_sprint3\\TimeSheetBD\\TimeSheetBD.csproj",
+        "projectPath": "C:\\Cours AEC\\Session 5\\Cours\\Développement d'applications\\projet\\Projet\\Projet sprint3\\TimeSheetBD\\TimeSheetBD\\TimeSheetBD.csproj",
         "packagesPath": "C:\\Users\\14389\\.nuget\\packages\\",
-        "outputPath": "C:\\Cours AEC\\Session 5\\Cours\\Développement d'applications\\projet\\Projet\\Projet_sprint3\\TimeSheetBD\\obj\\",
+        "outputPath": "C:\\Cours AEC\\Session 5\\Cours\\Développement d'applications\\projet\\Projet\\Projet sprint3\\TimeSheetBD\\TimeSheetBD\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files\\dotnet\\sdk\\NuGetFallbackFolder"
@@ -42,6 +42,12 @@
       "frameworks": {
         "net6.0-windows7.0": {
           "targetAlias": "net6.0-windows",
+          "dependencies": {
+            "MySql.Data": {
+              "target": "Package",
+              "version": "[8.0.30, )"
+            }
+          },
           "imports": [
             "net461",
             "net462",
