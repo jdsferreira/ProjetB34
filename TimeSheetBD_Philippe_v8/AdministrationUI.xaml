@@ -1,0 +1,33 @@
+﻿<Window x:Class="TimeSheetBD.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:TimeSheetBD"
+        mc:Ignorable="d"
+        Title="Modification du mot de passe" Height="450" Width="800">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="5*"/>
+            <RowDefinition Height="6*"/>
+            <RowDefinition Height="2*"/>
+        </Grid.RowDefinitions>
+        <StackPanel Grid.Row="0" Margin="0,0,0,46" Grid.RowSpan="2">
+            <TextBlock Text="Login de l'utilisateur : " Margin="5, 2, 5, 2"/>
+            <TextBox x:Name="txtLogin" Margin="5, 2, 5, 2" />
+            <TextBlock Text="Ancien mot de passe : " Margin="5, 2, 5, 2"/>
+            <PasswordBox x:Name="passBoxAncienMP" Margin="5, 2, 5, 2"/>
+            <TextBlock Text="Nouveau mot de passe : " Margin="5, 2, 5, 2"/>
+            <PasswordBox x:Name="passBoxNouveauMP" Margin="5, 2, 5, 2"/>
+            <TextBlock Text="Confirmer le nouveau mot de passe : " Margin="5, 2, 5, 2"/>
+            <PasswordBox x:Name="passBoxConfirmationNouveauMP" Margin="5, 2, 5, 2"/>
+            <WrapPanel Margin="5, 2, 5, 2">
+                <Button x:Name="btnModifier" Content="Modifier" Margin="5" Width="80" Click="btnModfiierClic"/>
+                <Button x:Name="btnEffacer" Content="Effacer" Margin="5" Width="80" Click="btnEffacerClic"/>
+                <Button x:Name="btnQuitter" Content="Quitter" Margin="5" Width="80" Click="btnQuitterClic"/>
+            </WrapPanel>
+        </StackPanel>
+    </Grid>
+
+</Window>
