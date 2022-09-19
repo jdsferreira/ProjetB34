@@ -9,19 +9,19 @@ namespace TimeSheetBD.Model
 {
     public class Employee
     {
-        private int employeeID;
-        public int EmployeeID
+        private int employeeId;
+        public int EmployeeId
         {
             set
             {
                 if(value > 0)
                 {
-                    employeeID = value;
+                    employeeId = value;
                 }
             }
             get
             {
-                return employeeID;
+                return employeeId;
             }
 
         }
@@ -129,7 +129,7 @@ namespace TimeSheetBD.Model
         {
             if (employeeID > 0 && (gender == 'M' || gender == 'F') && (role.Equals("Manager") || role.Equals("Employee")))
             {
-                this.employeeID = employeeID;
+                this.employeeId = employeeID;
                 this.firstName = firstName;
                 this.lastName = lastName;
                 this.address = address;
