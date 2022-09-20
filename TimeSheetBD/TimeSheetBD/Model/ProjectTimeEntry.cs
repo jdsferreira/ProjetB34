@@ -15,6 +15,18 @@ namespace TimeSheetBD.Model
      */
     public class ProjectTimeEntry
     {
+		private Employee employee;
+		public Employee Employee
+		{
+			set
+            {
+                employee = value;
+            }
+            get
+            {
+                return employee;
+            }
+		}
         private Project project;
         public Project Project
         {
@@ -62,6 +74,11 @@ namespace TimeSheetBD.Model
             this.project = project;
             this.duration = duration;
             this.date = date;
+        }
+		public ProjectTimeEntry(Employee employee, Project project, int duration, DateTime date):
+		this(project, duration, date)
+        {
+            this.employee = employee;
         }
     }
 }

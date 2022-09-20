@@ -174,7 +174,7 @@ namespace TimeSheetBD.Model
         }
         public override string ToString()
         {
-            return "ID : " + EmployeeID + "\nFirstName : " + firstName + 
+            return "ID : " + EmployeeId + "\nFirstName : " + firstName + 
                 "\nLastName : " + lastName;
         }
     }
