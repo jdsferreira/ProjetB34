@@ -17,10 +17,10 @@ CREATE TABLE Employee(
   firstName VARCHAR(50) NOT NULL, 
   lastName VARCHAR(50) NOT NULL,
   address VARCHAR(100),
-  gender CHAR(1) NOT NULL CHECK(gender IN('M', 'F')),
-  login VARCHAR(25), 
+  gender CHAR(1) NOT NULL CHECK(gender IN('M', 'F')) NOT NULL,
+  login VARCHAR(25) NOT NULL, 
   password VARCHAR(40),
-  role VARCHAR(25) CHECK(role in('Employee', 'Manager')),
+  role VARCHAR(25) CHECK(role in('Employee', 'Manager')) NOT NULL,
   CONSTRAINT Pk_Employee PRIMARY KEY(employeeId)
   );
 
