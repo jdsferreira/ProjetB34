@@ -21,6 +21,9 @@
     <Page Update="View\LoginUI.xaml">
       <SubType>Designer</SubType>
     </Page>
+    <Page Update="View\ProjectUI.xaml">
+      <SubType>Designer</SubType>
+    </Page>
     <Page Update="View\TimeCardUI.xaml">
       <SubType>Designer</SubType>
     </Page>

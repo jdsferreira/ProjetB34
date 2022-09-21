@@ -24,5 +24,13 @@ namespace TimeSheetBD.View
         {
             InitializeComponent();
         }
+
+        // accèes temporaire à l'interface Gestion de projet
+        private void btnAccessProjectMangemnt_Click(object sender, RoutedEventArgs e)
+        {
+            ProjectUI projectUI = new ProjectUI();
+            this.Close();
+            projectUI.ShowDialog();
+        }
     }
 }

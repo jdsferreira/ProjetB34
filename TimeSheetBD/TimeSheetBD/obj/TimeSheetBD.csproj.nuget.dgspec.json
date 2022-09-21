@@ -1,27 +1,28 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Cours AEC\\Session 5\\Cours\\Développement d'applications\\projet\\Projet\\Projet sprint3\\TimeSheetBD\\TimeSheetBD\\TimeSheetBD.csproj": {}
+    "F:\\Natacha\\Projet\\ProjetB34\\TimeSheetBD\\TimeSheetBD\\TimeSheetBD.csproj": {}
   },
   "projects": {
-    "C:\\Cours AEC\\Session 5\\Cours\\Développement d'applications\\projet\\Projet\\Projet sprint3\\TimeSheetBD\\TimeSheetBD\\TimeSheetBD.csproj": {
+    "F:\\Natacha\\Projet\\ProjetB34\\TimeSheetBD\\TimeSheetBD\\TimeSheetBD.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Cours AEC\\Session 5\\Cours\\Développement d'applications\\projet\\Projet\\Projet sprint3\\TimeSheetBD\\TimeSheetBD\\TimeSheetBD.csproj",
+        "projectUniqueName": "F:\\Natacha\\Projet\\ProjetB34\\TimeSheetBD\\TimeSheetBD\\TimeSheetBD.csproj",
         "projectName": "TimeSheetBD",
-        "projectPath": "C:\\Cours AEC\\Session 5\\Cours\\Développement d'applications\\projet\\Projet\\Projet sprint3\\TimeSheetBD\\TimeSheetBD\\TimeSheetBD.csproj",
-        "packagesPath": "C:\\Users\\14389\\.nuget\\packages\\",
-        "outputPath": "C:\\Cours AEC\\Session 5\\Cours\\Développement d'applications\\projet\\Projet\\Projet sprint3\\TimeSheetBD\\TimeSheetBD\\obj\\",
+        "projectPath": "F:\\Natacha\\Projet\\ProjetB34\\TimeSheetBD\\TimeSheetBD\\TimeSheetBD.csproj",
+        "packagesPath": "C:\\Users\\Le PC du Gamer\\.nuget\\packages\\",
+        "outputPath": "F:\\Natacha\\Projet\\ProjetB34\\TimeSheetBD\\TimeSheetBD\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
-          "C:\\Program Files\\dotnet\\sdk\\NuGetFallbackFolder"
+          "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
         ],
         "configFilePaths": [
-          "C:\\Users\\14389\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Users\\Le PC du Gamer\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
         "originalTargetFrameworks": [
-          "net6.0-windows"
+          "net6.0-windows7.0"
         ],
         "sources": {
           "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
@@ -54,8 +55,7 @@
             "net47",
             "net471",
             "net472",
-            "net48",
-            "net481"
+            "net48"
           ],
           "assetTargetFallback": true,
           "warn": true,
@@ -67,7 +67,7 @@
               "privateAssets": "none"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\6.0.400\\RuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\6.0.304\\RuntimeIdentifierGraph.json"
         }
       }
     }
