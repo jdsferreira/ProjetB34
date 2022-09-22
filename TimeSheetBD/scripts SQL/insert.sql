@@ -12,8 +12,16 @@ VALUES
 	(1002, 'Radagast', 'Le brun', 'Valinor','M','emp-1002', SHA1('pwd-1002'), 'Employee');	
 
 
-INSERT INTO Project(projectId)
-VALUES (600), (700), (800), (900), (1000), (1001), (1002), (1003);
+INSERT INTO Project(projectId, projectName, projectDescription)
+VALUES	(600, 'Big Husky', 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.'), 
+	(700, 'Apollo', 'Proin pellentesque ultricies suscipit. Integer id porta metus.'), 
+	(800, 'Astro', 'Integer pulvinar felis ac viverra malesuada.'),
+	(801, 'Barcelona', 'Ut libero metus, lacinia quis turpis sit amet, bibendum ullamcorper velit.'),
+	(900, 'Phoenix', 'Suspendisse euismod hendrerit pretium.'), 
+	(1000, 'FreshMove', 'Sed sagittis purus at magna consectetur efficitur.'), 
+	(1001, 'Steamy Ray', 'Phasellus sit amet ipsum blandit, malesuada ex aliquet, blandit nulla.'), 
+	(1002, 'Aurora', 'Etiam aliquet ipsum vitae sollicitudin elementum.'), 
+	(1003, 'Firecracker', 'Praesent sit amet enim turpis.');
 
 
 

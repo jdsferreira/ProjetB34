@@ -7,7 +7,9 @@ DROP TABLE IF EXISTS Project;
 DROP TABLE IF EXISTS Employee;  
 
 CREATE TABLE Project(
-  projectId INTEGER CHECK(projectId > 0),   
+  projectId INTEGER CHECK(projectId > 0),
+  projectName VARCHAR(50),
+  projectDescription VARCHAR(150),
   CONSTRAINT Pk_Project PRIMARY KEY(projectId)
   ); 
 

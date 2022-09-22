@@ -9,18 +9,41 @@ namespace TimeSheetBD.Model
     public class Project
     {
         private int projectId;
+        private string projectName;
+        private string projectDescription;
         public int ProjectId
         {
             set
             {
-                if(value > 0)
-                {
-                    projectId = value;
-                }   
+                projectId = value;
             }
             get
             {
                 return projectId;
+            }
+        }
+
+        public string ProjectName
+        {
+            set
+            {
+                projectName = value;
+            }
+            get
+            {
+                return projectName;
+            }
+        }
+
+        public string ProjectDescription
+        {
+            set
+            {
+                projectDescription = value;
+            }
+            get
+            {
+                return projectDescription;
             }
         }
 
@@ -29,15 +52,21 @@ namespace TimeSheetBD.Model
 
         public Project(int projectId)
         {
-            if (projectId > 0)
-            {
-                this.projectId = projectId;
-            }
+            this.projectId = projectId;
         }
+
+        public Project(int projectId, string projectName, string projectDescription) : this(projectId)
+        {
+            this.projectName = projectName;
+            this.projectDescription = projectDescription;
+        }
+
 
         public override string ToString()
         {
-            return "ProjectID : " + projectId + "\n";
+            return "ProjectID : " + projectId +
+                   "ProjectName : " + projectName +
+                   "Project Description " + projectDescription + "\n";
         }
     }
 }
