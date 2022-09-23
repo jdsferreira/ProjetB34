@@ -41,27 +41,37 @@ namespace TimeSheetBD.View
         {
             if (txtProjectId.Text == String.Empty)
             {
-                MessageBox.Show("Vous devez entrer un numéro de projet valide.", 
+                MessageBox.Show("Vous devez entrer un numéro de projet valide.",
                                 "Attention", MessageBoxButton.OK, MessageBoxImage.Error);
                 return;
             }
-            
+
             int projectId = Int32.Parse(txtProjectId.Text);
-            Project project = new Project(projectId);
-            
+            Project project = new Project(projectId, txtProjectName.Text, txtProjectDescription.Text);
+
             bool projectExist = projectController.projectExist(projectId);
             if (projectExist)
             {
-                MessageBox.Show("Ce projet existe déjà. Veuiller en inscrire un numéro de projet inexistant", 
+                MessageBox.Show("Ce projet existe déjà. Veuiller inscrire un nouveau numéro de projet.",
                                 "Attention", MessageBoxButton.OK, MessageBoxImage.Error);
                 return;
+            }
+
+            if (txtProjectName.Text == "")
+            {
+                txtProjectName.Text = "n/d";
+            }
+
+            if (txtProjectDescription.Text == "")
+            {
+                txtProjectDescription.Text = "n/d";
             }
 
             projectController.createProject(project);
             // Mise à jour la ListView des projets.
             // Nice to have : Cela peut être évité en implémentant INotifyPropertyChanged au niveau de la classe : Project
             lsvProject.ItemsSource = projectController.getProjectList();
-            txtProjectId.Text = "";
+            clearFields();
         }
 
         /*
@@ -74,18 +84,25 @@ namespace TimeSheetBD.View
             Project selectedProject = (Project)lsvProject.SelectedItem;
             if (selectedProject == null)
             {
-                MessageBox.Show("Vous devez sélectionner le projet à modifier", 
+                MessageBox.Show("Vous devez sélectionner le projet à modifier",
+                                "Attention", MessageBoxButton.OK, MessageBoxImage.Error);
+                return;
+            }
+
+            if (txtProjectName.Text == "" || txtProjectDescription.Text == "")
+            {
+                MessageBox.Show("Merci d'entrer le nom et la description du projet à modifier.",
                                 "Attention", MessageBoxButton.OK, MessageBoxImage.Error);
                 return;
             }
 
             int projectId = Int32.Parse(txtProjectId.Text);
-            Project modifiedProject = new Project(projectId);
+            Project modifiedProject = new Project(projectId, txtProjectName.Text, txtProjectDescription.Text);
             projectController.updateProject(modifiedProject);
 
             // Mise à jour la ListView des projets.
             lsvProject.ItemsSource = projectController.getProjectList();
-            txtProjectId.Text = "";
+            clearFields();
         }
 
         // Ajout d'un projet
@@ -94,14 +111,14 @@ namespace TimeSheetBD.View
             Project selectedProject = (Project)lsvProject.SelectedItem;
             if (selectedProject == null)
             {
-                MessageBox.Show("Vous devez sélectionner le projet à supprimer", 
+                MessageBox.Show("Vous devez sélectionner le projet à supprimer",
                                 "Attention", MessageBoxButton.OK, MessageBoxImage.Error);
                 return;
             }
 
             // confirmer la suppression du projet auprès de l'usager
             MessageBoxResult message = MessageBox.Show("Voulez-vous vraiment supprimer ce projet?",
-                                                        "Attention", MessageBoxButton.YesNo, 
+                                                        "Attention", MessageBoxButton.YesNo,
                                                         MessageBoxImage.Question);
             if (message == MessageBoxResult.No)
             {
@@ -120,18 +137,26 @@ namespace TimeSheetBD.View
             {
                 MessageBox.Show(ex.Message.ToString());
             }
-            
-            txtProjectId.Text = "";
+
+            clearFields();
         }
 
-        // NOT IN USE FOR NOW : désactive la possibilité de modification du ID de projet 
+        // désactive la possibilité de modification du ID de projet 
         private void handleItemSelection(object sender, MouseButtonEventArgs e)
         {
-        /*
             Project project = (Project)lsvProject.SelectedItem;
             txtProjectId.Text = project.ProjectId.ToString();
             txtProjectId.IsEnabled = false;
-        */
+            txtProjectName.Text = project.ProjectName;
+            txtProjectDescription.Text = project.ProjectDescription;
         }
+
+        private void clearFields()
+        {
+            txtProjectId.Clear();
+            txtProjectName.Clear();
+            txtProjectDescription.Clear();
+        }
+
     }
 }
