@@ -15,10 +15,13 @@ namespace TimeSheetBD.Model
      */
     public class ProjectTimeEntry
     {
-		private Employee employee;
-		public Employee Employee
-		{
-			set
+        private int entryId;
+        public int EntryId { get { return entryId; } set { entryId = value; } }
+        private Employee employee;
+
+        public Employee Employee
+        {
+            set
             {
                 employee = value;
             }
@@ -26,7 +29,8 @@ namespace TimeSheetBD.Model
             {
                 return employee;
             }
-		}
+        }
+
         private Project project;
         public Project Project
         {
@@ -69,16 +73,62 @@ namespace TimeSheetBD.Model
         }
         public ProjectTimeEntry()
         {}
+
         public ProjectTimeEntry(Project project, int duration, DateTime date)
         {
             this.project = project;
             this.duration = duration;
             this.date = date;
         }
-		public ProjectTimeEntry(Employee employee, Project project, int duration, DateTime date):
-		this(project, duration, date)
+        public ProjectTimeEntry(Employee employee, Project project, int duration, DateTime date)
         {
+
             this.employee = employee;
+            this.project = project;
+            this.duration = duration;
+            this.date = date;
         }
+
+        public ProjectTimeEntry(int entryId, Employee employee, Project project, int duration, DateTime date)
+        {
+            this.entryId = entryId;
+            this.employee = employee;
+            this.project = project;
+            this.duration = duration;
+            this.date = date;
+        }
+
+
+        public Boolean contains(int projectID, DateTime date) { return false; }//TODO implémenter
+        public Boolean addProject(int projectID, DateTime date) { return false; }//TODO implémenter
+
+        /*
+        private bool containsProjectTimeEntry(int projectId, DateTime date)
+        {
+            foreach
+                (ProjectTimeEntry projectTimeEntry in projectTimeEntries)
+            {
+                if (projectTimeEntry.Project.ProjectId == projectId && projectTimeEntry.Date == date)
+                {
+                    return true;
+                }
+            }
+            return false;
+        }
+
+        /*
+         *Ajout d'une nouvelle entrée de temps pour un projet 
+         */
+
+        /*
+        public bool addProjectTimeEntry(Project project, int duration, DateTime date)
+        {
+            if (!containsProjectTimeEntry(project.ProjectId, date))
+            {
+                projectTimeEntries.Add(new ProjectTimeEntry(project, duration, date));
+                return true;
+            }
+            return false;
+        } */
     }
 }

@@ -15,7 +15,7 @@ namespace TimeSheetBD.Model
         {
             set
             {
-                projectId = value;
+                projectId = value;   
             }
             get
             {
@@ -51,8 +51,8 @@ namespace TimeSheetBD.Model
         { }
 
         public Project(int projectId)
-        {
-            this.projectId = projectId;
+        {            
+            this.projectId = projectId;            
         }
 
         public Project(int projectId, string projectName, string projectDescription) : this(projectId)
@@ -64,9 +64,9 @@ namespace TimeSheetBD.Model
 
         public override string ToString()
         {
-            return "ProjectID : " + projectId +
-                   "ProjectName : " + projectName +
-                   "Project Description " + projectDescription + "\n";
+            return "ProjectID : " + projectId + "\n" + 
+                   "ProjectName : " + projectName + "\n" + 
+                   "Project Description " + projectDescription;
         }
     }
 }

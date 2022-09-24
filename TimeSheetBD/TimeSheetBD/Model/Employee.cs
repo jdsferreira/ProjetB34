@@ -4,17 +4,19 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Markup;
+using TimeSheetBD.Model;
 
 namespace TimeSheetBD.Model
 {
     public class Employee
     {
         private int employeeId;
+
         public int EmployeeId
         {
             set
             {
-                if(value > 0)
+                if (value > 0)
                 {
                     employeeId = value;
                 }
@@ -28,13 +30,13 @@ namespace TimeSheetBD.Model
         private string firstName;
         public string FirstName
         {
-            set 
-            { 
-                firstName = value; 
+            set
+            {
+                firstName = value;
             }
-            get 
-            { 
-                return firstName; 
+            get
+            {
+                return firstName;
             }
         }
         private string lastName;
@@ -44,9 +46,9 @@ namespace TimeSheetBD.Model
             {
                 lastName = value;
             }
-            get 
-            { 
-                return lastName; 
+            get
+            {
+                return lastName;
             }
         }
         private string address;
@@ -67,7 +69,7 @@ namespace TimeSheetBD.Model
         {
             set
             {
-                if(gender == 'M' || gender == 'F')
+                if (value == 'M' || value == 'F')
                 {
                     gender = value;
                 }
@@ -81,9 +83,9 @@ namespace TimeSheetBD.Model
         private string login;
         public string Login
         {
-            set 
-            { 
-                login = value; 
+            set
+            {
+                login = value;
             }
             get
             {
@@ -98,8 +100,8 @@ namespace TimeSheetBD.Model
             {
                 password = value;
             }
-            get 
-            { 
+            get
+            {
                 return password;
             }
         }
@@ -109,7 +111,7 @@ namespace TimeSheetBD.Model
         {
             set
             {
-                if(role.Equals("Manager") || role.Equals("Employee"))
+                if (value.Equals("Manager") || value.Equals("Employee"))
                 {
                     role = value;
                 }
@@ -124,7 +126,7 @@ namespace TimeSheetBD.Model
         public Employee()
         {
         }
-        public Employee(int employeeID, string firstName, string lastName, string address, char gender, 
+        public Employee(int employeeID, string firstName, string lastName, string address, char gender,
                        string login, string password, string role)
         {
             if (employeeID > 0 && (gender == 'M' || gender == 'F') && (role.Equals("Manager") || role.Equals("Employee")))
@@ -146,7 +148,7 @@ namespace TimeSheetBD.Model
          * la création d'entrée dupliqué pour un même projet durant une même journée de la
          * semaine
          */
-     
+
         private bool containsProjectTimeEntry(int projectId, DateTime date)
         {
             foreach
@@ -174,7 +176,7 @@ namespace TimeSheetBD.Model
         }
         public override string ToString()
         {
-            return "ID : " + EmployeeId + "\nFirstName : " + firstName + 
+            return "ID : " + EmployeeId + "\nFirstName : " + firstName +
                 "\nLastName : " + lastName;
         }
     }

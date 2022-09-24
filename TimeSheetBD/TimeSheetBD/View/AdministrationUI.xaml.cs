@@ -25,12 +25,32 @@ namespace TimeSheetBD.View
             InitializeComponent();
         }
 
-        // accèes temporaire à l'interface Gestion de projet
-        private void btnAccessProjectMangemnt_Click(object sender, RoutedEventArgs e)
+        private void btnQuitClick(object sender, RoutedEventArgs e)
         {
-            ProjectUI projectUI = new ProjectUI();
-            this.Close();
-            projectUI.ShowDialog();
+            MessageBoxResult result = MessageBox.Show(
+                                       "Voulez-vous vraiment quitter?",
+                                       "Attention", MessageBoxButton.YesNo, MessageBoxImage.Question);
+
+            if (result == MessageBoxResult.Yes)
+            {
+                this.Close();
+                //LoginUI login = new LoginUI();
+                //login.ShowDialog();
+            }
+        }
+
+        private void btnConnexion(object sender, RoutedEventArgs e)
+        {
+            MessageBoxResult result = MessageBox.Show(
+                                      "Voulez-vous vraiment quitter cette session?",
+                                      "Attention", MessageBoxButton.YesNo, MessageBoxImage.Question);
+
+            if (result == MessageBoxResult.Yes)
+            {
+                this.Close();
+                LoginUI login = new LoginUI();
+                login.ShowDialog();
+            }
         }
     }
 }

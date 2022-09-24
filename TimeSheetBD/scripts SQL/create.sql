@@ -19,20 +19,22 @@ CREATE TABLE Employee(
   firstName VARCHAR(50) NOT NULL, 
   lastName VARCHAR(50) NOT NULL,
   address VARCHAR(100),
-  gender CHAR(1) NOT NULL CHECK(gender IN('M', 'F')) NOT NULL,
+  gender CHAR(1) NOT NULL CHECK(gender IN('M', 'F')),
   login VARCHAR(25) NOT NULL, 
   password VARCHAR(40),
-  role VARCHAR(25) CHECK(role in('Employee', 'Manager')) NOT NULL,
+  role VARCHAR(25) NOT NULL CHECK(role in('Employee', 'Manager')),
+  CONSTRAINT Un_login UNIQUE(login),
   CONSTRAINT Pk_Employee PRIMARY KEY(employeeId)
   );
 
 
 CREATE TABLE ProjectTimeEntry(
+  entryId INTEGER NOT NULL AUTO_INCREMENT,
   employeeId INTEGER, 
   projectId INTEGER, 
   projectEntryDate DATE, 
   duration INTEGER CHECK(duration > 0),
-  CONSTRAINT Pk_ProjectEntry PRIMARY KEY(employeeId, projectId, projectEntryDate),
+  CONSTRAINT Pk_ProjectEntry PRIMARY KEY(entryId),
   CONSTRAINT Fk_ProjectEntry_Employee FOREIGN KEY(employeeId) REFERENCES Employee(employeeId),
   CONSTRAINT Fk_ProjectEntry_Project FOREIGN KEY(projectId) REFERENCES Project(projectId)
   );

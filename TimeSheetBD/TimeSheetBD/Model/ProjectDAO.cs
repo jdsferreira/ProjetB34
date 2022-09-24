@@ -12,7 +12,7 @@ namespace TimeSheetBD.Model
         private MySqlConnection connection = ConnectionFactory.getConnection();
 
         public ProjectDAO()
-        { }
+        {}
 
         // Création d'un nouveau projet dans Project.
         public void create(Project project)

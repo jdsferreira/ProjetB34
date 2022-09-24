@@ -16,8 +16,6 @@ namespace TimeSheetBD
     {
         App()
         {
-            AdministrationUI administrationUI = new AdministrationUI();
-            administrationUI.ShowDialog();
         }
     }
 }

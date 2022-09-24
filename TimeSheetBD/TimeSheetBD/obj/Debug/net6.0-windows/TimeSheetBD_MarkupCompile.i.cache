@@ -10,11 +10,11 @@ none
 false
 TRACE;DEBUG;NET;NET6_0;NETCOREAPP
 F:\Natacha\Projet\ProjetB34\TimeSheetBD\TimeSheetBD\App.xaml
-4875784976
+10-1862533367
 
-15-1922149478
+281472109879
 202-538704331
-View\AdministrationUI.xaml;View\LoginUI.xaml;View\ProjectUI.xaml;View\TimeCardUI.xaml;
+View\AdministrationUI.xaml;View\EmployeeModifyUI.xaml;View\EmployeeUI.xaml;View\LoginUI.xaml;View\UcEmployeeManagement.xaml;View\UcEmployeeModify.xaml;View\UcPasswordChange.xaml;View\ucProject.xaml;View\UcTimeCard.xaml;View\UcValidation.xaml;
 
-False
+True
 
