@@ -29,10 +29,10 @@
             </TabItem>
 
             <TabItem Header="Projets" Name="ucProjectUI" >
-                <local1:ucProject/>
+                <!-- <local1:ucProject/> -->
             </TabItem>
             <TabItem Header="Gestion des employés" Name="ucEmployeetab">
-                <local1:UcEmployeeManagement/>
+                <!-- <local1:UcEmployeeManagement/> -->
             </TabItem>
             <TabItem Header="Gestion|Modifier un employé" Name="ucEmployeeModifytab">
                 <!-- <local1:UcEmployeeModify/> -->

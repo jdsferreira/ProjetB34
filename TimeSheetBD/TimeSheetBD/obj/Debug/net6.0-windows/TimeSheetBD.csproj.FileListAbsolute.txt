@@ -79,3 +79,17 @@ F:\Natacha\Projet\ProjetB34\TimeSheetBD\TimeSheetBD\obj\Debug\net6.0-windows\Vie
 F:\Natacha\Projet\ProjetB34\TimeSheetBD\TimeSheetBD\obj\Debug\net6.0-windows\View\EmployeeModifyUI.baml
 F:\Natacha\Projet\ProjetB34\TimeSheetBD\TimeSheetBD\obj\Debug\net6.0-windows\View\UcEmployeeManagement.baml
 F:\Natacha\Projet\ProjetB34\TimeSheetBD\TimeSheetBD\obj\Debug\net6.0-windows\View\UcEmployeeModify.baml
+C:\Users\phili\Documents\GitHub\ProjetB34\TimeSheetBD\TimeSheetBD\obj\Debug\net6.0-windows\TimeSheetBD.csproj.AssemblyReference.cache
+C:\Users\phili\Documents\GitHub\ProjetB34\TimeSheetBD\TimeSheetBD\obj\Debug\net6.0-windows\View\AdministrationUI.g.cs
+C:\Users\phili\Documents\GitHub\ProjetB34\TimeSheetBD\TimeSheetBD\obj\Debug\net6.0-windows\View\EmployeeModifyUI.g.cs
+C:\Users\phili\Documents\GitHub\ProjetB34\TimeSheetBD\TimeSheetBD\obj\Debug\net6.0-windows\View\EmployeeUI.g.cs
+C:\Users\phili\Documents\GitHub\ProjetB34\TimeSheetBD\TimeSheetBD\obj\Debug\net6.0-windows\View\LoginUI.g.cs
+C:\Users\phili\Documents\GitHub\ProjetB34\TimeSheetBD\TimeSheetBD\obj\Debug\net6.0-windows\View\UcEmployeeManagement.g.cs
+C:\Users\phili\Documents\GitHub\ProjetB34\TimeSheetBD\TimeSheetBD\obj\Debug\net6.0-windows\View\UcEmployeeModify.g.cs
+C:\Users\phili\Documents\GitHub\ProjetB34\TimeSheetBD\TimeSheetBD\obj\Debug\net6.0-windows\View\UcPasswordChange.g.cs
+C:\Users\phili\Documents\GitHub\ProjetB34\TimeSheetBD\TimeSheetBD\obj\Debug\net6.0-windows\View\ucProject.g.cs
+C:\Users\phili\Documents\GitHub\ProjetB34\TimeSheetBD\TimeSheetBD\obj\Debug\net6.0-windows\View\UcTimeCard.g.cs
+C:\Users\phili\Documents\GitHub\ProjetB34\TimeSheetBD\TimeSheetBD\obj\Debug\net6.0-windows\View\UcValidation.g.cs
+C:\Users\phili\Documents\GitHub\ProjetB34\TimeSheetBD\TimeSheetBD\obj\Debug\net6.0-windows\App.g.cs
+C:\Users\phili\Documents\GitHub\ProjetB34\TimeSheetBD\TimeSheetBD\obj\Debug\net6.0-windows\TimeSheetBD_MarkupCompile.cache
+C:\Users\phili\Documents\GitHub\ProjetB34\TimeSheetBD\TimeSheetBD\obj\Debug\net6.0-windows\TimeSheetBD_MarkupCompile.lref

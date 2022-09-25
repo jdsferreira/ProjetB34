@@ -53,8 +53,22 @@ namespace TimeSheetBD.Controller
             projectTimeEntryDao.delete(entryId);
         }
 
+        public List<ProjectTimeEntry> getProjectListByEmployeeId(int employeeId)
+        {
+            List<ProjectTimeEntry> projectList = projectTimeEntryDao.findAll();
+            List<ProjectTimeEntry> projectListByIdEmployee = new List<ProjectTimeEntry>();
+            foreach (var projectTimeEntry in projectList)
+            {
+                if (projectTimeEntry.Employee.EmployeeId == employeeId)
+                {
+                    projectListByIdEmployee.Add(projectTimeEntry);
+                }
+            }
+            return projectListByIdEmployee;
+        }
+
 
     }
 
-   
+
 }

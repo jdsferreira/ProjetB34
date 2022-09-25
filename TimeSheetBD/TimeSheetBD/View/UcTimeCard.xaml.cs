@@ -6,6 +6,11 @@ using System.Windows.Controls;
 using TimeSheetBD.Controller;
 using TimeSheetBD.Model;
 
+using Syncfusion.Pdf;
+using Syncfusion.Pdf.Graphics;
+using System.Drawing;
+using Syncfusion.Pdf.Grid;
+
 
 namespace TimeSheetBD.View
 {
@@ -181,6 +186,48 @@ namespace TimeSheetBD.View
             else if (dayOfWeek == DayOfWeek.Sunday) dayValue = 6;
 
             return dayValue;
+        }
+
+        private void btnExportPdfClick(object sender, RoutedEventArgs e)
+        {
+            ProjectTimeEntryController fromControllers = new ProjectTimeEntryController();
+            List<ProjectTimeEntry> listProjectTimeEntries = fromControllers.getProjectTimeEntryList();
+            List<ProjectTimeEntry> liste;
+
+            Employee employee = new Employee();
+            employee.EmployeeId = Int32.Parse(txtId.Text);
+
+            Project project = new Project();
+
+            using (PdfDocument document = new PdfDocument())
+            {
+                //Ajouter une page au document
+                PdfPage page = document.Pages.Add();
+
+                //Créer le côté graphique PDF de la page
+                PdfGraphics graphics = page.Graphics;
+
+                //Setter la police et taille
+                PdfFont font = new PdfStandardFont(PdfFontFamily.TimesRoman, 20);
+
+                //Ajouter du texte
+                graphics.DrawString("Info sur la feuille de temps de l'employé no." + txtId.Text, font, PdfBrushes.Black, new PointF(0, 0));
+
+                //Créer le Grid pour le PDF.
+                PdfGrid pdfGrid = new PdfGrid();
+
+                // Affectation
+                pdfGrid.DataSource = projectTimeEntryController.getProjectListByEmployeeId(employee.EmployeeId);
+
+                // Afficher les résultats sur la page 
+                pdfGrid.Draw(page, new PointF(0, 50));
+
+                //Sauvegarder le document
+                document.Save("Timecard_exporte.pdf");
+
+                // Afficher le message : PDF exporté
+                MessageBox.Show("PDF exporté ici TimeSheetBD -> bin -> Debug -> net6.0-windows", "PDF exporté", MessageBoxButton.OK, MessageBoxImage.Information);
+            }
         }
     }
 }

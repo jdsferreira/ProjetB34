@@ -16,6 +16,7 @@
 
   <ItemGroup>
     <PackageReference Include="MySql.Data" Version="8.0.30" />
+    <PackageReference Include="Syncfusion.Pdf.Wpf" Version="20.2.0.50" />
   </ItemGroup>
 
 </Project>

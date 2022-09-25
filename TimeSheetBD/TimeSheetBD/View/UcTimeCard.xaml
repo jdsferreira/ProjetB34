@@ -143,6 +143,7 @@
                 </GridView>
             </ListView.View>
         </ListView>
+        <Button x:Name="btnExportPDF" Content="Exporter en PDF" Width="122" Height="30" Grid.Column="6" Margin="0,130,0,0" TabIndex="7" VerticalAlignment="Top" HorizontalAlignment="Left" Click="btnExportPdfClick" Grid.RowSpan="2" />
 
     </Grid>
 </UserControl>

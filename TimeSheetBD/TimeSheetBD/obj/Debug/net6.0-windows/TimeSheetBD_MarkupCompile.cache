@@ -4,17 +4,17 @@
 winexe
 C#
 .cs
-F:\Natacha\Projet\ProjetB34\TimeSheetBD\TimeSheetBD\obj\Debug\net6.0-windows\
+C:\Users\phili\Documents\GitHub\ProjetB34\TimeSheetBD\TimeSheetBD\obj\Debug\net6.0-windows\
 TimeSheetBD
 none
 false
 TRACE;DEBUG;NET;NET6_0;NETCOREAPP
-F:\Natacha\Projet\ProjetB34\TimeSheetBD\TimeSheetBD\App.xaml
-9-1151432781
+C:\Users\phili\Documents\GitHub\ProjetB34\TimeSheetBD\TimeSheetBD\App.xaml
+10-1862533367
 
-25-1676307758
-202-538704331
-View\AdministrationUI.xaml;View\EmployeeModifyUI.xaml;View\EmployeeUI.xaml;View\LoginUI.xaml;View\UcEmployeeManagement.xaml;View\UcEmployeeModify.xaml;View\UcPasswordChange.xaml;View\ucProject.xaml;View\UcTimeCard.xaml;
+26-762536519
+205-788235624
+View\AdministrationUI.xaml;View\EmployeeModifyUI.xaml;View\EmployeeUI.xaml;View\LoginUI.xaml;View\UcEmployeeManagement.xaml;View\UcEmployeeModify.xaml;View\UcPasswordChange.xaml;View\ucProject.xaml;View\UcTimeCard.xaml;View\UcValidation.xaml;
 
-False
+True
 

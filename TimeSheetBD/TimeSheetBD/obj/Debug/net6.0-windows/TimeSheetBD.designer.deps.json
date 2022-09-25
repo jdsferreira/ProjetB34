@@ -102,6 +102,34 @@
           }
         }
       },
+      "Syncfusion.Compression.Base/20.2.0.50": {
+        "runtime": {
+          "lib/net5.0/Syncfusion.Compression.Base.dll": {
+            "assemblyVersion": "20.2500.0.50",
+            "fileVersion": "20.2500.0.50"
+          }
+        }
+      },
+      "Syncfusion.Licensing/20.2.0.50": {
+        "runtime": {
+          "lib/net6.0/Syncfusion.Licensing.dll": {
+            "assemblyVersion": "20.2.0.50",
+            "fileVersion": "20.2.0.50"
+          }
+        }
+      },
+      "Syncfusion.Pdf.Wpf/20.2.0.50": {
+        "dependencies": {
+          "Syncfusion.Compression.Base": "20.2.0.50",
+          "Syncfusion.Licensing": "20.2.0.50"
+        },
+        "runtime": {
+          "lib/net5.0-windows7.0/Syncfusion.Pdf.Base.dll": {
+            "assemblyVersion": "20.2500.0.50",
+            "fileVersion": "20.2500.0.50"
+          }
+        }
+      },
       "System.Buffers/4.5.1": {},
       "System.Configuration.ConfigurationManager/4.4.1": {
         "dependencies": {
@@ -315,6 +343,27 @@
       "sha512": "sha512-eZZBCABzVOek+id9Xy04HhmgykF0wZg9wpByzrWN7q8qEI0Qen9b7tfd7w8VA3dOeesumMG7C5ZPy0jk7PSRHw==",
       "path": "portable.bouncycastle/1.9.0",
       "hashPath": "portable.bouncycastle.1.9.0.nupkg.sha512"
+    },
+    "Syncfusion.Compression.Base/20.2.0.50": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-LttlfpQi6hBWQADp/XpO1bCFywAgPFHReBWdl/lz0AWKmMN0Ww7tKTxt7AA3XO5rFz5nj/D11sXb1bcq0rUyew==",
+      "path": "syncfusion.compression.base/20.2.0.50",
+      "hashPath": "syncfusion.compression.base.20.2.0.50.nupkg.sha512"
+    },
+    "Syncfusion.Licensing/20.2.0.50": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-Q7EV551czCXo6+zgk4/S+/p7dHvkMMLiZCDuqiNaHuaizXOIDqbWv9VVCgplUH2T+kjLTylpuHWad06P+LkgzQ==",
+      "path": "syncfusion.licensing/20.2.0.50",
+      "hashPath": "syncfusion.licensing.20.2.0.50.nupkg.sha512"
+    },
+    "Syncfusion.Pdf.Wpf/20.2.0.50": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-z1kFnIJTAyeoHNwIHXYd1Yi03Vn73qa8zPxUHKoZ7fCIBnxeo/+pGkwvz3BtybduT5RfaDrmko/OND5x4ILFXw==",
+      "path": "syncfusion.pdf.wpf/20.2.0.50",
+      "hashPath": "syncfusion.pdf.wpf.20.2.0.50.nupkg.sha512"
     },
     "System.Buffers/4.5.1": {
       "type": "package",

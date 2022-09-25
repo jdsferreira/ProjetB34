@@ -25,11 +25,11 @@
         <!-- tab control -->
         <TabControl HorizontalAlignment="Stretch"  VerticalAlignment="Stretch" Name="tabControl1" Grid.Row="1" Padding="5" >
             <TabItem Header="Feuille de temps" Name="ucTimeCardTab" >
-                <local1:UcTimeCard />
+                <!-- <local1:UcTimeCard /> -->
             </TabItem>
 
             <TabItem Header="Modifier mot de passe" Name="ucPasswordChangeTab" >
-                <local1:UcPasswordChange />
+                <!-- <local1:UcPasswordChange /> -->
             </TabItem>
         </TabControl>
 
