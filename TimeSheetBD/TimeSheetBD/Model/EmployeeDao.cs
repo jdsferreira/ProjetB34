@@ -19,8 +19,8 @@ namespace TimeSheetBD.Model
             try
             {
                 connection.Open();
-                string query = "INSERT INTO Employee(employeeId, firstName, lastName, address, gender, login, password, role)" +
-                               " VALUES(@employeeId, @firstName, @lastName, @address, @gender, @login, SHA1(@password), @role)";
+                string query = "INSERT INTO Employee(employeeId, firstName, lastName, address, gender, login, password, role) " +
+                               "VALUES(@employeeId, @firstName, @lastName, @address, @gender, @login, SHA1(@password), @role)";
 
                 MySqlCommand command = connection.CreateCommand();
                 command.CommandText = query;
@@ -48,8 +48,9 @@ namespace TimeSheetBD.Model
             try
             {
                 connection.Open();
-                string query = "SELECT employeeId, firstName, lastName, address, gender, login, password, role FROM Employee" +
-                               " WHERE employeeId = @employeeId";
+                string query = "SELECT employeeId, firstName, lastName, address, gender, login, password, role " +
+                               "FROM Employee " +
+                               "WHERE employeeId = @employeeId";
                 MySqlCommand command = connection.CreateCommand();
                 command.CommandText = query;
                 command.Parameters.AddWithValue("@employeeId", employeeId);
@@ -84,7 +85,8 @@ namespace TimeSheetBD.Model
             try
             {
                 connection.Open();
-                string query = "SELECT employeeId, firstName, lastName, address, gender, login, password, role FROM Employee";
+                string query = "SELECT employeeId, firstName, lastName, address, gender, login, password, role " +
+                               "FROM Employee";
                 MySqlCommand command = connection.CreateCommand();
                 command.CommandText = query;
                 MySqlDataReader cursor = command.ExecuteReader();
@@ -119,8 +121,8 @@ namespace TimeSheetBD.Model
             {
                 connection.Open();
                 string query = "UPDATE Employee SET firstName = @firstName , lastName = @lastName, address = @address," +
-                               " gender = @gender, login = @login, password = SHA1(@password), role = @role" +
-                               " WHERE employeeId = @employeeId";
+                               " gender = @gender, login = @login, password = SHA1(@password), role = @role " +
+                               "WHERE employeeId = @employeeId";
 
                 MySqlCommand command = connection.CreateCommand();
                 command.CommandText = query;
@@ -147,7 +149,9 @@ namespace TimeSheetBD.Model
             try
             {
                 connection.Open();
-                string query = "DELETE FROM Employee WHERE employeeId = @employeeId";
+                string query = "DELETE " +
+                               "FROM Employee " +
+                               "WHERE employeeId = @employeeId";
                 MySqlCommand command = connection.CreateCommand();
                 command.CommandText = query;
                 command.Parameters.AddWithValue("@employeeId", employeeId);

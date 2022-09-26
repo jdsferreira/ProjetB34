@@ -1,16 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
 using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Shapes;
 using TimeSheetBD.Controller;
 using TimeSheetBD.Model;
 
@@ -22,29 +13,98 @@ namespace TimeSheetBD.View
     public partial class EmployeeUI : Window
     {
         private EmployeeController employeeController;
-        private Employee connectedEmployee;
-        public EmployeeUI(Employee connectedEmployee)
+
+
+        public EmployeeUI()
         {
             InitializeComponent();
             employeeController = new EmployeeController();
-            this.connectedEmployee = connectedEmployee;
-            //Juste pour des fins de démonstartion
-            txtEmployeeId.Text = connectedEmployee.EmployeeId.ToString();
         }
 
-        private void btnQuitClick(object sender, RoutedEventArgs e)
+        private void handleItemSelection(object sender, MouseButtonEventArgs e)
         {
-            MessageBoxResult result = MessageBox.Show(
-                                       "Voulez-vous vraiment quitter?",
-                                       "Attention", MessageBoxButton.YesNo, MessageBoxImage.Question);
 
-            if (result == MessageBoxResult.Yes)
+        }
+
+        private void btnAjouterClic(object sender, RoutedEventArgs e)
+        {
+            /*
+             * * Réaliser des controles de validation sur la saisie de l'utilisateur
+             */
+            int employeeId = Int32.Parse(txtEmployeeId.Text);
+            char genre = ' ';
+            if (rbtFemale.IsChecked == true)
             {
-                this.Close();
-                //LoginUI login = new LoginUI();
-                //login.ShowDialog();
+                genre = 'F';
+            }
+            else if (rbtMale.IsChecked == true)
+            {
+                genre = 'M';
+            }
+
+            Employee employee = new Employee(
+                employeeId, txtLastName.Text, txtFirstName.Text, txtAddress.Text,
+                genre, txtLogin.Text, pbxPassword.Password, "Employee"
+                );
+            employeeController.createEmployee(employee);
+            lsvEmployee.ItemsSource = employeeController.getEmployeeList();
+            //Travailler les messages 
+            MessageBox.Show("Employé créé avec succès", "Informations", MessageBoxButton.OK, MessageBoxImage.Information);
+        }
+
+        private void btnModfiierClic(object sender, RoutedEventArgs e)
+        {
+            Employee selectedEmployee = (Employee)lsvEmployee.SelectedItem;
+            if (selectedEmployee == null)
+            {
+                MessageBox.Show("Aucun employé n'a été sélectionné", "Erreur", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+            else
+            {
+                /*
+                 * Le responsable à sélectionné l'employé à modifier. On le passe en paramètre à l'interface de 
+                 * mofification d'un employé (on passe aussi une référence vers l'objet employeeController associé
+                 * à l'interface courante
+                 */
+                EmployeeModifyUI employeeModifyUI = new EmployeeModifyUI(employeeController, selectedEmployee);
+                employeeModifyUI.ShowDialog();
+                lsvEmployee.ItemsSource = employeeController.getEmployeeList();
             }
         }
 
+        private void btnSupprimerClic(object sender, RoutedEventArgs e)
+        {
+            Employee selectedEmployee = (Employee)lsvEmployee.SelectedItem;
+            if (selectedEmployee == null)
+            {
+                MessageBox.Show("Aucun employé n'a été sélectionné. Suppression impossible", "Attention", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+            else
+            {
+                /*
+                 * On supprime de la BD l'employé dont le employeeId qui correpond à l'identifiant de l'employé
+                 * sélectionné dans l'interface.
+                 * 
+                 *  On demande au responsable de confirmer l'opération avant de procéder à la suppression.
+                 */
+                MessageBoxResult response = MessageBox.Show("Vous êtes sûr de vouloir supprimer l'employé sélectionné?",
+                    "Confirmation de l'action", MessageBoxButton.YesNo, MessageBoxImage.Exclamation);
+                if (response == MessageBoxResult.Yes)
+                {
+                    employeeController.deleteEmployee(selectedEmployee.EmployeeId);
+                    lsvEmployee.ItemsSource = employeeController.getEmployeeList();
+                }
+            }
+        }
+
+        private void btnFermerClic(object sender, RoutedEventArgs e)
+        {
+            this.Close();
+        }
+
+        private void initUI(object sender, RoutedEventArgs e)
+        {
+            lsvEmployee.ItemsSource = employeeController.getEmployeeList();
+        }
     }
 }

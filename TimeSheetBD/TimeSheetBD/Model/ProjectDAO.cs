@@ -21,7 +21,7 @@ namespace TimeSheetBD.Model
             {
                 connection.Open();
                 string query = "INSERT INTO project(projectId, projectName, projectDescription) " +
-                               " VALUES(@projectId, @projectName, @projectDescription)";
+                               "VALUES(@projectId, @projectName, @projectDescription)";
                 MySqlCommand command = connection.CreateCommand();
                 command.CommandText = query;
                 MySqlParameter projectIdParam = new MySqlParameter("@projectId", project.ProjectId);
@@ -46,8 +46,9 @@ namespace TimeSheetBD.Model
             try
             {
                 connection.Open();
-                string query = "SELECT projectId, projectName, projectDescription FROM project" +
-                               " WHERE projectId = @projectId";
+                string query = "SELECT projectId, projectName, projectDescription " +
+                               "FROM project " +
+                               "WHERE projectId = @projectId";
                 MySqlCommand command = connection.CreateCommand();
                 command.CommandText = query;
                 MySqlParameter projectIdParam = new MySqlParameter("@projectId", projectId);
@@ -77,7 +78,8 @@ namespace TimeSheetBD.Model
             try
             {
                 connection.Open();
-                string query = "SELECT projectId, projectName, projectDescription FROM project";
+                string query = "SELECT projectId, projectName, projectDescription " +
+                               "FROM project";
                 MySqlCommand command = connection.CreateCommand();
                 command.CommandText = query;
                 MySqlDataReader cursor = command.ExecuteReader();
@@ -107,8 +109,9 @@ namespace TimeSheetBD.Model
             try
             {
                 connection.Open();
-                string query = "UPDATE project SET projectName = @projectName , projectDescription = @projectDescription " +
-                               " WHERE projectId = @projectId";
+                string query = "UPDATE project " +
+                               "SET projectName = @projectName , projectDescription = @projectDescription " +
+                               "WHERE projectId = @projectId";
                 MySqlCommand command = connection.CreateCommand();
                 command.CommandText = query;
                 MySqlParameter projectIdParam = new MySqlParameter("@projectId", project.ProjectId);
@@ -132,7 +135,8 @@ namespace TimeSheetBD.Model
             try
             {
                 connection.Open();
-                string query = "DELETE FROM project WHERE projectId = @projectId";
+                string query = "DELETE FROM project " +
+                               "WHERE projectId = @projectId";
                 MySqlCommand command = connection.CreateCommand();
                 command.CommandText = query;
                 MySqlParameter projectIdParam = new MySqlParameter("@projectId", projectId);
@@ -146,6 +150,5 @@ namespace TimeSheetBD.Model
             }
         }
     }
-
 }
 

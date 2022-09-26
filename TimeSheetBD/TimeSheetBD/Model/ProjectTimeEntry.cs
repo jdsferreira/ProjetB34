@@ -17,6 +17,7 @@ namespace TimeSheetBD.Model
     {
         private int entryId;
         public int EntryId { get { return entryId; } set { entryId = value; } }
+
         private Employee employee;
 
         public Employee Employee
@@ -80,7 +81,13 @@ namespace TimeSheetBD.Model
             this.duration = duration;
             this.date = date;
         }
-        public ProjectTimeEntry(Employee employee, Project project, int duration, DateTime date)
+
+        /* 
+         * idealement ici on devrait faire appel au constructeur précédent : this() 
+         * mais avant de faire ce changement, il faudrait s'assurer que l'ordre dans la Dao est le même
+         * sinon on obtient une erreur fatale
+         */
+        public ProjectTimeEntry(Employee employee, Project project, DateTime date, int duration)
         {
 
             this.employee = employee;
@@ -89,7 +96,7 @@ namespace TimeSheetBD.Model
             this.date = date;
         }
 
-        public ProjectTimeEntry(int entryId, Employee employee, Project project, int duration, DateTime date)
+        public ProjectTimeEntry(int entryId, Employee employee, Project project, DateTime date, int duration)
         {
             this.entryId = entryId;
             this.employee = employee;

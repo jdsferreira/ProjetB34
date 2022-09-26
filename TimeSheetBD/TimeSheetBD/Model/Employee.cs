@@ -129,7 +129,8 @@ namespace TimeSheetBD.Model
         public Employee(int employeeID, string firstName, string lastName, string address, char gender,
                        string login, string password, string role)
         {
-            if (employeeID > 0 && (gender == 'M' || gender == 'F') && (role.Equals("Manager") || role.Equals("Employee")))
+            if (employeeID > 0 && (gender == 'M' || gender == 'F') 
+                               && (role.Equals("Manager") || role.Equals("Employee")))
             {
                 this.employeeId = employeeID;
                 this.firstName = firstName;
@@ -174,10 +175,17 @@ namespace TimeSheetBD.Model
             }
             return false;
         }
+
         public override string ToString()
         {
-            return "ID : " + EmployeeId + "\nFirstName : " + firstName +
-                "\nLastName : " + lastName;
+            return  "ID : " + EmployeeId + 
+                    "\nFirstName : " + FirstName +
+                    "\nLastName : " + LastName + 
+                    "\nAdresse : " + Address +
+                    "\nGender : " + Gender + 
+                    "\n LoginUI : " + Login + 
+                    "\n Pass : " + Password +
+                    "\nRole : " + Role;
         }
     }
 }

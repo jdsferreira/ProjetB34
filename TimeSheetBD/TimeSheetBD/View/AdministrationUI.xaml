@@ -17,7 +17,7 @@
 
         <!-- entete -->
         <StackPanel Margin="10,10,10,0" Grid.Row="0"  >
-            <Label Content="Aministration" HorizontalAlignment="Center" HorizontalContentAlignment="Center" 
+            <Label Content="Aministration : CETTE PAGE EST VOUÉE À DISPARAITRE" HorizontalAlignment="Center" HorizontalContentAlignment="Center" 
                             Height="42" VerticalAlignment="Center" VerticalContentAlignment="Center"  
                             FontWeight="Bold" FontFamily="Arial" FontSize="21" Foreground="DarkSlateGray" />
         </StackPanel>
@@ -41,8 +41,8 @@
         
         <!-- bottom buttons -->
         <WrapPanel Grid.Row="2" VerticalAlignment="Bottom" HorizontalAlignment="Right" Margin="0,0,10,10" >
-            <Button x:Name="btnLogginWAnotherUser" Content="Changer d'usager" Width="122" Height="30" TabIndex="9" Click="btnConnexion" />
-            <Button x:Name="btnQuit" Content="Quitter" Width="122" Height="30" Margin="10,0,0,0" TabIndex="10" Click="btnQuitClick" />
+            <Button x:Name="btnLogginWAnotherUser" Content="Changer d'usager" Width="122" Height="30" TabIndex="9" />
+            <Button x:Name="btnQuit" Content="Quitter" Width="122" Height="30" Margin="10,0,0,0" TabIndex="10"  />
         </WrapPanel>
 
     </Grid>

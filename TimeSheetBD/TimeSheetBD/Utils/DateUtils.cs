@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Windows.Controls;
 
 namespace TimeSheetBD.Utils
 {
@@ -47,6 +48,63 @@ namespace TimeSheetBD.Utils
                 }
             }
             return false;
+        }
+
+        /**
+         * La méthode est utilisée dans la classe TimeCardUI pour l'évènement handlePickDate()
+         * et calcule la semaine en cours à partir d'une date selectionée dans le calendrier.
+         * A semaine commence au lundi et fini au dimanche.
+         * */
+        public static void populateWeekDates(DateTime selectedDate, DateTime[] weekDates)
+        {
+            const int NB_DAYS_WEEK = 7;
+
+            if (selectedDate.DayOfWeek == DayOfWeek.Sunday)
+            {
+                for (int i = 0; i < NB_DAYS_WEEK; i++)
+                {
+                    weekDates[i] = selectedDate.AddDays(i - 6);
+                }
+            }
+            else
+            {
+                for (int i = 1; i < NB_DAYS_WEEK; i++)
+                {
+                    if ((int)selectedDate.DayOfWeek == i)
+                    {
+                        for (int j = 0; j < NB_DAYS_WEEK; j++)
+                        {
+                            weekDates[j] = selectedDate.AddDays(j - i + 1);
+                        }
+                    }
+                }
+            }
+        }
+
+        /**
+         * La méthode est utilisée dans la classe TimeCardUI pour l'évènement handlePickDate()
+         * et affiche la date initiale et la date finale de la semaine en cours, après choisir une date sur le calendrier.
+         * */
+        public static void linkListviewToDaysOfWeek(DateTime[] weekDates, TextBlock txbStart, TextBlock txbEnd)
+        {
+            txbStart.Text = "Semaine du " + weekDates[0].ToString("dddd dd MMMM yyyy");//changer pas weekDays
+            txbEnd.Text = " au " + weekDates[6].ToString("dddd dd MMMM yyyy");
+        }
+
+        /**
+         * La méthode est utilisée dans la classe TimeCardUI pour l'évènement handlePickDate()
+         * et crée une liste String avec les jours de la semaine du luni du dimanche avec la date correpondante pour chaque jour, après avoir selectionné une date de la semaine dans le calendrier.Cette liste servira à peupler le comboBox cbxWeekDays pour le choix du jour de la semaine à ajouter un projet dans la feuille de temps. 
+         * */
+        public static String [] populatCbxWeekDays(DateTime[] weekDates)
+        {
+            String [] daysList = new string[] {"Lundi " + weekDates[0].ToString("dd/MM/yyyy"),
+                                             "Mardi " + weekDates[1].ToString("dd/MM/yyyy"),
+                                             "Mercredi " + weekDates[2].ToString("dd/MM/yyyy"),
+                                             "Jeudi " + weekDates[3].ToString("dd/MM/yyyy"),
+                                             "Vendredi " + weekDates[4].ToString("dd/MM/yyyy"),
+                                             "Samedi " + weekDates[5].ToString("dd/MM/yyyy"),
+                                             "Dimanche " + weekDates[6].ToString("dd/MM/yyyy")};
+            return daysList;
         }
     }
 }

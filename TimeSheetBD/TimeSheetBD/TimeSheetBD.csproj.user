@@ -10,13 +10,10 @@
     <Compile Update="View\LoginUI.xaml.cs">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Update="View\UcEmployeeManagement.xaml.cs">
+    <Compile Update="View\PasswordModifyUI.xaml.cs">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Update="View\UcEmployeeModify.xaml.cs">
-      <SubType>Code</SubType>
-    </Compile>
-    <Compile Update="View\UcValidation.xaml.cs">
+    <Compile Update="View\ValidationUI.xaml.cs">
       <SubType>Code</SubType>
     </Compile>
   </ItemGroup>
@@ -33,22 +30,16 @@
     <Page Update="View\LoginUI.xaml">
       <SubType>Designer</SubType>
     </Page>
-    <Page Update="View\UcEmployeeManagement.xaml">
+    <Page Update="View\PasswordModifyUI.xaml">
       <SubType>Designer</SubType>
     </Page>
-    <Page Update="View\UcEmployeeModify.xaml">
+    <Page Update="View\ProjectUI.xaml">
       <SubType>Designer</SubType>
     </Page>
-    <Page Update="View\UcPasswordChange.xaml">
+    <Page Update="View\TimeCardUI.xaml">
       <SubType>Designer</SubType>
     </Page>
-    <Page Update="View\ucProject.xaml">
-      <SubType>Designer</SubType>
-    </Page>
-    <Page Update="View\UcTimeCard.xaml">
-      <SubType>Designer</SubType>
-    </Page>
-    <Page Update="View\UcValidation.xaml">
+    <Page Update="View\ValidationUI.xaml">
       <SubType>Designer</SubType>
     </Page>
   </ItemGroup>

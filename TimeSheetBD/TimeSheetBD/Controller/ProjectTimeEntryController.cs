@@ -18,11 +18,11 @@ namespace TimeSheetBD.Controller
 
         public List<ProjectTimeEntry> getProjectListByEmployeeIdAndDate(int employeeId, DateTime date)
         {
-            List<ProjectTimeEntry> projectList =  projectTimeEntryDao.findAll();
+            List<ProjectTimeEntry> projectList = projectTimeEntryDao.findAll();
             List<ProjectTimeEntry> projectListByIdEmployeeAndDate = new List<ProjectTimeEntry>();
-            foreach(var projectTimeEntry in projectList)
+            foreach (var projectTimeEntry in projectList)
             {
-                if(projectTimeEntry.Employee.EmployeeId == employeeId && projectTimeEntry.Date == date)
+                if (projectTimeEntry.Employee.EmployeeId == employeeId && projectTimeEntry.Date == date)
                 {
                     projectListByIdEmployeeAndDate.Add(projectTimeEntry);
                 }
@@ -31,6 +31,32 @@ namespace TimeSheetBD.Controller
 
             return projectListByIdEmployeeAndDate;
 
+        }
+
+        public void deleteAllbyEmployeeDate(int employeeId, DateTime date)
+        {
+            List<ProjectTimeEntry> projectEntryDayList = getProjectListByEmployeeIdAndDate(employeeId, date);
+
+            for (int i = 0; i < projectEntryDayList.Count; i++)
+            {
+                projectTimeEntryDao.delete(projectEntryDayList[i].EntryId);
+            }
+
+        }
+
+        public bool ContainsProjectTimeEntry(int projectId, int employeeId, DateTime date)
+        {
+            List<ProjectTimeEntry> projectTimeEntries = new List<ProjectTimeEntry>();
+            projectTimeEntries = getProjectListByEmployeeIdAndDate(employeeId, date);
+            foreach
+                    (ProjectTimeEntry projectTimeEntry in projectTimeEntries)
+            {
+                if (projectTimeEntry.Project.ProjectId == projectId && projectTimeEntry.Date == date)
+                {
+                    return true;
+                }
+            }
+            return false;
         }
 
         public ProjectTimeEntry getProjectTimeEntry(int entryId)
@@ -53,6 +79,10 @@ namespace TimeSheetBD.Controller
             projectTimeEntryDao.delete(entryId);
         }
 
+        /*
+         * TODO : vérifier si cette fonction est toujours utilisée avant de supprimer
+         * car je crois qu'elle est remplacé par : getProjectListByEmployeeIdAndDate
+         */ 
         public List<ProjectTimeEntry> getProjectListByEmployeeId(int employeeId)
         {
             List<ProjectTimeEntry> projectList = projectTimeEntryDao.findAll();

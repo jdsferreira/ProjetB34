@@ -16,7 +16,7 @@ using System.Windows.Shapes;
 namespace TimeSheetBD.View
 {
     /// <summary>
-    /// Interaction logic for AdministrationUI.xaml
+    /// Cette page est vouée à disparaitre AdministrationUI.xaml
     /// </summary>
     public partial class AdministrationUI : Window
     {
@@ -25,6 +25,7 @@ namespace TimeSheetBD.View
             InitializeComponent();
         }
 
+        /*
         private void btnQuitClick(object sender, RoutedEventArgs e)
         {
             MessageBoxResult result = MessageBox.Show(
@@ -52,5 +53,6 @@ namespace TimeSheetBD.View
                 login.ShowDialog();
             }
         }
+        */
     }
 }

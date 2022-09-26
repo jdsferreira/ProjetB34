@@ -42,8 +42,13 @@ namespace TimeSheetBD.View
             // En cas de l'existence du login et du mot de passe dans BD, la DAO renvoie un objet Employee
             if (connectedEmployee.Role.Equals("Employee"))
             {
-                EmployeeUI employeeUI = new EmployeeUI(connectedEmployee);
-
+                TimeCardUI timeCardUI = new TimeCardUI(connectedEmployee);
+                this.Close();
+                timeCardUI.ShowDialog();
+            }
+            else
+            {
+                EmployeeUI employeeUI = new EmployeeUI();
                 this.Close();
                 employeeUI.ShowDialog();
             }
