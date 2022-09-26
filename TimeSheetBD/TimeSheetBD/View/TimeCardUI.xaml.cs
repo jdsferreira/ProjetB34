@@ -6,6 +6,10 @@ using System.Windows.Controls;
 using TimeSheetBD.Controller;
 using TimeSheetBD.Model;
 using TimeSheetBD.Utils;
+using Syncfusion.Pdf;
+using Syncfusion.Pdf.Graphics;
+using System.Drawing;
+using Syncfusion.Pdf.Grid;
 
 namespace TimeSheetBD.View
 {
@@ -352,5 +356,37 @@ namespace TimeSheetBD.View
             txtDuration.Clear();
         }
 
+        private void btnExportPdfClick(object sender, RoutedEventArgs e)
+        {
+            ProjectTimeEntryController fromControllers = new ProjectTimeEntryController();
+            List<ProjectTimeEntry> listProjectTimeEntries = fromControllers.getProjectTimeEntryList();
+            List<ProjectTimeEntry> liste;
+
+            Employee employee = new Employee();
+            employee.EmployeeId = Int32.Parse(txtId.Text);
+
+            Project project = new Project();
+
+            using (PdfDocument document = new PdfDocument())
+            {
+                PdfPage page = document.Pages.Add();
+
+                PdfGraphics graphics = page.Graphics;
+
+                PdfFont font = new PdfStandardFont(PdfFontFamily.TimesRoman, 20);
+
+                graphics.DrawString("Info sur la feuille de temps de l'employé no." + txtId.Text, font, PdfBrushes.Black, new PointF(0, 0));
+
+                PdfGrid pdfGrid = new PdfGrid();
+
+                pdfGrid.DataSource = projectTimeEntryController.getProjectListByEmployeeId(connectedEmployee.EmployeeId);
+
+                pdfGrid.Draw(page, new PointF(0, 50));
+
+                document.Save("Timecard_exporte.pdf");
+
+                MessageBox.Show("PDF exporté ici TimeSheetBD -> bin -> Debug -> net6.0-windows", "PDF exporté", MessageBoxButton.OK, MessageBoxImage.Information);
+            }
+        }
     }
 }

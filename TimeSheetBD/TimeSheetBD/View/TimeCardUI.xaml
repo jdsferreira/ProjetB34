@@ -76,7 +76,7 @@
             <Button x:Name="btnDelete" Content="Supprimer" Width="170" Height="30" Margin="0,10,0,0" TabIndex="6" Click="btnDelete_Click" />
         </WrapPanel>
 
-       
+
         <Button x:Name="btnInitialize" Content="Recommencer" Width="122" Height="30" Grid.Column="6" Grid.Row="1" Margin="0,60,0,0" TabIndex="8" VerticalAlignment="Top" HorizontalAlignment="Center" Click="btnInitializeClick" />
         <Button x:Name="btnQuit" Content="Quitter"    Width="122" Height="30" Grid.Column="6" Grid.Row="1" Margin="0,100,0,0" TabIndex="9" VerticalAlignment="Top" HorizontalAlignment="Center" Click="btnQuitClick" />
 
@@ -147,6 +147,7 @@
                 </GridView>
             </ListView.View>
         </ListView>
+        <Button x:Name="btnExportPDF" Content="Exporter en PDF" Width="122" Height="30" Grid.Column="6" Grid.Row="1" TabIndex="8" VerticalAlignment="Top" HorizontalAlignment="Center" Click="btnExportPdfClick" Margin="0,20,0,0" />
 
     </Grid>
 </Window>
