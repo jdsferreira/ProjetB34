@@ -42,7 +42,7 @@ namespace TimeSheetBD.Controller
         {
             List<String> listString = new List<String>();
             List<Project> projectList = projectDao.findAll();
-            MessageBox.Show(projectList.Count.ToString());//TEST
+           
 
             for (int i = 0; i < projectList.Count; i++)
             {

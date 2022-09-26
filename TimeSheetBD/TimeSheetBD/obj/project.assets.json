@@ -963,19 +963,19 @@
     ]
   },
   "packageFolders": {
-    "C:\\Users\\phili\\.nuget\\packages\\": {}
+    "C:\\Users\\jdsfe\\.nuget\\packages\\": {}
   },
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\phili\\Documents\\GitHub\\ProjetB34\\TimeSheetBD\\TimeSheetBD\\TimeSheetBD.csproj",
+      "projectUniqueName": "C:\\Users\\jdsfe\\Documents\\GitHub\\ProjetB34\\TimeSheetBD\\TimeSheetBD\\TimeSheetBD.csproj",
       "projectName": "TimeSheetBD",
-      "projectPath": "C:\\Users\\phili\\Documents\\GitHub\\ProjetB34\\TimeSheetBD\\TimeSheetBD\\TimeSheetBD.csproj",
-      "packagesPath": "C:\\Users\\phili\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\phili\\Documents\\GitHub\\ProjetB34\\TimeSheetBD\\TimeSheetBD\\obj\\",
+      "projectPath": "C:\\Users\\jdsfe\\Documents\\GitHub\\ProjetB34\\TimeSheetBD\\TimeSheetBD\\TimeSheetBD.csproj",
+      "packagesPath": "C:\\Users\\jdsfe\\.nuget\\packages\\",
+      "outputPath": "C:\\Users\\jdsfe\\Documents\\GitHub\\ProjetB34\\TimeSheetBD\\TimeSheetBD\\obj\\",
       "projectStyle": "PackageReference",
       "configFilePaths": [
-        "C:\\Users\\phili\\AppData\\Roaming\\NuGet\\NuGet.Config",
+        "C:\\Users\\jdsfe\\AppData\\Roaming\\NuGet\\NuGet.Config",
         "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
       ],
       "originalTargetFrameworks": [

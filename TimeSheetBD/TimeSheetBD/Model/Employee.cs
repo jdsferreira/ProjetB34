@@ -166,7 +166,7 @@ namespace TimeSheetBD.Model
         /*
          *Ajout d'une nouvelle entrée de temps pour un projet 
          */
-        public bool addProjectTimeEntry(Project project, int duration, DateTime date)
+       /* public bool addProjectTimeEntry(Project project, int duration, DateTime date)
         {
             if (!containsProjectTimeEntry(project.ProjectId, date))
             {
@@ -174,7 +174,7 @@ namespace TimeSheetBD.Model
                 return true;
             }
             return false;
-        }
+        } */
 
         public override string ToString()
         {

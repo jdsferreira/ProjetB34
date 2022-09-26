@@ -16,7 +16,17 @@ namespace TimeSheetBD.Model
     public class ProjectTimeEntry
     {
         private int entryId;
-        public int EntryId { get { return entryId; } set { entryId = value; } }
+        public int EntryId
+        {
+            get
+            {
+                return entryId;
+            }
+            set
+            {
+                entryId = value;
+            }
+        }
 
         private Employee employee;
 
@@ -44,13 +54,37 @@ namespace TimeSheetBD.Model
                 return project;
             }
         }
+        private DateTime startDate;
+        public DateTime StartDate
+        {
+            get
+            {
+                return startDate;
+            }
+            set
+            {
+                startDate = value;
+            }
+        }
+        private DateTime endDate;
+        public DateTime EndDate
+        {
+            get
+            {
+                return endDate;
+            }
+            set
+            {
+                endDate = value;
+            }
+        }
 
         private DateTime date;
         public DateTime Date
         {
             set
             {
-                date = value;   
+                date = value;
             }
             get
             {
@@ -62,7 +96,7 @@ namespace TimeSheetBD.Model
         {
             set
             {
-                if(value > 0)
+                if (value > 0)
                 {
                     duration = value;
                 }
@@ -73,69 +107,30 @@ namespace TimeSheetBD.Model
             }
         }
         public ProjectTimeEntry()
-        {}
+        { }
 
-        public ProjectTimeEntry(Project project, int duration, DateTime date)
-        {
-            this.project = project;
-            this.duration = duration;
-            this.date = date;
-        }
-
-        /* 
-         * idealement ici on devrait faire appel au constructeur précédent : this() 
-         * mais avant de faire ce changement, il faudrait s'assurer que l'ordre dans la Dao est le même
-         * sinon on obtient une erreur fatale
-         */
-        public ProjectTimeEntry(Employee employee, Project project, DateTime date, int duration)
+        public ProjectTimeEntry(Employee employee, Project project, DateTime startDate, DateTime endDate, DateTime date, int duration)
         {
 
             this.employee = employee;
             this.project = project;
-            this.duration = duration;
+            this.startDate = startDate;
+            this.endDate = endDate;
             this.date = date;
-        }
+            this.duration = duration;
 
-        public ProjectTimeEntry(int entryId, Employee employee, Project project, DateTime date, int duration)
+        }
+        public ProjectTimeEntry(int entryId, Employee employee, Project project, DateTime startDate, DateTime endDate, DateTime date, int duration)
         {
             this.entryId = entryId;
             this.employee = employee;
             this.project = project;
-            this.duration = duration;
+            this.startDate = startDate;
+            this.endDate = endDate;
             this.date = date;
+            this.duration = duration;
+
         }
 
-
-        public Boolean contains(int projectID, DateTime date) { return false; }//TODO implémenter
-        public Boolean addProject(int projectID, DateTime date) { return false; }//TODO implémenter
-
-        /*
-        private bool containsProjectTimeEntry(int projectId, DateTime date)
-        {
-            foreach
-                (ProjectTimeEntry projectTimeEntry in projectTimeEntries)
-            {
-                if (projectTimeEntry.Project.ProjectId == projectId && projectTimeEntry.Date == date)
-                {
-                    return true;
-                }
-            }
-            return false;
-        }
-
-        /*
-         *Ajout d'une nouvelle entrée de temps pour un projet 
-         */
-
-        /*
-        public bool addProjectTimeEntry(Project project, int duration, DateTime date)
-        {
-            if (!containsProjectTimeEntry(project.ProjectId, date))
-            {
-                projectTimeEntries.Add(new ProjectTimeEntry(project, duration, date));
-                return true;
-            }
-            return false;
-        } */
     }
 }

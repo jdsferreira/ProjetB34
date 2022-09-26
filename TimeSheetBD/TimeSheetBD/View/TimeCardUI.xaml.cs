@@ -18,7 +18,7 @@ namespace TimeSheetBD.View
     /// </summary>
     public  partial class TimeCardUI : Window
     {
-        
+
         private ProjectTimeEntryController projectTimeEntryController;
         private ProjectController projectController;
 
@@ -31,9 +31,11 @@ namespace TimeSheetBD.View
         ListView[] daysListView; //Tableau des listViews (lundi à dimanche) 
 
         List<Project> availableProjects;//Liste des projets disponibles
-        
+
         private Employee connectedEmployee;
-       
+
+        ProjectTimeEntry selectedProjectTimeEntry;
+
         public TimeCardUI(Employee connectedEmployee)
         {
             projectTimeEntryController = new ProjectTimeEntryController();
@@ -46,16 +48,18 @@ namespace TimeSheetBD.View
             availableProjects = new List<Project>();
 
             this.connectedEmployee = connectedEmployee;
-      
+
+            selectedProjectTimeEntry = new ProjectTimeEntry();
+
             InitializeComponent();
         }
-        
+
         /**
          * Lors du chargement de l'interface,  on identifie l'employé en haut de la page, on désabilite les boutons de contrôle avant qu'une date soit sélectionnée et on instancie le tableau des listViews
         */
         private void WindowLoaded(object sender, RoutedEventArgs e)
         {
-            
+
             txtId.Text = connectedEmployee.EmployeeId.ToString();
             disableControlButtons();
             populateDaysListView();
@@ -66,27 +70,27 @@ namespace TimeSheetBD.View
         */
         private void handlePickDate(object sender, SelectionChangedEventArgs e)
         {
-            
-            
+
+
             DateTime selectedDate = (DateTime)dtpSelectedDay.SelectedDate;
-            
+
             DateUtils.populateWeekDates(selectedDate, weekDates);
             DateUtils.linkListviewToDaysOfWeek(weekDates, txbStart, txbEnd);
-            
+
             daysList = DateUtils.populatCbxWeekDays(weekDates);
             availableProjects = projectController.getProjectList();
-            
+
             cbxWeekDays.ItemsSource = daysList;
             cbxProject.ItemsSource = projectController.getStringProjectList();
 
             enableControlButtons();
-            
+
             //Affichage des projects déjà entrées pour la semaine, s'il y en a.
             for (int i = 0; i < NB_DAYS_WEEK; i++)
             { daysListView[i].ItemsSource = projectTimeEntryController.getProjectListByEmployeeIdAndDate(connectedEmployee.EmployeeId, weekDates[i]); }
-                
+
         }
-       
+
         /**
          * Méthode servant à effacer toutes les entrées de l'employée pour la semaine en cours. Cela efface l'affichage et AUSSI les entrées pour cette semaine dans la base de données. Il faut confirmer vouloir les effacer. 
         */
@@ -122,8 +126,11 @@ namespace TimeSheetBD.View
 
         private void btnAddClick(object sender, RoutedEventArgs e)
         {
-         //Lors d'un primìer ajout pour la semaine, on bloque le calendrier
-            dtpSelectedDay.IsEnabled = false;
+            //Lors qu'on utilise un des boutons de controle, on bloque le calendrier, cela empechera d'entrer des dates de deux semaines différentes sur la même feuille de temps.
+            if (dtpSelectedDay.IsEnabled)
+            {
+                dtpSelectedDay.IsEnabled = false;
+            }
 
             try
             {
@@ -138,20 +145,20 @@ namespace TimeSheetBD.View
 
                         if (cbxWeekDays.Text == daysList[indexDay])
                         {
-                          //On vérifie si l'entrée existe déjà pour l'employee pour la date, si non, elle peut être ajoutée
-                          if(projectTimeEntryController.ContainsProjectTimeEntry(project.ProjectId, connectedEmployee.EmployeeId, weekDates[indexDay]))
+                            //On vérifie si l'entrée existe déjà pour l'employee pour la date, si non, elle peut être ajoutée
+                            if (projectTimeEntryController.ContainsProjectTimeEntry(project.ProjectId, connectedEmployee.EmployeeId, weekDates[indexDay]))
                             {
                                 MessageBox.Show("Ce projet existe déjà. Vous pouvez utilisez l'option modifier.");
                             }
                             else
                             {
-                                ProjectTimeEntry projectTimeEntry = new ProjectTimeEntry(connectedEmployee, project, weekDates[indexDay], Int32.Parse(txtDuration.Text));
+                                ProjectTimeEntry projectTimeEntry = new ProjectTimeEntry(connectedEmployee, project, weekDates[0], weekDates[6], weekDates[indexDay], Int32.Parse(txtDuration.Text));
                                 projectTimeEntryController.createProjectTimeEntry(projectTimeEntry);
-                            }                         
+                            }
 
-                          //On affiche les projets ajoutés (ainsi que les existants) dans  la listView de la journée 
+                            //On affiche les projets ajoutés (ainsi que les existants) dans  la listView de la journée 
                             daysListView[indexDay].ItemsSource = projectTimeEntryController.getProjectListByEmployeeIdAndDate(connectedEmployee.EmployeeId, weekDates[indexDay]);
-                            
+
                         }
                     }
                 }
@@ -161,79 +168,54 @@ namespace TimeSheetBD.View
             {
                 MessageBox.Show("Veuillez choisir la journée, le projet et entrer une duration valide");
             }
-          
+
 
         }
 
         private void btnDelete_Click(object sender, RoutedEventArgs e)
         {
-            
-            ProjectTimeEntry selectedProjectTimeEntry = new ProjectTimeEntry();
-            bool foundSelectedItem = false;
-            int index = 0;
-            //On cherche l'entrée selectionnée parmi les listViews
-            while (!foundSelectedItem)
+            //Lors qu'on utilise un des boutons de controle, on bloque le calendrier, cela empechera d'entrer des dates de deux semaines différentes sur la même feuille de temps.
+            if (dtpSelectedDay.IsEnabled)
             {
-                if(daysListView[index].SelectedItem != null)
-                {
-                    selectedProjectTimeEntry = (ProjectTimeEntry)daysListView[index].SelectedItem;
-                    foundSelectedItem = true;
-                }
-                else
-                {
-                    index++;
-                }
-                
+                dtpSelectedDay.IsEnabled = false;
             }
- 
+
             if (selectedProjectTimeEntry == null)
             {
                 MessageBox.Show("Vous devez sélectionner un projet à supprimer", "Attention", MessageBoxButton.OK, MessageBoxImage.Error);
             }
             else
             {   //Une fois qu'on a l'entrée sélectionnée, on peut la supprimer.
-                 try
-                 {
+                try
+                {
                     projectTimeEntryController.deleteProjectTimeEntry(selectedProjectTimeEntry.EntryId);
-                    
+
                     //Mise à jour de l'affichage des listViews.
                     for (int i = 0; i < NB_DAYS_WEEK; i++)
                     {
                         daysListView[i].ItemsSource = projectTimeEntryController.getProjectListByEmployeeIdAndDate(connectedEmployee.EmployeeId, weekDates[i]);
                     }
-                 }
+                }
                 catch (Exception ex)
                 {
                     MessageBox.Show(ex.Message.ToString());
                 }
-                
- 
+
+
             }
-            
+
         }
-  
-        
+
+
 
         private void btnModify_Click(object sender, RoutedEventArgs e)
         {
-            ProjectTimeEntry selectedProjectTimeEntry = new ProjectTimeEntry();
-            bool foundSelectedItem = false;
-            int indexDay = 0;
-
-            //On cherche l'entrée selectionnée parmi les listViews
-            while (!foundSelectedItem)
+            //Lors qu'on utilise un des boutons de controle, on bloque le calendrier, cela empechera d'entrer des dates de deux semaines différentes sur la même feuille de temps.
+            if (dtpSelectedDay.IsEnabled)
             {
-                if (daysListView[indexDay].SelectedItem != null)
-                {
-                    selectedProjectTimeEntry = (ProjectTimeEntry)daysListView[indexDay].SelectedItem;
-                    foundSelectedItem = true;
-                }
-                else
-                {
-                    indexDay++;
-                }
-  
+                dtpSelectedDay.IsEnabled = false;
             }
+
 
             if (selectedProjectTimeEntry == null)
             {
@@ -249,14 +231,20 @@ namespace TimeSheetBD.View
                 }
                 else
                 {
-                    ProjectTimeEntry modifiedEntry = projectTimeEntryController.getProjectTimeEntry(entryId);
-                    
+                    ProjectTimeEntry modifiedEntry = new ProjectTimeEntry();
+                    modifiedEntry = projectTimeEntryController.getProjectTimeEntry(entryId);
+
                     int projectIndex = cbxProject.SelectedIndex;
 
-                    modifiedEntry.Project = availableProjects[projectIndex];
+                    modifiedEntry.Employee.EmployeeId = selectedProjectTimeEntry.Employee.EmployeeId;
+                    modifiedEntry.Project.ProjectId = availableProjects[projectIndex].ProjectId;
+                    modifiedEntry.StartDate = selectedProjectTimeEntry.StartDate;
+                    modifiedEntry.EndDate = selectedProjectTimeEntry.EndDate;
+                    modifiedEntry.Date = selectedProjectTimeEntry.Date;
                     modifiedEntry.Duration = Int32.Parse(txtDuration.Text);
 
-                    if (projectTimeEntryController.ContainsProjectTimeEntry(modifiedEntry.Project.ProjectId, connectedEmployee.EmployeeId, weekDates[indexDay]))
+
+                    if (projectTimeEntryController.ContainsProjectTimeEntry(modifiedEntry.Project.ProjectId, connectedEmployee.EmployeeId, modifiedEntry.Date) && modifiedEntry.Project.ProjectId != selectedProjectTimeEntry.Project.ProjectId)
                     {
                         MessageBox.Show("Ce projet existe déjà. Vous pouvez utilisez l'option modifier.");
                     }
@@ -277,7 +265,7 @@ namespace TimeSheetBD.View
 
         private void handleItemSelection(object sender, System.Windows.Input.MouseButtonEventArgs e)
         {
-            ProjectTimeEntry selectedProjectTimeEntry = new ProjectTimeEntry();
+
             bool foundSelectedItem = false;
             int indexDay = 0;
             int indexProject = 0;
@@ -297,13 +285,11 @@ namespace TimeSheetBD.View
                 {
                     indexDay++;
                 }
-                
+
             }
-            
-            
 
         }
-        
+
         /**
          * La méthode crée une liste avec les 7 listViews de l'interface. Facilite les controles d'ajout, modification, visualisation et suppression des projets dans la feuille de temps, en utilisant une simple boucle pour la liste, au lieu de répéter la même fonction pour chaque listView. 
          * */
@@ -331,7 +317,7 @@ namespace TimeSheetBD.View
             btnAdd.IsEnabled = false;
             btnDelete.IsEnabled = false;
             btnModify.IsEnabled = false;
-            
+
         }
 
         private void clearAllData()
@@ -352,7 +338,7 @@ namespace TimeSheetBD.View
         {
             dtpSelectedDay.SelectedDate = null;
             cbxWeekDays.SelectedItem = null;
-            cbxProject.SelectedItem = null; 
+            cbxProject.SelectedItem = null;
             txtDuration.Clear();
         }
 

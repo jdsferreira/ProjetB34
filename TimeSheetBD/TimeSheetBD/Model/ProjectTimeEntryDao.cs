@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using TimeSheetBD.View;
 using MySql.Data.MySqlClient;
+using System.Windows;
 
 namespace TimeSheetBD.Model
 {
@@ -20,16 +21,19 @@ namespace TimeSheetBD.Model
             try
             {
                 connection.Open();
-                string query = "INSERT INTO ProjectTimeEntry(employeeId, projectId, projectEntryDate, duration) " +
-                               "VALUES(@employeeId, @projectId, @projectEntryDate,@duration)";
+                string query = "INSERT INTO ProjectTimeEntry(employeeId, projectId, startDate, endDate, projectEntryDate, duration) VALUES(@employeeId, @projectId, @startDate, @endDate, @projectEntryDate, @duration)";
                 MySqlCommand command = connection.CreateCommand();
                 command.CommandText = query;
                 MySqlParameter employeeIdParam = new MySqlParameter("@employeeId", projectTimeEntry.Employee.EmployeeId);
                 MySqlParameter projectIdParam = new MySqlParameter("@projectId", projectTimeEntry.Project.ProjectId);
+                MySqlParameter startDateParam = new MySqlParameter("@startDate", projectTimeEntry.StartDate);
+                MySqlParameter endDateParam = new MySqlParameter("@endDate", projectTimeEntry.EndDate);
                 MySqlParameter projectEntryDateParam = new MySqlParameter("@projectEntryDate", projectTimeEntry.Date);
                 MySqlParameter durationParam = new MySqlParameter("@duration", projectTimeEntry.Duration);
                 command.Parameters.Add(employeeIdParam);
                 command.Parameters.Add(projectIdParam);
+                command.Parameters.Add(startDateParam);
+                command.Parameters.Add(endDateParam);
                 command.Parameters.Add(projectEntryDateParam);
                 command.Parameters.Add(durationParam);
                 command.ExecuteNonQuery();
@@ -41,10 +45,9 @@ namespace TimeSheetBD.Model
             }
         }
 
-        /*
-         *  DAO pour la recherche d'une entrée sur ProjectTimeEntry. Comme il n'y a q'une clé primaire, mais trois, 
-         *  la recherche se fera à partir de la combinaison des trois clés. * 
-         */
+        /**
+         * DAO pour la recherche d'une entrée sur ProjectTimeEntry. Comme il n'y a q'une clé primaire, mais trois, la recherche se fera à partir de la combinaison des trois clés. 
+         * */
 
         public ProjectTimeEntry findById(int entryId)
         {
@@ -52,9 +55,8 @@ namespace TimeSheetBD.Model
             try
             {
                 connection.Open();
-                string query = "SELECT entryId, employeeId, projectId, projectEntryDate, duration " +
-                               "FROM ProjectTimeEntry " +
-                               "WHERE entryId = @entryId";
+                string query = "SELECT entryId, employeeId, projectId, startDate, endDate, projectEntryDate, duration FROM ProjectTimeEntry" +
+                               " WHERE entryId = @entryId";
                 MySqlCommand command = connection.CreateCommand();
                 command.CommandText = query;
                 MySqlParameter entryIdParam = new MySqlParameter("@entryId", entryId);
@@ -71,8 +73,10 @@ namespace TimeSheetBD.Model
                         EntryId = cursor.GetInt32(0),
                         Employee = employee,
                         Project = project,
-                        Date = cursor.GetDateTime(3),
-                        Duration = cursor.GetInt32(4)
+                        StartDate = cursor.GetDateTime(3),
+                        EndDate = cursor.GetDateTime(4),
+                        Date = cursor.GetDateTime(5),
+                        Duration = cursor.GetInt32(6)
                     };
                 }
                 connection.Close();
@@ -86,13 +90,13 @@ namespace TimeSheetBD.Model
 
         public List<ProjectTimeEntry> findAll()
         {
-            List<ProjectTimeEntry> listProjectTimeEntry = new List<ProjectTimeEntry>();            
+            List<ProjectTimeEntry> listProjectTimeEntry = new List<ProjectTimeEntry>();
+
 
             try
             {
                 connection.Open();
-                string query = "SELECT entryId, employeeId, projectId, projectEntryDate, duration " +
-                               "FROM projecttimeentry";
+                string query = "SELECT entryId, employeeId, projectId, startDate, endDate, projectEntryDate, duration FROM ProjectTimeEntry";
                 MySqlCommand command = connection.CreateCommand();
                 command.CommandText = query;
                 MySqlDataReader cursor = command.ExecuteReader();
@@ -107,8 +111,10 @@ namespace TimeSheetBD.Model
                         EntryId = cursor.GetInt32(0),
                         Employee = employee,
                         Project = project,
-                        Date = cursor.GetDateTime(3),
-                        Duration = cursor.GetInt32(4)
+                        StartDate = cursor.GetDateTime(3),
+                        EndDate = cursor.GetDateTime(4),
+                        Date = cursor.GetDateTime(5),
+                        Duration = cursor.GetInt32(6)
                     };
                     listProjectTimeEntry.Add(projectTimeEntry);
                 }
@@ -122,25 +128,28 @@ namespace TimeSheetBD.Model
         }
 
 
-        public void update(ProjectTimeEntry projectTimeEntry)
+        public void update(ProjectTimeEntry projectTimeEntry) //VOIR SI ÇA MARCHE SANS TOUCHER
         {
             try
             {
                 connection.Open();
-                string query = "UPDATE ProjectTimeEntry " +
-                               "SET employeeId = @employeeId, projectId = @projectId, projectEntryDate = @projectEntryDate, duration = @duration " +
-                               "WHERE entryId = @entryId";
+                string query = "UPDATE ProjectTimeEntry SET employeeId = @employeeId, projectId = @projectId, startDate = @startDate, endDate = @endDate, projectEntryDate = @projectEntryDate, duration = @duration" +
+                               " WHERE entryId = @entryId";
                 MySqlCommand command = connection.CreateCommand();
                 command.CommandText = query;
                 MySqlParameter entryIdParam = new MySqlParameter("@entryId", projectTimeEntry.EntryId);
                 MySqlParameter employeeIdParam = new MySqlParameter("@employeeId", projectTimeEntry.Employee.EmployeeId);
                 MySqlParameter projectIdParam = new MySqlParameter("@projectId", projectTimeEntry.Project.ProjectId);
+                MySqlParameter startDateParam = new MySqlParameter("@startDate", projectTimeEntry.StartDate);
+                MySqlParameter endDateParam = new MySqlParameter("@endDate", projectTimeEntry.EndDate);
                 MySqlParameter projectDateParam = new MySqlParameter("@projectEntryDate", projectTimeEntry.Date);
                 MySqlParameter durationParam = new MySqlParameter("@duration", projectTimeEntry.Duration);
 
                 command.Parameters.Add(entryIdParam);
                 command.Parameters.Add(employeeIdParam);
                 command.Parameters.Add(projectIdParam);
+                command.Parameters.Add(startDateParam);
+                command.Parameters.Add(endDateParam);
                 command.Parameters.Add(projectDateParam);
                 command.Parameters.Add(durationParam);
 
@@ -149,6 +158,7 @@ namespace TimeSheetBD.Model
             }
             catch (Exception e)
             {
+                //MessageBox.Show("Erreur update : " + e.Message);
                 throw new Exception(e.Message);
             }
         }
@@ -158,8 +168,7 @@ namespace TimeSheetBD.Model
             try
             {
                 connection.Open();
-                string query = "DELETE FROM projecttimeentry " +
-                               "WHERE entryId = @entryId";
+                string query = "DELETE FROM projecttimeentry WHERE entryId = @entryId";
                 MySqlCommand command = connection.CreateCommand();
                 command.CommandText = query;
                 MySqlParameter entryIdParam = new MySqlParameter("@entryId", entryId);
@@ -170,8 +179,12 @@ namespace TimeSheetBD.Model
             }
             catch (Exception e)
             {
-                throw new Exception(e.Message);                
-            }            
+                throw new Exception(e.Message);
+
+            }
+
         }
+
+
     }
 }
