@@ -30,10 +30,12 @@ CREATE TABLE Employee(
 
 CREATE TABLE ProjectTimeEntry(
   entryId INTEGER NOT NULL AUTO_INCREMENT,
-  employeeId INTEGER, 
-  projectId INTEGER, 
-  projectEntryDate DATE, 
-  duration INTEGER CHECK(duration > 0),
+  employeeId INTEGER NOT NULL, 
+  projectId INTEGER NOT NULL, 
+  startDate DATE NOT NULL,
+  endDate DATE NOT NULL,
+  projectEntryDate DATE NOT NULL, 
+  duration INTEGER NOT NULL CHECK(duration > 0),
   CONSTRAINT Pk_ProjectEntry PRIMARY KEY(entryId),
   CONSTRAINT Fk_ProjectEntry_Employee FOREIGN KEY(employeeId) REFERENCES Employee(employeeId),
   CONSTRAINT Fk_ProjectEntry_Project FOREIGN KEY(projectId) REFERENCES Project(projectId)

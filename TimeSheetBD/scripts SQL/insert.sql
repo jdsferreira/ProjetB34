@@ -1,5 +1,13 @@
 USE TimeSheetDB;
 
+/*
+
+Attention 
+TRUNCATE TABLE ProjectTimeEntry;
+TRUNCATE TABLE Employee;
+TRUNCATE TABLE Project;
+*/
+
 INSERT INTO Employee(employeeId, firstName, lastName, address, gender, login, password, role)
 VALUES
 	(99, 'Sauron', 'Le Maya', '123, rue du Mordor', 'M', 'emp-99', SHA1('pwd-999'), 'Manager'),
@@ -29,19 +37,22 @@ VALUES	(600, 'Big Husky', 'Lorem ipsum dolor sit amet, consectetur adipiscing el
 	(1003, 'Firecracker', 'Praesent sit amet enim turpis.');
 
 
-INSERT INTO ProjectTimeEntry(employeeId, projectId, projectEntryDate, duration)
+INSERT INTO ProjectTimeEntry(employeeId, projectId, startDate, endDate, projectEntryDate, duration)
 VALUES 
-	(100, 600, STR_TO_DATE('12-09-2022', '%d-%m-%Y'), 420),
-	(100, 700, STR_TO_DATE('12-09-2022', '%d-%m-%Y'), 120),
-	(100, 600, STR_TO_DATE('13-09-2022', '%d-%m-%Y'), 420),
-	(100, 700, STR_TO_DATE('14-09-2022', '%d-%m-%Y'), 420),
-	(100, 900, STR_TO_DATE('15-09-2022', '%d-%m-%Y'), 420),
-	(100, 600, STR_TO_DATE('16-09-2022', '%d-%m-%Y'), 420),
-	(100, 600, STR_TO_DATE('17-09-2022', '%d-%m-%Y'), 420),
-	(1000, 600, STR_TO_DATE('12-09-2022', '%d-%m-%Y'), 420),
-	(1000, 700, STR_TO_DATE('12-09-2022', '%d-%m-%Y'), 120),
-	(1000, 700, STR_TO_DATE('13-09-2022', '%d-%m-%Y'), 420),
-	(1000, 700, STR_TO_DATE('14-09-2022', '%d-%m-%Y'), 420),
-	(1000, 900, STR_TO_DATE('15-09-2022', '%d-%m-%Y'), 420),
-	(1000, 600, STR_TO_DATE('16-09-2022', '%d-%m-%Y'), 420),
-	(1000, 600, STR_TO_DATE('17-09-2022', '%d-%m-%Y'), 420);
+	(100, 600, STR_TO_DATE('12-09-2022', '%d-%m-%Y'), STR_TO_DATE('18-09-2022', '%d-%m-%Y'), STR_TO_DATE('12-09-2022', '%d-%m-%Y'), 420),
+	(100, 700, STR_TO_DATE('12-09-2022', '%d-%m-%Y'), STR_TO_DATE('18-09-2022', '%d-%m-%Y'), STR_TO_DATE('12-09-2022', '%d-%m-%Y'), 120),
+	(1000, 600, STR_TO_DATE('12-09-2022', '%d-%m-%Y'), STR_TO_DATE('18-09-2022', '%d-%m-%Y'), STR_TO_DATE('12-09-2022', '%d-%m-%Y'), 420),
+	(1000, 700, STR_TO_DATE('12-09-2022', '%d-%m-%Y'), STR_TO_DATE('18-09-2022', '%d-%m-%Y'), STR_TO_DATE('12-09-2022', '%d-%m-%Y'), 120),
+	(1000, 700, STR_TO_DATE('12-09-2022', '%d-%m-%Y'), STR_TO_DATE('18-09-2022', '%d-%m-%Y'), STR_TO_DATE('13-09-2022', '%d-%m-%Y'), 420),
+	(100, 600, STR_TO_DATE('12-09-2022', '%d-%m-%Y'), STR_TO_DATE('18-09-2022', '%d-%m-%Y'), STR_TO_DATE('13-09-2022', '%d-%m-%Y'), 420),
+	
+	(1000, 700, STR_TO_DATE('12-09-2022', '%d-%m-%Y'), STR_TO_DATE('18-09-2022', '%d-%m-%Y'), STR_TO_DATE('14-09-2022', '%d-%m-%Y'), 420),
+	(100, 700, STR_TO_DATE('12-09-2022', '%d-%m-%Y'), STR_TO_DATE('18-09-2022', '%d-%m-%Y'), STR_TO_DATE('14-09-2022', '%d-%m-%Y'), 420),
+	(100, 900, STR_TO_DATE('12-09-2022', '%d-%m-%Y'), STR_TO_DATE('18-09-2022', '%d-%m-%Y'), STR_TO_DATE('15-09-2022', '%d-%m-%Y'), 420),
+	(1000, 900, STR_TO_DATE('12-09-2022', '%d-%m-%Y'), STR_TO_DATE('18-09-2022', '%d-%m-%Y'), STR_TO_DATE('15-09-2022', '%d-%m-%Y'), 420),
+
+	(1000, 600, STR_TO_DATE('12-09-2022', '%d-%m-%Y'), STR_TO_DATE('18-09-2022', '%d-%m-%Y'), STR_TO_DATE('16-09-2022', '%d-%m-%Y'), 420),
+	(100, 600, STR_TO_DATE('12-09-2022', '%d-%m-%Y'), STR_TO_DATE('18-09-2022', '%d-%m-%Y'), STR_TO_DATE('16-09-2022', '%d-%m-%Y'), 420),
+	
+	(100, 600, STR_TO_DATE('12-09-2022', '%d-%m-%Y'), STR_TO_DATE('18-09-2022', '%d-%m-%Y'), STR_TO_DATE('17-09-2022', '%d-%m-%Y'), 420),
+	(1000, 600, STR_TO_DATE('12-09-2022', '%d-%m-%Y'), STR_TO_DATE('18-09-2022', '%d-%m-%Y'), STR_TO_DATE('17-09-2022', '%d-%m-%Y'), 420);
