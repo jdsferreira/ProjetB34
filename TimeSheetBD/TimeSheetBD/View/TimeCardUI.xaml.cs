@@ -369,9 +369,9 @@ namespace TimeSheetBD.View
 
                 pdfGrid.Draw(page, new PointF(0, 50));
 
-                document.Save("Timecard_exporte.pdf");
+                document.Save("Feuille_de_temps_exporte.pdf");
 
-                MessageBox.Show("PDF exporté ici TimeSheetBD -> bin -> Debug -> net6.0-windows", "PDF exporté", MessageBoxButton.OK, MessageBoxImage.Information);
+                MessageBox.Show("PDF exporté ici : TimeSheetBD -> bin -> Debug -> net6.0-windows -> Feuille_de_temps_exporte.pdf", "PDF exporté", MessageBoxButton.OK, MessageBoxImage.Information);
             }
         }
     }

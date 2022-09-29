@@ -15,6 +15,10 @@ using TimeSheetBD.Model;
 using TimeSheetBD.Controller;
 using System.Collections.ObjectModel;
 using TimeSheetBD.Utils;
+using Syncfusion.Pdf;
+using Syncfusion.Pdf.Graphics;
+using System.Drawing;
+using Syncfusion.Pdf.Grid;
 
 namespace TimeSheetBD.View
 {
@@ -111,8 +115,7 @@ namespace TimeSheetBD.View
                             MessageBox.Show(ex.Message);
                         }
 
-                    }
-                    
+                    }                   
                    
                 }
             }
@@ -149,6 +152,40 @@ namespace TimeSheetBD.View
             else
             {
                 txbResults.Text = result;
+            }
+        }
+
+
+        private void btnExportPdfClick(object sender, RoutedEventArgs e)
+        {
+            Message messages = new Message();
+
+            String result = projectTimeEntryService.validateTimeCard(currentEmployee, projectTimeCardEntries, messages);
+
+            using (PdfDocument document = new PdfDocument())
+            {
+                PdfPage page = document.Pages.Add();
+                PdfGraphics graphics = page.Graphics;
+                PdfFont font1 = new PdfStandardFont(PdfFontFamily.TimesRoman, 15);
+                PdfFont font2 = new PdfStandardFont(PdfFontFamily.TimesRoman, 10);
+                PdfGrid pdfGrid = new PdfGrid();
+                pdfGrid.DataSource = lsvTimeCard.ItemsSource;
+
+                if (!string.IsNullOrEmpty(result))
+                {
+                    graphics.DrawString("Validation des règles feuille de temps de l'employé no." + currentEmployee.EmployeeId.ToString(), font1, PdfBrushes.Black, new PointF(0, 0));
+                    pdfGrid.Draw(page, new PointF(0, 25));
+                    graphics.DrawString("Résultat de la validation : ", font2, PdfBrushes.Black, new PointF(0, 70));
+                    graphics.DrawString(result, font2, PdfBrushes.Black, new PointF(0, 100));
+                }
+                else
+                {
+                    MessageBox.Show("La feuille de temps est vide", "ATTENTION", MessageBoxButton.OK, MessageBoxImage.Information);
+                }                
+
+                document.Save("Feuille_de_validation.pdf");            
+
+                MessageBox.Show("PDF exporté ici : TimeSheet-II -> TimeSheet-II -> bin -> Debug -> net6.0-windows -> Feuille_de_validation.pdf", "PDF exporté", MessageBoxButton.OK, MessageBoxImage.Information);
             }
         }
     }
