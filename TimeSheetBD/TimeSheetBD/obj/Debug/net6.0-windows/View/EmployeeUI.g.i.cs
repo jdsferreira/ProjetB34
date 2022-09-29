@@ -211,7 +211,7 @@ namespace TimeSheetBD.View {
             this.btnAjouter = ((System.Windows.Controls.Button)(target));
             
             #line 35 "..\..\..\..\View\EmployeeUI.xaml"
-            this.btnAjouter.Click += new System.Windows.RoutedEventHandler(this.btnAjouterClic);
+            this.btnAjouter.Click += new System.Windows.RoutedEventHandler(this.btnAddClick);
             
             #line default
             #line hidden
@@ -220,7 +220,7 @@ namespace TimeSheetBD.View {
             this.btnModifier = ((System.Windows.Controls.Button)(target));
             
             #line 36 "..\..\..\..\View\EmployeeUI.xaml"
-            this.btnModifier.Click += new System.Windows.RoutedEventHandler(this.btnModfiierClic);
+            this.btnModifier.Click += new System.Windows.RoutedEventHandler(this.btnModifyClick);
             
             #line default
             #line hidden
@@ -229,7 +229,7 @@ namespace TimeSheetBD.View {
             this.btnSupprimer = ((System.Windows.Controls.Button)(target));
             
             #line 37 "..\..\..\..\View\EmployeeUI.xaml"
-            this.btnSupprimer.Click += new System.Windows.RoutedEventHandler(this.btnSupprimerClic);
+            this.btnSupprimer.Click += new System.Windows.RoutedEventHandler(this.btnDeleteClick);
             
             #line default
             #line hidden
@@ -247,7 +247,7 @@ namespace TimeSheetBD.View {
             this.btnFermer = ((System.Windows.Controls.Button)(target));
             
             #line 53 "..\..\..\..\View\EmployeeUI.xaml"
-            this.btnFermer.Click += new System.Windows.RoutedEventHandler(this.btnFermerClic);
+            this.btnFermer.Click += new System.Windows.RoutedEventHandler(this.btnCloseClick);
             
             #line default
             #line hidden

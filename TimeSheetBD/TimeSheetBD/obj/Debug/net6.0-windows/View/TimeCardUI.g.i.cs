@@ -457,7 +457,7 @@ namespace TimeSheetBD.View {
             this.btnModify = ((System.Windows.Controls.Button)(target));
             
             #line 75 "..\..\..\..\View\TimeCardUI.xaml"
-            this.btnModify.Click += new System.Windows.RoutedEventHandler(this.btnModify_Click);
+            this.btnModify.Click += new System.Windows.RoutedEventHandler(this.btnModifyClick);
             
             #line default
             #line hidden
@@ -466,7 +466,7 @@ namespace TimeSheetBD.View {
             this.btnDelete = ((System.Windows.Controls.Button)(target));
             
             #line 76 "..\..\..\..\View\TimeCardUI.xaml"
-            this.btnDelete.Click += new System.Windows.RoutedEventHandler(this.btnDelete_Click);
+            this.btnDelete.Click += new System.Windows.RoutedEventHandler(this.btnDeleteClick);
             
             #line default
             #line hidden

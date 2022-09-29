@@ -26,7 +26,7 @@ namespace TimeSheetBD.View
 
         }
 
-        private void btnAjouterClic(object sender, RoutedEventArgs e)
+        private void btnAddClick(object sender, RoutedEventArgs e)
         {
             /*
              * * Réaliser des controles de validation sur la saisie de l'utilisateur
@@ -52,7 +52,7 @@ namespace TimeSheetBD.View
             MessageBox.Show("Employé créé avec succès", "Informations", MessageBoxButton.OK, MessageBoxImage.Information);
         }
 
-        private void btnModfiierClic(object sender, RoutedEventArgs e)
+        private void btnModifyClick(object sender, RoutedEventArgs e)
         {
             Employee selectedEmployee = (Employee)lsvEmployee.SelectedItem;
             if (selectedEmployee == null)
@@ -72,7 +72,7 @@ namespace TimeSheetBD.View
             }
         }
 
-        private void btnSupprimerClic(object sender, RoutedEventArgs e)
+        private void btnDeleteClick(object sender, RoutedEventArgs e)
         {
             Employee selectedEmployee = (Employee)lsvEmployee.SelectedItem;
             if (selectedEmployee == null)
@@ -97,7 +97,7 @@ namespace TimeSheetBD.View
             }
         }
 
-        private void btnFermerClic(object sender, RoutedEventArgs e)
+        private void btnCloseClick(object sender, RoutedEventArgs e)
         {
             this.Close();
         }

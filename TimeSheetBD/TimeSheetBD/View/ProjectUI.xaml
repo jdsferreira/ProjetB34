@@ -34,7 +34,7 @@
                             TabIndex="2" />
             <!-- buttons -->
             <WrapPanel VerticalAlignment="Center" Margin="0, 5, 0, 20" >
-                <Button x:Name="btnAdd" Content="Ajouter" Margin="5" Width="80" Click="btnAdd_Click" 
+                <Button x:Name="btnAdd" Content="Ajouter" Margin="5" Width="80" Click="btnAddClick" 
                             TabIndex="3" />
                 <Button x:Name="btnModify" Content="Modifier" Margin="5" Width="80" Click="btnModify_Click" 
                             TabIndex="4" />
