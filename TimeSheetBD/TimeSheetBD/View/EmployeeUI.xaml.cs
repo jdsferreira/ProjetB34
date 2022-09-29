@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Windows;
+using System.Windows.Controls;
 using System.Windows.Input;
 using TimeSheetBD.Controller;
 using TimeSheetBD.Model;
@@ -13,37 +14,34 @@ namespace TimeSheetBD.View
     public partial class EmployeeUI : Window
     {
         private EmployeeController employeeController;
-
+        private ProjectTimeEntryController projectTimeEntryController;
 
         public EmployeeUI()
         {
             InitializeComponent();
             employeeController = new EmployeeController();
+            projectTimeEntryController = new ProjectTimeEntryController();
         }
 
-        private void handleItemSelection(object sender, MouseButtonEventArgs e)
-        {
 
-        }
-
-        private void btnAjouterClic(object sender, RoutedEventArgs e)
+        private void btnAddClick(object sender, RoutedEventArgs e)
         {
             /*
              * * Réaliser des controles de validation sur la saisie de l'utilisateur
              */
             int employeeId = Int32.Parse(txtEmployeeId.Text);
             char genre = ' ';
-            if (rbtFemale.IsChecked == true)
+            if(rbtFemale.IsChecked == true)
             {
                 genre = 'F';
             }
-            else if (rbtMale.IsChecked == true)
+            else if(rbtMale.IsChecked == true)
             {
                 genre = 'M';
             }
 
             Employee employee = new Employee(
-                employeeId, txtLastName.Text, txtFirstName.Text, txtAddress.Text,
+                employeeId, txtLastName.Text, txtFirstName.Text, txtAddress.Text, 
                 genre, txtLogin.Text, pbxPassword.Password, "Employee"
                 );
             employeeController.createEmployee(employee);
@@ -52,7 +50,7 @@ namespace TimeSheetBD.View
             MessageBox.Show("Employé créé avec succès", "Informations", MessageBoxButton.OK, MessageBoxImage.Information);
         }
 
-        private void btnModfiierClic(object sender, RoutedEventArgs e)
+        private void btnModifyClick(object sender, RoutedEventArgs e)
         {
             Employee selectedEmployee = (Employee)lsvEmployee.SelectedItem;
             if (selectedEmployee == null)
@@ -72,7 +70,7 @@ namespace TimeSheetBD.View
             }
         }
 
-        private void btnSupprimerClic(object sender, RoutedEventArgs e)
+        private void btnDeleteClick(object sender, RoutedEventArgs e)
         {
             Employee selectedEmployee = (Employee)lsvEmployee.SelectedItem;
             if (selectedEmployee == null)
@@ -89,7 +87,7 @@ namespace TimeSheetBD.View
                  */
                 MessageBoxResult response = MessageBox.Show("Vous êtes sûr de vouloir supprimer l'employé sélectionné?",
                     "Confirmation de l'action", MessageBoxButton.YesNo, MessageBoxImage.Exclamation);
-                if (response == MessageBoxResult.Yes)
+                if(response == MessageBoxResult.Yes)
                 {
                     employeeController.deleteEmployee(selectedEmployee.EmployeeId);
                     lsvEmployee.ItemsSource = employeeController.getEmployeeList();
@@ -97,7 +95,7 @@ namespace TimeSheetBD.View
             }
         }
 
-        private void btnFermerClic(object sender, RoutedEventArgs e)
+        private void btnCloseClick(object sender, RoutedEventArgs e)
         {
             this.Close();
         }
@@ -105,6 +103,25 @@ namespace TimeSheetBD.View
         private void initUI(object sender, RoutedEventArgs e)
         {
             lsvEmployee.ItemsSource = employeeController.getEmployeeList();
+        }
+
+        private void btnShowClick(object sender, RoutedEventArgs e)
+        {
+            /*
+             * Ici, on va afficher une listeview pour contenant les cartes de temps pour l'employé 
+             * sélectionné. L'affichage se fera dans une nouvelle fenêtre.
+             */
+            Employee selectedEmployee = (Employee)lsvEmployee.SelectedItem;
+            if(selectedEmployee == null)
+            {
+                MessageBox.Show("Aucun employé n'a été sélectionné", "Attention",
+                    MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+            else
+            {
+                TimeCardManagerUI timeCardManagerUI = new TimeCardManagerUI(selectedEmployee);
+                timeCardManagerUI.ShowDialog();
+            }
         }
     }
 }

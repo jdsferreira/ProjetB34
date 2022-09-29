@@ -10,6 +10,19 @@ namespace TimeSheetBD.Controller
     public class ProjectTimeEntryController
     {
         ProjectTimeEntryDao projectTimeEntryDao = new ProjectTimeEntryDao();
+        public void createProjectTimeEntry(ProjectTimeEntry projectTimeEntry)
+        {
+            projectTimeEntryDao.create(projectTimeEntry);
+        }
+        public void updateProjectTimeEntry(ProjectTimeEntry projectTimeEntry)
+        {
+            projectTimeEntryDao.update(projectTimeEntry);
+        }
+
+        public void deleteProjectTimeEntry(int entryId)
+        {
+            projectTimeEntryDao.delete(entryId);
+        }
 
         public List<ProjectTimeEntry> getProjectTimeEntryList()
         {
@@ -64,25 +77,10 @@ namespace TimeSheetBD.Controller
             return projectTimeEntryDao.findById(entryId);
         }
 
-        public void createProjectTimeEntry(ProjectTimeEntry projectTimeEntry)
-        {
-            projectTimeEntryDao.create(projectTimeEntry);
-        }
-
-        public void updateProjectTimeEntry(ProjectTimeEntry projectTimeEntry)
-        {
-            projectTimeEntryDao.update(projectTimeEntry);
-        }
-
-        public void deleteProjectTimeEntry(int entryId)
-        {
-            projectTimeEntryDao.delete(entryId);
-        }
-
         /*
          * TODO : vérifier si cette fonction est toujours utilisée avant de supprimer
          * car je crois qu'elle est remplacé par : getProjectListByEmployeeIdAndDate
-         */ 
+         */
         public List<ProjectTimeEntry> getProjectListByEmployeeId(int employeeId)
         {
             List<ProjectTimeEntry> projectList = projectTimeEntryDao.findAll();

@@ -1,0 +1,155 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Data;
+using System.Windows.Documents;
+using System.Windows.Input;
+using System.Windows.Media;
+using System.Windows.Media.Imaging;
+using System.Windows.Shapes;
+using TimeSheetBD.Model;
+using TimeSheetBD.Controller;
+using System.Collections.ObjectModel;
+using TimeSheetBD.Utils;
+
+namespace TimeSheetBD.View
+{
+    /// <summary>
+    /// Logique d'interaction pour TimeCardManagerUI.xaml
+    /// </summary>
+    public partial class TimeCardManagerUI : Window
+    {
+        TimeCard selectedTimeCard = null;
+        List<ProjectTimeEntry> projectTimeCardEntries; //= new List<ProjectTimeEntry>();
+        ListView[] daysListView;   //Un tableau de listView afin d'en faciliter la manipulation
+        private Employee currentEmployee;
+        private ProjectTimeEntryService projectTimeEntryService;
+        public TimeCardManagerUI(Employee currentEmployee)
+        {
+            InitializeComponent();
+            daysListView = new ListView[7];
+            this.currentEmployee = currentEmployee;
+            projectTimeEntryService = new ProjectTimeEntryService();
+        }
+
+        private void initUI(object sender, RoutedEventArgs e)
+        {
+            txtEmployeeId.Text = currentEmployee.EmployeeId.ToString();
+            txtLastName.Text = currentEmployee.LastName;
+            txtFirstName.Text = currentEmployee.FirstName;
+            initListViews();
+            /*
+             * On désactive le bouton de validation de la carte de temps. Il sera réactivé lorsque 
+             * l'utilisateur affiche les détails d'une carte de données qu'il a sélectionné au 
+             * préalable
+             */
+            btnValidate.IsEnabled = false;
+            try
+            {
+                lsvTimeCard.ItemsSource = projectTimeEntryService.getEmployeeTimeCards(currentEmployee.EmployeeId);
+            } catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message);
+            }
+
+        }
+
+        private void btnShowDetailsClick(object sender, RoutedEventArgs e)
+        {
+            selectedTimeCard = (TimeCard)lsvTimeCard.SelectedItem;
+            if (selectedTimeCard == null)
+            {
+                MessageBox.Show("Aucune carte de temps n'a été sélectionné", "Attention", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+            else
+            {
+                btnValidate.IsEnabled = true;
+                /*
+                 * On charrge la liste des entrées de projets de la carte de temps, et on met  à jour 
+                 * les listes des projets des jours de la semaine. 
+                 * 
+                 * La mise à jour doit se faire avec une collection de type ObservableCollection afin 
+                 * de mettre à jour la liste avec les bonnes données lors du chargement d'une nouvelle 
+                 *  feuille de temps
+                 */
+                /*projectTimeEntries = projectTimeEntryService.getTimeCardProjectTimeEntries(
+                    currentEmployee.EmployeeId, selectedTimeCard);
+                MessageBox.Show("Nombre d'entrées de projets : " + projectTimeEntries.Count);*/
+
+                for (int i = 0; i < daysListView.Length; i++)
+                {
+                    /*
+                     * On récupère le jour de la semaine correspond à l'index courant (i)
+                     */
+                    DayOfWeek dayOfWeek =(DayOfWeek)DateUtils.intToDayOfWeek(i);
+                    if(dayOfWeek != null)
+                    {
+                        /*
+                         * On récupère les entrées de projets associées au jour courant dans une liste, 
+                         * qu'on convertira à une Observale
+                         */
+                        try
+                        {
+                            List<ProjectTimeEntry> dayProjectTimeEntries = projectTimeEntryService.getDayProjectTimeEntries(
+                                            currentEmployee.EmployeeId, selectedTimeCard, dayOfWeek);
+
+                            //ObservableCollection < ProjectTimeEntry > sourceCollection = new ObservableCollection<ProjectTimeEntry>();
+                            /*
+                             * On remet à 0 la listeView courante : très important lors de la sélection d'un nouvelle
+                             * carte de temps (éviter de mélanger les entrées des cartes)
+                             */
+                            daysListView[i].ItemsSource = null;
+                            //daysListView[i].ItemsSource = sourceCollection;
+                            daysListView[i].ItemsSource = dayProjectTimeEntries;
+                        }
+                        catch(Exception ex)
+                        {
+                            MessageBox.Show(ex.Message);
+                        }
+
+                    }
+                    
+                   
+                }
+            }
+        }
+        private void initListViews()
+        {
+            daysListView[0] = lstDay1;
+            daysListView[1] = lstDay2;
+            daysListView[2] = lstDay3;
+            daysListView[3] = lstDay4;
+            daysListView[4] = lstDay5;
+            daysListView[5] = lstWeekend1;
+            daysListView[6] = lstWeekend2;
+        }
+
+        private void btnValidateClick(object sender, RoutedEventArgs e)
+        {
+            /*
+             * Validation de la carte de temps : on commence par récupérer la liste
+             * des entrées de projets pour la carte de temps sélectionnée, puis on 
+             * lance le processus de validation
+             */
+            txbResults.Text = string.Empty;
+
+            Message messages = new Message();
+            projectTimeCardEntries = projectTimeEntryService.getTimeCardProjectTimeEntries(
+                currentEmployee.EmployeeId, selectedTimeCard);
+            String result = projectTimeEntryService.validateTimeCard(currentEmployee, 
+                projectTimeCardEntries, messages);
+            if (string.IsNullOrEmpty(result))
+            {
+                txbResults.Text = "Feuille de temps valide";
+            }
+            else
+            {
+                txbResults.Text = result;
+            }
+        }
+    }
+}

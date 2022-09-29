@@ -16,7 +16,7 @@ namespace TimeSheetBD.View
     /// <summary>
     /// Logique d'interaction pour TimeCardUI.xaml
     /// </summary>
-    public  partial class TimeCardUI : Window
+    public partial class TimeCardUI : Window
     {
 
         private ProjectTimeEntryController projectTimeEntryController;

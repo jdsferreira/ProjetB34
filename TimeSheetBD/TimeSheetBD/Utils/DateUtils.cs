@@ -15,8 +15,63 @@ namespace TimeSheetBD.Utils
             DayOfWeek dayOfWeek = date.DayOfWeek;
             return dayOfWeek != DayOfWeek.Saturday && dayOfWeek != DayOfWeek.Sunday;
         }
+		
+		public static bool isBusinessDay(DayOfWeek dayOfWeek)
+        {
+            return dayOfWeek != DayOfWeek.Saturday && dayOfWeek != DayOfWeek.Sunday;
+        }
+		
+		public static string toFrenchDay(DayOfWeek dayOfWeek)
+        {
+            switch (dayOfWeek)
+            {
+                case DayOfWeek.Sunday: return "Dimanche";
+                case DayOfWeek.Saturday: return "Samedi";
+                case DayOfWeek.Monday: return "Lundi";
+                case DayOfWeek.Tuesday: return "Mardi";
+                case DayOfWeek.Wednesday: return "Mercredi";
+                case DayOfWeek.Thursday: return "Jeudi";
+                default: return "Vendredi";
+            }
+        }
+		        /*
+         * Cette méthode interne renvoie l'index associé au jour de semaine reçu en paramètre : 
+         * 0 pour lundi, 1 pour mardi, etc.
+         * En C#, les jours de la semaine sont des énumérations de type DayOfWeek. Les constantes des 
+         * jours ont pour valeur 0 pour dimanche, 1 pour lundi, 2 pour mardi, et ainsi de suite
+         * jusqu'à 6 pour samedi.
+         * 
+         * Il suffit alors de réaliser une petite manipulation afin d'exploiter cette propriété : 
+         * pour dimanche, on retourne 6 (dernier jour de la semaine), et pour tout autre jour, on 
+         * retourne la valeur de la constante de l'énumération diminuée de 1 (lundi aura pour valeur 0
+         * car il est ici considéré comme le premier jour de la semaine)
+         */
+        public static int indexOfWeekDay(DayOfWeek dayOfWeek)
+        {
+            if (dayOfWeek == DayOfWeek.Sunday)
+            {
+                return 6;
+            }
+            else return (int)dayOfWeek - 1;
+        }
 
-        public bool isHoliDay(DateTime date)
+        /*
+         * Cette méthde renvoie la constante DayOfWeek associée au numéro de jour de la semaine
+         * reçu en paramètre : 0 pour DayOfWeek.Monday, 1 pour DayOfWeek.Tuesday, et ainsi de suite
+         * jusqu'à 6 pour DayOfWeek.Sunday. 
+         * 
+         * La méthode utilise un système de décalage analogue à indexOfWeekDay(DayOfWeek dayOfWeek)
+         */
+        public static  DayOfWeek? intToDayOfWeek(int index)
+        {
+            if (index >= 0 && index <= 5)
+                return (DayOfWeek)(index + 1);
+            if (index == 6)
+                return DayOfWeek.Sunday;
+            return null;
+        }
+		
+        public static bool isHoliDay(DateTime date)
         {
             DateTime[] holiDaysDate = {
                 new DateTime(2022, 1, 1),

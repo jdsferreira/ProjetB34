@@ -6,7 +6,7 @@
         xmlns:local="clr-namespace:TimeSheetBD.View"
         mc:Ignorable="d"
         Title="Gestion des employés" Height="800" Width="800" ResizeMode="NoResize" WindowStartupLocation="CenterScreen" Loaded="initUI">
-    <Grid Background="WhiteSmoke">
+    <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="9*"/>
             <RowDefinition Height="8*"/>
@@ -32,14 +32,14 @@
             <TextBlock Margin="5, 2, 5, 2">Mot de passe :</TextBlock>
             <PasswordBox x:Name="pbxPassword" Margin="5, 2, 5, 2"/>
             <WrapPanel Margin="5, 2, 5, 2">
-                <Button x:Name="btnAjouter" Content="Ajouter" Margin="5" Width="80" Click="btnAjouterClic"/>
-                <Button x:Name="btnModifier" Content="Modifier" Margin="5" Width="80" Click="btnModfiierClic"/>
-                <Button x:Name="btnSupprimer" Content="Supprimer" Margin="5" Width="80" Click="btnSupprimerClic"/>
+                <Button x:Name="btnAjouter" Content="Ajouter" Margin="5" Width="80" Click="btnAddClick"/>
+                <Button x:Name="btnModifier" Content="Modifier" Margin="5" Width="80" Click="btnModifyClick"/>
+                <Button x:Name="btnSupprimer" Content="Supprimer" Margin="5" Width="80" Click="btnDeleteClick"/>
             </WrapPanel>
         </StackPanel>
         <StackPanel Margin="5, 2, 5, 2" Grid.Row="1">
             <TextBlock Text="Liste des employés" Margin="10, 0, 0, 5"/>
-            <ListView x:Name ="lsvEmployee" MouseDoubleClick="handleItemSelection">
+            <ListView x:Name ="lsvEmployee">
                 <ListView.View>
                     <GridView>
                         <GridViewColumn Header="ID employé" Width="200" DisplayMemberBinding="{Binding EmployeeId}"/>
@@ -50,6 +50,11 @@
                 </ListView.View>
             </ListView>
         </StackPanel>
-        <Button  x:Name="btnFermer" Grid.Row ="2" Content="Fermer la fenêtre" Margin="645,73,35,15" Click="btnFermerClic"/>
+        <WrapPanel Margin="10" Grid.Row="2">
+            <Button x:Name="btnShow" Content="Afficher les carte de temps de l'employé" Margin="10"
+                    Click="btnShowClick"/>
+            <Button  x:Name="btnClose" Content="Fermer la fenêtre" Click="btnCloseClick" Margin="10"/>
+        </WrapPanel>
+        
     </Grid>
 </Window>
