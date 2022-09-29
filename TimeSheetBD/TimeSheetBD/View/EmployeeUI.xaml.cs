@@ -22,10 +22,6 @@ namespace TimeSheetBD.View
             employeeController = new EmployeeController();
             projectTimeEntryController = new ProjectTimeEntryController();
         }
-
-
-        }
-
         private void btnAddClick(object sender, RoutedEventArgs e)
         {
             /*
