@@ -37,7 +37,7 @@ namespace TimeSheetBD.View
 
 
         // Ajoute un projet à la bdd si le projet n'existe pas déjà.
-        private void btnAdd_Click(object sender, RoutedEventArgs e)
+        private void btnAddClick(object sender, RoutedEventArgs e)
         {
             if (txtProjectId.Text == String.Empty)
             {

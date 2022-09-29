@@ -148,7 +148,7 @@ namespace TimeSheetBD.View {
             this.btnAdd = ((System.Windows.Controls.Button)(target));
             
             #line 37 "..\..\..\..\View\ProjectUI.xaml"
-            this.btnAdd.Click += new System.Windows.RoutedEventHandler(this.btnAdd_Click);
+            this.btnAdd.Click += new System.Windows.RoutedEventHandler(this.btnAddClick);
             
             #line default
             #line hidden

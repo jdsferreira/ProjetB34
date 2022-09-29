@@ -24,6 +24,8 @@ namespace TimeSheetBD.View
         }
 
 
+        }
+
         private void btnAddClick(object sender, RoutedEventArgs e)
         {
             /*

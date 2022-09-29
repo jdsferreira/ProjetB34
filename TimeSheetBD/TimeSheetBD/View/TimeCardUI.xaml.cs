@@ -172,7 +172,7 @@ namespace TimeSheetBD.View
 
         }
 
-        private void btnDelete_Click(object sender, RoutedEventArgs e)
+        private void btnDeleteClick(object sender, RoutedEventArgs e)
         {
             //Lors qu'on utilise un des boutons de controle, on bloque le calendrier, cela empechera d'entrer des dates de deux semaines différentes sur la même feuille de temps.
             if (dtpSelectedDay.IsEnabled)
@@ -208,7 +208,7 @@ namespace TimeSheetBD.View
 
 
 
-        private void btnModify_Click(object sender, RoutedEventArgs e)
+        private void btnModifyClick(object sender, RoutedEventArgs e)
         {
             //Lors qu'on utilise un des boutons de controle, on bloque le calendrier, cela empechera d'entrer des dates de deux semaines différentes sur la même feuille de temps.
             if (dtpSelectedDay.IsEnabled)

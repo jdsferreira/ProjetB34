@@ -257,8 +257,8 @@ namespace TimeSheetBD.View {
             case 15:
             this.btnClose = ((System.Windows.Controls.Button)(target));
             
-            #line 56 "..\..\..\..\View\EmployeeUI.xaml"
-            this.btnClose.Click += new System.Windows.RoutedEventHandler(this.btnCloseClick);
+            #line 53 "..\..\..\..\View\EmployeeUI.xaml"
+            this.btnFermer.Click += new System.Windows.RoutedEventHandler(this.btnCloseClick);
             
             #line default
             #line hidden

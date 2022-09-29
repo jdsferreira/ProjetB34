@@ -50,11 +50,6 @@
                 </ListView.View>
             </ListView>
         </StackPanel>
-        <WrapPanel Margin="10" Grid.Row="2">
-            <Button x:Name="btnShow" Content="Afficher les carte de temps de l'employé" Margin="10"
-                    Click="btnShowClick"/>
-            <Button  x:Name="btnClose" Content="Fermer la fenêtre" Click="btnCloseClick" Margin="10"/>
-        </WrapPanel>
-        
+        <Button  x:Name="btnFermer" Grid.Row ="2" Content="Fermer la fenêtre" Margin="645,73,35,15" Click="btnCloseClick"/>
     </Grid>
 </Window>
