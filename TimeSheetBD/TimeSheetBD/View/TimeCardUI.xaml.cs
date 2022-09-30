@@ -194,7 +194,13 @@ namespace TimeSheetBD.View
             {
                 ProjectTimeEntry modifiedEntry = new ProjectTimeEntry();
                 modifiedEntry = projectTimeEntryController.getProjectTimeEntry(entryId);
-
+                
+                if (modifiedEntry == null)
+                {
+                    MessageBox.Show("Erreur! modifiedEntry == null ", "Attention", MessageBoxButton.OK, MessageBoxImage.Error);
+                    return;
+                }
+                
                 int projectIndex = cbxProject.SelectedIndex;
 
                 modifiedEntry.Employee.EmployeeId = selectedProjectTimeEntry.Employee.EmployeeId;  
