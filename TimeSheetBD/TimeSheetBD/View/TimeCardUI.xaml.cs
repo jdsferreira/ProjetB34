@@ -11,6 +11,7 @@ using System.Drawing;
 using Syncfusion.Pdf.Grid;
 using System.Text.RegularExpressions;
 using System.Windows.Media;
+using System.IO;
 
 namespace TimeSheetBD.View
 {
@@ -69,6 +70,15 @@ namespace TimeSheetBD.View
             populateDaysListView();
         }
 
+        /*
+         * Cette méthode créer et affiche la page ou l'utilisateur peut moifier son mot de passe  
+         */
+        private void btnChangePassword_Click(object sender, RoutedEventArgs e)
+        {
+            PasswordModifyUI passwordModifyUI = new PasswordModifyUI(connectedEmployee);
+            passwordModifyUI.ShowDialog();
+        }
+
         /**
          * "handlePickDate" est le principal contrôle de l'interface. Tant qu'une date n'est pas sélectionnée, 
          * les contrôles donnant accès à la base de données sont bloqués. Lorsque l'utilisateur choisi une date, 
@@ -101,7 +111,7 @@ namespace TimeSheetBD.View
         }
 
        /*
-        *  Ajoute un projet
+        *  Ajouter un projet
         */
         private void btnAddClick(object sender, RoutedEventArgs e)
         {            
@@ -164,19 +174,17 @@ namespace TimeSheetBD.View
          }
 
          /*
-         *  Modifie un projet
+         *  Modifier un projet
          */
         private void btnModify_Click(object sender, RoutedEventArgs e)
         {
-            ////// TODO ça plante : peut-etre faire un on selection change remplir les champs
             if (selectedProjectTimeEntry == null) 
             {
                 MessageBox.Show("Vous devez sélectionner un projet à modifier", "Attention", MessageBoxButton.OK, MessageBoxImage.Error);
                 return;
             }
 
-            // Lorsqu'un des boutons de contrôle est utilisé, le calendrier se bloque, cela empeche l'utilisateur de
-            // se tromper et entrer les dates de semaines différentes sur la même feuille de temps.
+            // Le calendrier se bloque pour prévenir l'utilisateur d'entrer les dates de semaines différentes sur la même feuille de temps.
             if (dtpSelectedDay.IsEnabled)
             {
                 dtpSelectedDay.IsEnabled = false;
@@ -194,24 +202,25 @@ namespace TimeSheetBD.View
             {
                 ProjectTimeEntry modifiedEntry = new ProjectTimeEntry();
                 modifiedEntry = projectTimeEntryController.getProjectTimeEntry(entryId);
-                
+
+                // mon ajout à voir
                 if (modifiedEntry == null)
                 {
                     MessageBox.Show("Erreur! modifiedEntry == null ", "Attention", MessageBoxButton.OK, MessageBoxImage.Error);
                     return;
                 }
-                
+
                 int projectIndex = cbxProject.SelectedIndex;
 
-                modifiedEntry.Employee.EmployeeId = selectedProjectTimeEntry.Employee.EmployeeId;  
+                modifiedEntry.Employee.EmployeeId = selectedProjectTimeEntry.Employee.EmployeeId;
                 modifiedEntry.Project.ProjectId = availableProjects[projectIndex].ProjectId;
                 modifiedEntry.StartDate = selectedProjectTimeEntry.StartDate;
                 modifiedEntry.EndDate = selectedProjectTimeEntry.EndDate;
                 modifiedEntry.Date = selectedProjectTimeEntry.Date;
                 modifiedEntry.Duration = Int32.Parse(txtDuration.Text);
 
-
-                if (projectTimeEntryController.ContainsProjectTimeEntry(modifiedEntry.Project.ProjectId, connectedEmployee.EmployeeId, modifiedEntry.Date) && modifiedEntry.Project.ProjectId != selectedProjectTimeEntry.Project.ProjectId)
+                if (projectTimeEntryController.ContainsProjectTimeEntry(modifiedEntry.Project.ProjectId, connectedEmployee.EmployeeId, modifiedEntry.Date) 
+                    && modifiedEntry.Project.ProjectId != selectedProjectTimeEntry.Project.ProjectId)
                 {
                     MessageBox.Show("Ce projet existe déjà. Vous pouvez utilisez l'option modifier.");
                 }
@@ -224,19 +233,18 @@ namespace TimeSheetBD.View
                 {
                     daysListView[i].ItemsSource = projectTimeEntryController.getProjectListByEmployeeIdAndDate(connectedEmployee.EmployeeId, weekDates[i]);
                 }
-
             }
         }
 
         private void btnDelete_Click(object sender, RoutedEventArgs e)
         {
-            //Lors qu'on utilise un des boutons de controle, on bloque le calendrier, cela empechera d'entrer des dates de deux semaines différentes sur la même feuille de temps.
+            // Le calendrier se bloque pour prévenir l'utilisateur d'entrer les dates de semaines différentes sur la même feuille de temps.
             if (dtpSelectedDay.IsEnabled)
             {
                 dtpSelectedDay.IsEnabled = false;
             }
 
-            if (selectedProjectTimeEntry == null) // TO DO ne fonctionne pas
+            if (selectedProjectTimeEntry == null) 
             { 
                 MessageBox.Show("Vous devez sélectionner un projet à supprimer", "Attention", MessageBoxButton.OK, MessageBoxImage.Error);
             }
@@ -244,14 +252,20 @@ namespace TimeSheetBD.View
             {   //Une fois qu'on a l'entrée sélectionnée, on peut la supprimer.
                 try
                 {
-                    projectTimeEntryController.deleteProjectTimeEntry(selectedProjectTimeEntry.EntryId);
+                    if (cbxProject.SelectedItem == null)
+                    {
+                        // TODO ajuster le message
+                        MessageBox.Show("Le Id du projet et sa durée sont obligatoires", "Attention", MessageBoxButton.OK, MessageBoxImage.Error);
+                    }
+                    else
+                    {
+                        projectTimeEntryController.deleteProjectTimeEntry(selectedProjectTimeEntry.EntryId);
+                    }
 
                     //Mise à jour de l'affichage des listViews.
                     for (int i = 0; i < NB_DAYS_WEEK; i++)
                     {
-                        daysListView[i].ItemsSource = projectTimeEntryController.
-                                                      getProjectListByEmployeeIdAndDate
-                                                      (connectedEmployee.EmployeeId, weekDates[i]);
+                        daysListView[i].ItemsSource = projectTimeEntryController.getProjectListByEmployeeIdAndDate(connectedEmployee.EmployeeId, weekDates[i]);
                     }
                 }
                 catch (Exception ex)
@@ -281,26 +295,19 @@ namespace TimeSheetBD.View
         }
 
 
-
+        /*
+         *  Cette méthode exporte la feuille de temps de l'employé connecté au format PDF dans le répertoire "PDF" créé à cette fin 
+         */
         private void btnExportPdfClick(object sender, RoutedEventArgs e)
         {
             ProjectTimeEntryController fromControllers = new ProjectTimeEntryController();
             List<ProjectTimeEntry> listProjectTimeEntries = fromControllers.getProjectTimeEntryList();
             List<ProjectTimeEntry> liste;
-            Employee employee = new Employee();
-            Project project = new Project();
 
-            String input = txtId.Text;
-            bool isPositiveInt = false;
-            isPositiveInt = validatePositiveInt(input);
-            if (!isPositiveInt)
-            {
-                MessageBox.Show("Le ID d'employé est non valide!", "Attention", MessageBoxButton.OK, MessageBoxImage.Error);
-                return;
-            }
+            Employee employee = new Employee();
             employee.EmployeeId = Int32.Parse(txtId.Text);
 
-            // TO DO si la feuille est vide : message d'erreur et return;
+            Project project = new Project();
 
             using (PdfDocument document = new PdfDocument())
             {
@@ -317,13 +324,31 @@ namespace TimeSheetBD.View
                 pdfGrid.DataSource = projectTimeEntryController.getProjectListByEmployeeId(connectedEmployee.EmployeeId);
 
                 pdfGrid.Draw(page, new PointF(0, 50));
+                DirectoryInfo cible = null;
+                if (!Directory.Exists("pdf"))
+                {
+                    try
+                    {
+                        cible = Directory.CreateDirectory("pdf");
 
-                document.Save("Feuille-de-temps.pdf");
+                    }
+                    catch (Exception ex)
+                    {
+                        MessageBox.Show("Impossible de créer le répertoire pdf" + ex.Message,
+                            "Erreur", MessageBoxButton.OK, MessageBoxImage.Error);
+                    }
+                }
+                try
+                {
+                    document.Save(cible.FullName + @"\Timecard_exporte" + connectedEmployee.EmployeeId + ".pdf");
+                    MessageBox.Show("PDF exporté avec succès", "Informations", MessageBoxButton.OK, MessageBoxImage.Information);
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show("Impossible d'écrire dans le répertoire pdf" + ex.Message,
+                        "Erreur", MessageBoxButton.OK, MessageBoxImage.Error);
+                }
 
-                /*
-                 * il faudrait aller enregistrer le pdf dans un dossier pdf plutot que dans bin (voir version avec export JSON)
-                 */
-                MessageBox.Show("La feuille de temps à été exportée dans le dossier pdf.");
             }
         }
 
@@ -336,38 +361,9 @@ namespace TimeSheetBD.View
             if (result == MessageBoxResult.Yes)
             {
                 this.Close();
-                // TODO non fonctionnel
-                //LoginUI login = new LoginUI();
-                //login.ShowDialog();
+                LoginUI login = new LoginUI();
+                login.ShowDialog();
             }
-        }
-
-
-        private void handleItemSelection(object sender, System.Windows.Input.MouseButtonEventArgs e)
-        {
-            bool foundSelectedItem = false;
-            int indexDay = 0;
-            int indexProject = 0;
-            while (!foundSelectedItem)
-            {
-                if (daysListView[indexDay].SelectedItem != null)
-                {
-                    selectedProjectTimeEntry = (ProjectTimeEntry)daysListView[indexDay].SelectedItem;
-                    indexProject = projectController.getProjectIndex(availableProjects, 
-                                   selectedProjectTimeEntry.Project.ProjectId);
-
-                    cbxWeekDays.SelectedIndex = indexDay;
-                    cbxProject.SelectedIndex = indexProject;
-                    txtDuration.Text = selectedProjectTimeEntry.Duration.ToString();
-                    foundSelectedItem = true;
-                }
-                else
-                {
-                    indexDay++;
-                }
-
-            }
-
         }
 
         /**
@@ -441,10 +437,35 @@ namespace TimeSheetBD.View
             txtDuration.Clear();
         }
 
-        private void btnChangePassword_Click(object sender, RoutedEventArgs e)
+
+        private void showValues(object sender, SelectionChangedEventArgs e)
         {
-            PasswordModifyUI passwordModifyUI = new PasswordModifyUI(connectedEmployee);
-            passwordModifyUI.ShowDialog();
+            int indexProject = 0;
+            ListView list = (ListView)e.Source;
+            selectedProjectTimeEntry = (ProjectTimeEntry)list.SelectedItem;
+            if (selectedProjectTimeEntry != null)
+            {
+                indexProject = projectController.getProjectIndex(availableProjects, selectedProjectTimeEntry.Project.ProjectId);
+                cbxWeekDays.SelectedIndex = getListViewIndex(list);
+                cbxProject.SelectedIndex = indexProject;
+                txtDuration.Text = selectedProjectTimeEntry.Duration.ToString();
+            }
         }
+
+        private int getListViewIndex(ListView list)
+        {
+            int index = -1;
+
+            for (int i = 0; i < daysListView.Length; i++)
+            {
+                if (list == daysListView[i])
+                {
+                    index = i;
+                }
+            }
+
+            return index;
+        }
+
     }
 }

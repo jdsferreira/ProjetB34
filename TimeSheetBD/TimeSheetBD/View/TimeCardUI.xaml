@@ -119,7 +119,7 @@
         <TextBlock x:Name="lblSunday" Grid.Row="4" Grid.Column="6" Text="Dimanche"  FontFamily="Arial" HorizontalAlignment="Center"  VerticalAlignment="Center"/>
 
         <!-- listes des jours avec temps et projets -->
-        <ListView x:Name="lstDay1" Grid.Row="5"  Margin="10,0,0,10" MouseDown="handleItemSelection"  >
+        <ListView x:Name="lstDay1" Grid.Row="5"  Margin="10,0,0,10" SelectionChanged="showValues"  >
             <ListView.View>
                 <GridView x:Name="grdDay1">
                     <GridViewColumn Header="Projet" DisplayMemberBinding="{Binding Project.ProjectId}" Width="63" />
@@ -127,7 +127,7 @@
                 </GridView>
             </ListView.View>
         </ListView>
-        <ListView x:Name="lstDay2" Grid.Row="5" Grid.Column="1" Margin="0,0,0,10" MouseDown="handleItemSelection"   >
+        <ListView x:Name="lstDay2" Grid.Row="5" Grid.Column="1" Margin="0,0,0,10" SelectionChanged="showValues"    >
             <ListView.View>
                 <GridView x:Name="grdDay2">
                     <GridViewColumn Header="Projet" DisplayMemberBinding="{Binding Project.ProjectId}" Width="68" />
@@ -135,7 +135,7 @@
                 </GridView>
             </ListView.View>
         </ListView>
-        <ListView x:Name="lstDay3" Grid.Row="5" Grid.Column="2" Margin="0,0,0,10" MouseDown="handleItemSelection" >
+        <ListView x:Name="lstDay3" Grid.Row="5" Grid.Column="2" Margin="0,0,0,10" SelectionChanged="showValues" >
             <ListView.View>
                 <GridView x:Name="grdDay3">
                     <GridViewColumn Header="Projet" DisplayMemberBinding="{Binding Project.ProjectId}" Width="68" />
@@ -143,7 +143,7 @@
                 </GridView>
             </ListView.View>
         </ListView>
-        <ListView x:Name="lstDay4" Grid.Row="5" Grid.Column="3" Margin="0,0,0,10" MouseDown="handleItemSelection"  >
+        <ListView x:Name="lstDay4" Grid.Row="5" Grid.Column="3" Margin="0,0,0,10" SelectionChanged="showValues"   >
             <ListView.View>
                 <GridView x:Name="grdDay4">
                     <GridViewColumn Header="Projet" DisplayMemberBinding="{Binding Project.ProjectId}" Width="68" />
@@ -151,7 +151,7 @@
                 </GridView>
             </ListView.View>
         </ListView>
-        <ListView x:Name="lstDay5" Grid.Row="5" Grid.Column="4" Margin="0,0,0,10" MouseDown="handleItemSelection"  >
+        <ListView x:Name="lstDay5" Grid.Row="5" Grid.Column="4" Margin="0,0,0,10" SelectionChanged="showValues"  >
             <ListView.View>
                 <GridView x:Name="grdDay5">
                     <GridViewColumn Header="Projet" DisplayMemberBinding="{Binding Project.ProjectId}" Width="68" />
@@ -159,7 +159,7 @@
                 </GridView>
             </ListView.View>
         </ListView>
-        <ListView x:Name="lstWeekend1" Grid.Row="5" Grid.Column="5" Margin="0,0,0,10" MouseDown="handleItemSelection"  >
+        <ListView x:Name="lstWeekend1" Grid.Row="5" Grid.Column="5" Margin="0,0,0,10" SelectionChanged="showValues"  >
             <ListView.View>
                 <GridView x:Name="grdWeekend1">
                     <GridViewColumn Header="Projet"  DisplayMemberBinding="{Binding Project.ProjectId}"  Width="68" />
@@ -167,7 +167,7 @@
                 </GridView>
             </ListView.View>
         </ListView>
-        <ListView x:Name="lstWeekend2" Grid.Row="5" Grid.Column="6" Margin="0,0,10,10" MouseDown="handleItemSelection" >
+        <ListView x:Name="lstWeekend2" Grid.Row="5" Grid.Column="6" Margin="0,0,10,10" SelectionChanged="showValues" >
             <ListView.View>
                 <GridView x:Name="grdWeekend2">
                     <GridViewColumn Header="Projet" DisplayMemberBinding="{Binding Project.ProjectId}" Width="64" />
