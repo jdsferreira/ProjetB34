@@ -20,7 +20,7 @@ namespace TimeSheetBD.View
 
         /*
          *  Le code de l'évènement du bouton Se connecter vérifie que le login et le mot de passe sont présent. 
-         *  Un message d'erreur apparait si c'est non. 
+         *  Un message d'erreur apparaît si c'est non. 
          */
         private void btnConnectClick(object sender, RoutedEventArgs e)
         {
