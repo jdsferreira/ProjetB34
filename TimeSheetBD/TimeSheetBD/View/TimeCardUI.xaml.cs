@@ -288,7 +288,10 @@ namespace TimeSheetBD.View
                                                        "Attention", MessageBoxButton.YesNo, MessageBoxImage.Question);
             if (message == MessageBoxResult.Yes)
             {
-                dtpSelectedDay.IsEnabled = true;
+                if (!dtpSelectedDay.IsEnabled)
+                {
+                    dtpSelectedDay.IsEnabled = true;
+                }
                 lblPickDate.Foreground = Brushes.Red;
                 clearAllData();
             }
@@ -419,19 +422,13 @@ namespace TimeSheetBD.View
                                               (connectedEmployee.EmployeeId, weekDates[i]);
             }
 
-            for (int i = 0; i < NB_DAYS_WEEK; i++)
-            {
-                daysListView[i].ItemsSource = projectTimeEntryController.
-                                              getProjectListByEmployeeIdAndDate
-                                              (connectedEmployee.EmployeeId, weekDates[i]);
-            }
             clearEntries();
         }
 
         // Vide les champs d'entrées de l'interface
         private void clearEntries()
         {
-            dtpSelectedDay.SelectedDate = null;
+            dtpSelectedDay.Focus();
             cbxWeekDays.SelectedItem = null;
             cbxProject.SelectedItem = null;
             txtDuration.Clear();

@@ -50,10 +50,14 @@ namespace TimeSheetBD.Controller
         {
             List<ProjectTimeEntry> projectEntryDayList = getProjectListByEmployeeIdAndDate(employeeId, date);
 
-            for (int i = 0; i < projectEntryDayList.Count; i++)
+            if(projectEntryDayList.Count> 0)
             {
-                projectTimeEntryDao.delete(projectEntryDayList[i].EntryId);
+                for (int i = 0; i < projectEntryDayList.Count; i++)
+                {
+                    projectTimeEntryDao.delete(projectEntryDayList[i].EntryId);
+                }
             }
+            
 
         }
 
