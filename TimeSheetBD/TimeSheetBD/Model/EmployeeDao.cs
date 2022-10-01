@@ -86,7 +86,8 @@ namespace TimeSheetBD.Model
             {
                 connection.Open();
                 string query = "SELECT employeeId, firstName, lastName, address, gender, login, password, role " +
-                               "FROM Employee";
+                               "FROM Employee " +
+                               "ORDER BY employeeId ASC";
                 MySqlCommand command = connection.CreateCommand();
                 command.CommandText = query;
                 MySqlDataReader cursor = command.ExecuteReader();

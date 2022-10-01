@@ -21,7 +21,8 @@ namespace TimeSheetBD.Model
             try
             {
                 connection.Open();
-                string query = "INSERT INTO ProjectTimeEntry(employeeId, projectId, startDate, endDate, projectEntryDate, duration) VALUES(@employeeId, @projectId, @startDate, @endDate, @projectEntryDate, @duration)";
+                string query = "INSERT INTO ProjectTimeEntry(employeeId, projectId, startDate, endDate, projectEntryDate, duration) " +
+                               "VALUES(@employeeId, @projectId, @startDate, @endDate, @projectEntryDate, @duration)";
                 MySqlCommand command = connection.CreateCommand();
                 command.CommandText = query;
                 MySqlParameter employeeIdParam = new MySqlParameter("@employeeId", projectTimeEntry.Employee.EmployeeId);
@@ -55,8 +56,9 @@ namespace TimeSheetBD.Model
             try
             {
                 connection.Open();
-                string query = "SELECT entryId, employeeId, projectId, startDate, endDate, projectEntryDate, duration FROM ProjectTimeEntry" +
-                               " WHERE entryId = @entryId";
+                string query = "SELECT entryId, employeeId, projectId, startDate, endDate, projectEntryDate, duration " +
+                               "FROM ProjectTimeEntry " +
+                               "WHERE entryId = @entryId";
                 MySqlCommand command = connection.CreateCommand();
                 command.CommandText = query;
                 MySqlParameter entryIdParam = new MySqlParameter("@entryId", entryId);
@@ -96,7 +98,9 @@ namespace TimeSheetBD.Model
             try
             {
                 connection.Open();
-                string query = "SELECT entryId, employeeId, projectId, startDate, endDate, projectEntryDate, duration FROM ProjectTimeEntry";
+                string query = "SELECT entryId, employeeId, projectId, startDate, endDate, projectEntryDate, duration " +
+                               "FROM ProjectTimeEntry " +
+                               "ORDER BY employeeId ASC";
                 MySqlCommand command = connection.CreateCommand();
                 command.CommandText = query;
                 MySqlDataReader cursor = command.ExecuteReader();
@@ -133,8 +137,9 @@ namespace TimeSheetBD.Model
             try
             {
                 connection.Open();
-                string query = "UPDATE ProjectTimeEntry SET employeeId = @employeeId, projectId = @projectId, startDate = @startDate, endDate = @endDate, projectEntryDate = @projectEntryDate, duration = @duration" +
-                               " WHERE entryId = @entryId";
+                string query = "UPDATE ProjectTimeEntry SET employeeId = @employeeId, projectId = @projectId, startDate = @startDate, " +
+                                "endDate = @endDate, projectEntryDate = @projectEntryDate, duration = @duration " +
+                               "WHERE entryId = @entryId";
                 MySqlCommand command = connection.CreateCommand();
                 command.CommandText = query;
                 MySqlParameter entryIdParam = new MySqlParameter("@entryId", projectTimeEntry.EntryId);
@@ -168,7 +173,8 @@ namespace TimeSheetBD.Model
             try
             {
                 connection.Open();
-                string query = "DELETE FROM projecttimeentry WHERE entryId = @entryId";
+                string query = "DELETE FROM projecttimeentry " +
+                               "WHERE entryId = @entryId";
                 MySqlCommand command = connection.CreateCommand();
                 command.CommandText = query;
                 MySqlParameter entryIdParam = new MySqlParameter("@entryId", entryId);

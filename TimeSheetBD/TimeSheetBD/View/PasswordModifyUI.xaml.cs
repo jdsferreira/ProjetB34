@@ -22,59 +22,36 @@ namespace TimeSheetBD.View
 
         private void WindowLoaded(object sender, RoutedEventArgs e)
         {
-            txtIdEmployee.Text = connectedEmployee.EmployeeId.ToString();
+            txtIdEmployee.Text = connectedEmployee.EmployeeId.ToString() + ", " +
+                                 connectedEmployee.FirstName.ToString() + " " +
+                                 connectedEmployee.LastName.ToString();
         }
 
         private void btnModifyClick(object sender, RoutedEventArgs e)
         {
-            if (txtIdEmployee.Text == "" 
-                || passBoxNewPassword.Password.ToString() == "" 
-                || passBoxConfirmNewPassword.Password.ToString() == "")
-            {
-                MessageBox.Show("Vous devez remplir tous les champs.",
-                                "Erreur : Mise à jour du mot de passe impossible", MessageBoxButton.OK, MessageBoxImage.Error);
-                return;
-            }
-
-            if (passBoxNewPassword.Password.ToString() != passBoxConfirmNewPassword.Password.ToString())
-            {
+            if (passBoxNewPassword.Password.ToString() == "" || 
+                passBoxConfirmNewPassword.Password.ToString() == "" ||
+                passBoxNewPassword.Password.ToString() != passBoxConfirmNewPassword.Password.ToString())
+            {            
                 MessageBox.Show("Vous devez saisir deux mots de passe identiques.",
-                                "Erreur : Mise à jour du mot de passe impossible", MessageBoxButton.OK, MessageBoxImage.Error);
+                                "Mise à jour impossible", MessageBoxButton.OK, MessageBoxImage.Error);
                 return;
             }
 
-            updatePassword();
-        }
-
-        private void updatePassword()
-        {
-            EmployeeController fromControllers = new EmployeeController();
-            List<Employee> listEmployees = fromControllers.getEmployeeList();
-
-            //Employee employee = new Employee();
-            //employee.EmployeeId = Int32.Parse(txtIdEmployee.Text);
-            //var foundEmployee = listEmployees.FirstOrDefault(emp => emp.EmployeeId == employee.EmployeeId);
-            
-            if (connectedEmployee == null)
-            {
-                MessageBox.Show("Numéro d'employé erroné, veuillez recommencer!",
-                                "Erreur : Mise à jour du mot de passe impossible", MessageBoxButton.OK, MessageBoxImage.Error);
-                return;
-            }
-
-            connectedEmployee.Password = passBoxConfirmNewPassword.Password.ToString();
-            fromControllers.updateEmployee(connectedEmployee);
+            EmployeeController employeeToModifyControllers = new EmployeeController();
+            connectedEmployee.Password = passBoxNewPassword.Password.ToString();
+            employeeToModifyControllers.updateEmployee(connectedEmployee);
 
             MessageBox.Show("Le mot de passe a été mis à jour !",
                             "Succès !", MessageBoxButton.OK, MessageBoxImage.Information);
-
             this.Close();
         }
+
 
         private void btnCancel_Click(object sender, RoutedEventArgs e)
         {
             MessageBoxResult response = MessageBox.Show("Voulez-vous vraiment annuler?",
-                                                        "Confirmation de l'action", MessageBoxButton.YesNo, MessageBoxImage.Exclamation);
+                                                        "Confirmation de l'action", MessageBoxButton.YesNo, MessageBoxImage.Question);
             if (response == MessageBoxResult.Yes)
             {
                 this.Close();

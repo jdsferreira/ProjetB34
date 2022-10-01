@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
+using System.Windows.Media.Effects;
 using TimeSheetBD.Controller;
 using TimeSheetBD.Model;
 
@@ -46,8 +47,7 @@ namespace TimeSheetBD.View
                 );
             employeeController.createEmployee(employee);
             lsvEmployee.ItemsSource = employeeController.getEmployeeList();
-            //Travailler les messages 
-            MessageBox.Show("Employé créé avec succès", "Informations", MessageBoxButton.OK, MessageBoxImage.Information);
+            MessageBox.Show("Employé créé avec succès.", "Informations", MessageBoxButton.OK, MessageBoxImage.Information);
         }
 
         private void btnModifyClick(object sender, RoutedEventArgs e)
@@ -55,7 +55,7 @@ namespace TimeSheetBD.View
             Employee selectedEmployee = (Employee)lsvEmployee.SelectedItem;
             if (selectedEmployee == null)
             {
-                MessageBox.Show("Aucun employé n'a été sélectionné", "Erreur", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show("Vous devez sélectionner un employé dans la liste", "Erreur", MessageBoxButton.OK, MessageBoxImage.Error);
             }
             else
             {
@@ -64,6 +64,7 @@ namespace TimeSheetBD.View
                  * mofification d'un employé (on passe aussi une référence vers l'objet employeeController associé
                  * à l'interface courante
                  */
+                this.Effect = new BlurEffect();
                 EmployeeModifyUI employeeModifyUI = new EmployeeModifyUI(employeeController, selectedEmployee);
                 employeeModifyUI.ShowDialog();
                 lsvEmployee.ItemsSource = employeeController.getEmployeeList();
@@ -95,33 +96,63 @@ namespace TimeSheetBD.View
             }
         }
 
-        private void btnCloseClick(object sender, RoutedEventArgs e)
-        {
-            this.Close();
-        }
-
         private void initUI(object sender, RoutedEventArgs e)
         {
             lsvEmployee.ItemsSource = employeeController.getEmployeeList();
         }
 
+       /**
+        * Va afficher une listeview contenant les cartes de temps pour l'employé sélectionné. 
+        * L'affichage se fera dans une nouvelle fenêtre.
+        */
         private void btnShowClick(object sender, RoutedEventArgs e)
         {
-            /*
-             * Ici, on va afficher une listeview pour contenant les cartes de temps pour l'employé 
-             * sélectionné. L'affichage se fera dans une nouvelle fenêtre.
-             */
             Employee selectedEmployee = (Employee)lsvEmployee.SelectedItem;
             if(selectedEmployee == null)
             {
-                MessageBox.Show("Aucun employé n'a été sélectionné", "Attention",
-                    MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show("Vous devez sélectionner un employé dans la liste", "Attention",
+                                 MessageBoxButton.OK, MessageBoxImage.Error);
+                return;
             }
-            else
+            this.Effect = new BlurEffect();
+            TimeCardManagerUI timeCardManagerUI = new TimeCardManagerUI(selectedEmployee);
+            timeCardManagerUI.ShowDialog();
+        }
+
+        private void btnProject_Click(object sender, RoutedEventArgs e)
+        {
+            this.Effect = new BlurEffect();
+            ProjectUI projectManagement = new ProjectUI();
+            projectManagement.ShowDialog();
+        }
+
+        private void btnLogout_Click(object sender, RoutedEventArgs e)
+        {
+            MessageBoxResult result = MessageBox.Show("Votre session sera fermé",
+                                                      "Attention", MessageBoxButton.OKCancel, MessageBoxImage.Warning);
+
+            if (result == MessageBoxResult.OK)
             {
-                TimeCardManagerUI timeCardManagerUI = new TimeCardManagerUI(selectedEmployee);
-                timeCardManagerUI.ShowDialog();
+                LoginUI login = new LoginUI();
+                this.Close();
+                login.ShowDialog();
             }
+        }
+
+        private void btnQuit_Click(object sender, RoutedEventArgs e)
+        {
+            MessageBoxResult result = MessageBox.Show("Voulez-vous vraiment quitter?",
+                                                      "Attention", MessageBoxButton.YesNo, MessageBoxImage.Question);
+
+            if (result == MessageBoxResult.Yes)
+            {
+                Environment.Exit(0);
+            }
+        }
+
+        private void Window_Activated(object sender, EventArgs e)
+        {
+            this.Effect = null;
         }
     }
 }

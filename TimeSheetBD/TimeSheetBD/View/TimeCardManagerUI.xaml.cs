@@ -29,7 +29,7 @@ namespace TimeSheetBD.View
     {
         TimeCard selectedTimeCard = null;
         List<ProjectTimeEntry> projectTimeCardEntries; //= new List<ProjectTimeEntry>();
-        ListView[] daysListView;   //Un tableau de listView afin d'en faciliter la manipulation
+        ListView[] daysListView;   /// Un tableau de listView afin d'en faciliter la manipulation
         private Employee currentEmployee;
         private ProjectTimeEntryService projectTimeEntryService;
         public TimeCardManagerUI(Employee currentEmployee)
@@ -46,20 +46,22 @@ namespace TimeSheetBD.View
             txtLastName.Text = currentEmployee.LastName;
             txtFirstName.Text = currentEmployee.FirstName;
             initListViews();
-            /*
+            /**
              * On désactive le bouton de validation de la carte de temps. Il sera réactivé lorsque 
              * l'utilisateur affiche les détails d'une carte de données qu'il a sélectionné au 
-             * préalable
+             * préalable. Tnadis que le bouton Exporter en PDF sera activé lorsque l'utilisateur 
+             * aura validé la feuille de temps.
              */
             btnValidate.IsEnabled = false;
+            btnExportPDF.IsEnabled = false;
             try
             {
                 lsvTimeCard.ItemsSource = projectTimeEntryService.getEmployeeTimeCards(currentEmployee.EmployeeId);
-            } catch (Exception ex)
+            } 
+            catch (Exception ex)
             {
                 MessageBox.Show(ex.Message);
             }
-
         }
 
         private void btnShowDetailsClick(object sender, RoutedEventArgs e)
@@ -67,59 +69,52 @@ namespace TimeSheetBD.View
             selectedTimeCard = (TimeCard)lsvTimeCard.SelectedItem;
             if (selectedTimeCard == null)
             {
-                MessageBox.Show("Aucune carte de temps n'a été sélectionné", "Attention", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show("Vous devez sélectionner une carte de temps", "Attention", MessageBoxButton.OK, MessageBoxImage.Error);
+                return;
             }
-            else
+
+            btnValidate.IsEnabled = true;
+           /**
+            * On charge la liste des entrées de projets de la carte de temps, et on met à jour 
+            * les listes des projets des jours de la semaine. 
+            * 
+            * La mise à jour doit se faire avec une collection de type ObservableCollection afin 
+            * de mettre à jour la liste avec les bonnes données lors du chargement d'une nouvelle 
+            *  feuille de temps
+            */
+            for (int i = 0; i < daysListView.Length; i++)
             {
-                btnValidate.IsEnabled = true;
-                /*
-                 * On charrge la liste des entrées de projets de la carte de temps, et on met  à jour 
-                 * les listes des projets des jours de la semaine. 
-                 * 
-                 * La mise à jour doit se faire avec une collection de type ObservableCollection afin 
-                 * de mettre à jour la liste avec les bonnes données lors du chargement d'une nouvelle 
-                 *  feuille de temps
-                 */
-                /*projectTimeEntries = projectTimeEntryService.getTimeCardProjectTimeEntries(
-                    currentEmployee.EmployeeId, selectedTimeCard);
-                MessageBox.Show("Nombre d'entrées de projets : " + projectTimeEntries.Count);*/
-
-                for (int i = 0; i < daysListView.Length; i++)
+                /// Récupère le jour de la semaine correspondant à l'index courant (i)
+                DayOfWeek dayOfWeek =(DayOfWeek)DateUtils.intToDayOfWeek(i);
+                if(dayOfWeek != null)
                 {
-                    /*
-                     * On récupère le jour de la semaine correspond à l'index courant (i)
-                     */
-                    DayOfWeek dayOfWeek =(DayOfWeek)DateUtils.intToDayOfWeek(i);
-                    if(dayOfWeek != null)
+                   /**
+                    * On récupère les entrées de projets associées au jour courant dans une liste, 
+                    * qu'on convertira à une Observale
+                    */
+                    try
                     {
-                        /*
-                         * On récupère les entrées de projets associées au jour courant dans une liste, 
-                         * qu'on convertira à une Observale
-                         */
-                        try
-                        {
-                            List<ProjectTimeEntry> dayProjectTimeEntries = projectTimeEntryService.getDayProjectTimeEntries(
-                                            currentEmployee.EmployeeId, selectedTimeCard, dayOfWeek);
+                        List<ProjectTimeEntry> dayProjectTimeEntries = projectTimeEntryService.getDayProjectTimeEntries(
+                                        currentEmployee.EmployeeId, selectedTimeCard, dayOfWeek);
 
-                            //ObservableCollection < ProjectTimeEntry > sourceCollection = new ObservableCollection<ProjectTimeEntry>();
-                            /*
-                             * On remet à 0 la listeView courante : très important lors de la sélection d'un nouvelle
-                             * carte de temps (éviter de mélanger les entrées des cartes)
-                             */
-                            daysListView[i].ItemsSource = null;
-                            //daysListView[i].ItemsSource = sourceCollection;
-                            daysListView[i].ItemsSource = dayProjectTimeEntries;
-                        }
-                        catch(Exception ex)
-                        {
-                            MessageBox.Show(ex.Message);
-                        }
+                        //ObservableCollection < ProjectTimeEntry > sourceCollection = new ObservableCollection<ProjectTimeEntry>();
+                       /**
+                        * On remet à 0 la listeView courante : très important lors de la sélection d'un nouvelle
+                        * carte de temps (éviter de mélanger les entrées des cartes)
+                        */
+                        daysListView[i].ItemsSource = null;
+                        //daysListView[i].ItemsSource = sourceCollection;
+                        daysListView[i].ItemsSource = dayProjectTimeEntries;
+                    }
+                    catch(Exception ex)
+                    {
+                        MessageBox.Show(ex.Message);
+                    }
 
-                    }                   
-                   
                 }
             }
         }
+
         private void initListViews()
         {
             daysListView[0] = lstDay1;
@@ -133,7 +128,7 @@ namespace TimeSheetBD.View
 
         private void btnValidateClick(object sender, RoutedEventArgs e)
         {
-            /*
+            /**
              * Validation de la carte de temps : on commence par récupérer la liste
              * des entrées de projets pour la carte de temps sélectionnée, puis on 
              * lance le processus de validation
@@ -153,15 +148,21 @@ namespace TimeSheetBD.View
             {
                 txbResults.Text = result;
             }
+            btnExportPDF.IsEnabled = true;
         }
 
 
         private void btnExportPdfClick(object sender, RoutedEventArgs e)
         {
+            if (projectTimeCardEntries == null)
+            {
+                MessageBox.Show("Vous devez valider la carte pour exporter les résultats en PDF");
+                return;
+            }
+
             Message messages = new Message();
-
             String result = projectTimeEntryService.validateTimeCard(currentEmployee, projectTimeCardEntries, messages);
-
+           
             using (PdfDocument document = new PdfDocument())
             {
                 PdfPage page = document.Pages.Add();
@@ -187,6 +188,11 @@ namespace TimeSheetBD.View
 
                 MessageBox.Show("PDF exporté ici : TimeSheet-II -> TimeSheet-II -> bin -> Debug -> net6.0-windows -> Feuille_de_validation.pdf", "PDF exporté", MessageBoxButton.OK, MessageBoxImage.Information);
             }
+        }
+
+        private void btnBack_Click(object sender, RoutedEventArgs e)
+        {
+            this.Close();
         }
     }
 }

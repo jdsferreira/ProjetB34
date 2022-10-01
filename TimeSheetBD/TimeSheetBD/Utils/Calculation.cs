@@ -33,7 +33,7 @@ namespace TimeSheetBD.Utils
             * comme temps de bureau
             */
             double total = 0.0;
-            if(projectTimeEntries.Count != 0)
+            if (projectTimeEntries.Count != 0)
             {
                 foreach(ProjectTimeEntry projectTimeEntry in projectTimeEntries)
                 {

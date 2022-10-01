@@ -5,7 +5,8 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:TimeSheetBD.View"
         mc:Ignorable="d"
-        Title="Gestion des employés" Height="800" Width="800" ResizeMode="NoResize" WindowStartupLocation="CenterScreen" Loaded="initUI">
+        Title="Gestion des employés" Height="800" Width="800" ResizeMode="NoResize" 
+        Activated="Window_Activated" WindowStartupLocation="CenterScreen" Loaded="initUI">
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="9*"/>
@@ -53,7 +54,9 @@
         <WrapPanel Margin="10" Grid.Row="2">
             <Button x:Name="btnShow" Content="Afficher les carte de temps de l'employé" Margin="10"
                     Click="btnShowClick"/>
-            <Button  x:Name="btnClose" Content="Fermer la fenêtre" Click="btnCloseClick" Margin="10"/>
+            <Button x:Name="btnProject" Content="Gestion des projets" Margin="10" Click="btnProject_Click" />
+            <Button  x:Name="btnQuit" Content="Quitter" Margin="10" Click="btnQuit_Click" />
+            <Button  x:Name="btnLogout" Content="Déconnexion" Margin="10" Click="btnLogout_Click"/>
         </WrapPanel>
         
     </Grid>

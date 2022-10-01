@@ -79,7 +79,7 @@ namespace TimeSheetBD.Model
             {
                 connection.Open();
                 string query = "SELECT projectId, projectName, projectDescription " +
-                               "FROM project";
+                               "FROM project ORDER BY projectId ASC";
                 MySqlCommand command = connection.CreateCommand();
                 command.CommandText = query;
                 MySqlDataReader cursor = command.ExecuteReader();

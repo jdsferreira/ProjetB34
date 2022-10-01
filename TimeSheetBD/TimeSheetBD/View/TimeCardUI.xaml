@@ -5,8 +5,8 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:TimeSheetBD.View"
         mc:Ignorable="d"
-        Title="Ma feuille de temps" Height="600" Width="960"
-        WindowStartupLocation="CenterScreen" Loaded="WindowLoaded">
+        Title="Ma feuille de temps" Height="600" Width="960" ResizeMode="NoResize"
+        WindowStartupLocation="CenterScreen" Loaded="WindowLoaded" Activated="Window_Activated" >
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="90"/>
@@ -38,9 +38,7 @@
         <StackPanel Grid.ColumnSpan="7" Grid.Row="1" Margin="10,0,10,0" Background="DarkGray" >
             <DockPanel Margin="10,8,0,0" >
                 <Label x:Name="lblEmployeeId" Content="Employé : " VerticalContentAlignment="Center" FontFamily="Arial" FontWeight="Bold" FontSize="14" Foreground="Black" Width="80"/>
-                <TextBox x:Name="txtId" HorizontalAlignment="Left" VerticalContentAlignment="Center" HorizontalContentAlignment="Left" FontFamily="Arial" FontSize="14" MaxLines="1" FontWeight="Bold" Foreground="Black"  Width="50" Background="{x:Null}" BorderBrush="{x:Null}" IsEnabled="False"  />
-                <TextBox x:Name="txtEmpFirstName" HorizontalAlignment="Left" VerticalContentAlignment="Center" HorizontalContentAlignment="Left" FontFamily="Arial" FontSize="14" MaxLines="1" FontWeight="Bold" Foreground="Black"  Width="60" Background="{x:Null}" BorderBrush="{x:Null}" IsEnabled="False"  />
-                <TextBox x:Name="txtEmpLaststName" HorizontalAlignment="Left" VerticalContentAlignment="Center" HorizontalContentAlignment="Left" FontFamily="Arial" FontSize="14" MaxLines="1" FontWeight="Bold" Foreground="Black"  Width="100" Background="{x:Null}" BorderBrush="{x:Null}" IsEnabled="False"  />
+                <TextBox x:Name="txtId" HorizontalAlignment="Left" VerticalContentAlignment="Center" HorizontalContentAlignment="Left" FontFamily="Arial" FontStyle="Italic" FontSize="14" MaxLines="1" FontWeight="Bold" Foreground="Black"  Width="500" Background="{x:Null}" BorderBrush="{x:Null}" IsEnabled="False"  />
             </DockPanel>
         </StackPanel>
 

@@ -24,12 +24,11 @@
         <!-- identification de l'employé -->
         <StackPanel Grid.Row="1" HorizontalAlignment="Center" VerticalAlignment="Center">
             <Label x:Name="lblEmplLogin" Content="Utilisateur" HorizontalAlignment="Left" Height="25" Width="208" FontFamily="Arial" FontSize="14" />
-            <TextBox x:Name="txtLogin" HorizontalAlignment="Left" Height="30" TextWrapping="NoWrap"  VerticalAlignment="Center" 
-                     Width="210" FontFamily="Arial" FontSize="14" VerticalContentAlignment="Center" ToolTip="Veuillez votre votre nom d'utilisateur" 
-                     TabIndex="1"/>
+            <TextBox x:Name="txtLogin" HorizontalAlignment="Left" Text="emp-100" Height="30" TextWrapping="NoWrap"  VerticalAlignment="Center" 
+                     Width="210" FontFamily="Arial" FontSize="14" VerticalContentAlignment="Center" ToolTip="Veuillez saisir votre code de connexion" 
+                     TabIndex="1" />
             <Label x:Name="lblPassword" Content="Mot de passe" HorizontalAlignment="Left" Height="25" Width="205" FontFamily="Arial" FontSize="14" Margin="0,15,0,0" />
-            <PasswordBox x:Name="pbxPassword" HorizontalAlignment="Left" Height="30" VerticalAlignment="Center" Width="210" FontFamily="Arial" FontSize="14"                    VerticalContentAlignment="Center" 
-                     TabIndex="2" />
+            <PasswordBox x:Name="pbxPassword" Password="pwd-100" HorizontalAlignment="Left" Height="30" VerticalAlignment="Center" Width="210" FontFamily="Arial" FontSize="14" ToolTip="Veuillez saisir votre mot de passe"  VerticalContentAlignment="Center" TabIndex="2" />
         </StackPanel>
 
         <!-- boutons de connexion / cancel -->
