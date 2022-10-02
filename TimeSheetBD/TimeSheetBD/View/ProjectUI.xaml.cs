@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
+using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
@@ -23,13 +24,14 @@ namespace TimeSheetBD.View
     public partial class ProjectUI : Window
     {
         private ProjectController projectController;
+        //private Project project;
         public ProjectUI()
         {
             projectController = new ProjectController();
             InitializeComponent();
         }
 
-        // Rempli/initialise le Listview avec la liste des projets contenus dans la base de données.
+        /// Rempli/initialise le Listview avec la liste des projets contenus dans la base de données.
         private void WindowLoaded(object sender, RoutedEventArgs e)
         {
             lsvProject.ItemsSource = projectController.getProjectList();
@@ -45,7 +47,13 @@ namespace TimeSheetBD.View
                                 "Attention", MessageBoxButton.OK, MessageBoxImage.Error);
                 return;
             }
-            
+
+            if (!validatePositiveInt(txtProjectId.Text))
+            {
+                MessageBox.Show("Vous devez saisir un ID valide", "Erreur", MessageBoxButton.OK, MessageBoxImage.Error);
+                return;
+            }
+
             int projectId = Int32.Parse(txtProjectId.Text);
             Project project = new Project(projectId, txtProjectName.Text, txtProjectDescription.Text);
             
@@ -71,7 +79,21 @@ namespace TimeSheetBD.View
             // Mise à jour la ListView des projets.
             // Nice to have : Cela peut être évité en implémentant INotifyPropertyChanged au niveau de la classe : Project
             lsvProject.ItemsSource = projectController.getProjectList();
+            MessageBox.Show("Projet créé avec succès.", "Succès", MessageBoxButton.OK, MessageBoxImage.Information);
             clearFields();
+        }
+
+        /// s'assure que la valeur est positive
+        private bool validatePositiveInt(String input)
+        {
+            // ne gère pas les doubles
+            Regex myRegex = new Regex(@"[0-9]+$");
+            Match match = myRegex.Match(input);
+            if (match.Success && int.Parse(input) > 0)
+            {
+                return true;
+            }
+            return false;
         }
 
         /*
@@ -102,6 +124,7 @@ namespace TimeSheetBD.View
 
             // Mise à jour la ListView des projets.
             lsvProject.ItemsSource = projectController.getProjectList();
+            MessageBox.Show("Projet modifié avec succès!", "Succès", MessageBoxButton.OK, MessageBoxImage.Information);
             clearFields();
         }
 
@@ -129,34 +152,54 @@ namespace TimeSheetBD.View
             try
             {
                 projectController.deleteProject(selectedProject.ProjectId);
+                clearFields();
                 // Mise à jour la ListView des projets.
                 // Nice to have : Cela peut être évité en implémentant INotifyPropertyChanged au niveau de la classe : Project
                 lsvProject.ItemsSource = projectController.getProjectList();
+                MessageBox.Show("Employé supprimé.", "information", MessageBoxButton.OK, MessageBoxImage.Information);
+
             }
             catch (Exception ex)
             {
                 MessageBox.Show(ex.Message.ToString());
             }
-
-            clearFields();
         }
 
-        // NOT IN USE FOR NOW : désactive la possibilité de modification du ID de projet 
-        private void handleItemSelection(object sender, MouseButtonEventArgs e)
+        /**
+         *  Afficher les valeurs du projet deans les champs
+         * */
+        private void showProjectValues(object sender, SelectionChangedEventArgs e)
         {
-            Project project = (Project)lsvProject.SelectedItem;
-            txtProjectId.Text = project.ProjectId.ToString();
-            txtProjectId.IsEnabled = false;
-            txtProjectName.Text = project.ProjectName;
-            txtProjectDescription.Text = project.ProjectDescription;
+            Project selectedProject = (Project)lsvProject.SelectedItem;
+            if(selectedProject != null)
+            {
+                txtProjectId.IsEnabled = false; // désactive la possibilité de modification du ID de projet
+                txtProjectName.Text = selectedProject.ProjectName;
+                txtProjectId.Text = selectedProject.ProjectId.ToString();
+                txtProjectDescription.Text = selectedProject.ProjectDescription;
+            }
         }
 
         private void clearFields()
         {
+            txtProjectId.IsEnabled = true;
             txtProjectId.Clear();
             txtProjectName.Clear();
             txtProjectDescription.Clear();
         }
 
+        private void btnBack_Click(object sender, RoutedEventArgs e)
+        {
+            this.Close();
+        }
+
+        private void btnCancel_Click(object sender, RoutedEventArgs e)
+        {
+            if (txtProjectId.Text != "")
+            {
+                clearFields();
+            }
+            lsvProject.SelectedItem = null;
+        }
     }
 }

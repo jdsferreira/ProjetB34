@@ -13,14 +13,8 @@
     <Compile Update="View\PasswordModifyUI.xaml.cs">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Update="View\ValidationUI.xaml.cs">
-      <SubType>Code</SubType>
-    </Compile>
   </ItemGroup>
   <ItemGroup>
-    <Page Update="View\AdministrationUI.xaml">
-      <SubType>Designer</SubType>
-    </Page>
     <Page Update="View\EmployeeModifyUI.xaml">
       <SubType>Designer</SubType>
     </Page>
@@ -37,9 +31,6 @@
       <SubType>Designer</SubType>
     </Page>
     <Page Update="View\TimeCardUI.xaml">
-      <SubType>Designer</SubType>
-    </Page>
-    <Page Update="View\ValidationUI.xaml">
       <SubType>Designer</SubType>
     </Page>
   </ItemGroup>

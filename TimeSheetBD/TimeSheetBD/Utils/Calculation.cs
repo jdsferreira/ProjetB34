@@ -33,7 +33,7 @@ namespace TimeSheetBD.Utils
             * comme temps de bureau
             */
             double total = 0.0;
-            if(projectTimeEntries.Count != 0)
+            if (projectTimeEntries.Count != 0)
             {
                 foreach(ProjectTimeEntry projectTimeEntry in projectTimeEntries)
                 {
@@ -83,7 +83,7 @@ namespace TimeSheetBD.Utils
          * DayOfWeek dayOfWeek : jour de travail de l'employé.
          * List<ProjectTimeEntry> projectTimeEntries : liste des entrées de projets pour la semaine
          */
-        public static double getTeleWorkTimePerDay(DayOfWeek dayOfWeek, List<ProjectTimeEntry> projectTimeEntries)
+        public static double getRemoteWorkTimePerDay(DayOfWeek dayOfWeek, List<ProjectTimeEntry> projectTimeEntries)
         {
            /*
             * Comme les projets de code 995, 996, 997 998 et 998 correspondent à des projets 
@@ -125,7 +125,7 @@ namespace TimeSheetBD.Utils
             double total = 0.0;
             foreach (DayOfWeek dayOfWeek in daysOfWeek)
             {
-                total += getTeleWorkTimePerDay(dayOfWeek, projectTimeEntries);
+                total += getRemoteWorkTimePerDay(dayOfWeek, projectTimeEntries);
             }
             //MessageBox.Show("Total télétravail par semaine : " + total + "H");
             return total;

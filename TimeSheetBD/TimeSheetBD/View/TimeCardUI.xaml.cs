@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Collections.ObjectModel;
 using System.Windows;
 using System.Windows.Controls;
 using TimeSheetBD.Controller;
@@ -10,32 +9,41 @@ using Syncfusion.Pdf;
 using Syncfusion.Pdf.Graphics;
 using System.Drawing;
 using Syncfusion.Pdf.Grid;
+<<<<<<< HEAD
 using System.IO;
+=======
+using System.Text.RegularExpressions;
+using System.Windows.Media;
+using System.IO;
+using System.Windows.Media.Effects;
+>>>>>>> 7b15d5d537497f5fd24ac3e5e227f9069dc5ab78
 
 namespace TimeSheetBD.View
 {
     /// <summary>
-    /// Logique d'interaction pour TimeCardUI.xaml
+    /// La fenêtre TimeCardUI est l'interface qui s'ouvre lorsqu'un employé se comnnecte en tant que "employé"
+    /// pour remplir sa feuille de temps. C'est aussi à partir de cette fenêtre qu'il peut accéder à l'option 
+    /// comme "modifier mon mot de passe".
     /// </summary>
     public partial class TimeCardUI : Window
     {
-
         private ProjectTimeEntryController projectTimeEntryController;
         private ProjectController projectController;
-
+        
         /**
-         * Les 3 structures suivantes travaillent ensemble, parce que les controles (add, modify et delete) se feront toujours sur une date ( weekDates), sur une journée de la semaine sélectionnée (daysList) et sera affichée sur une listView (daysListView). Les trois structures ont une taille de 7( NB_DAYS_WEEK) et seront appelées dans une boucle allant de l'indice [0] à [6].
+         * Les 3 structures ci-dessous travaillent ensemble, parce que les controles (add, modify et delete) 
+         * se font toujours sur une date (weekDates), sur une journée de la semaine sélectionnée (daysList) 
+         * et s'affichée sur une listView (daysListView). Les trois structures ont une taille de 7( NB_DAYS_WEEK) 
+         * et sont appelées dans une boucle allant de l'indice [0] à [6].
          */
         const int NB_DAYS_WEEK = 7;
-        String[] daysList; //Tableau pour peupler le combobox de choix du jour de la semaine
-        DateTime[] weekDates; //Tableau des dates de la semaine de lundi à dimanche
-        ListView[] daysListView; //Tableau des listViews (lundi à dimanche) 
+        private String[] daysList; /// Tableau pour peupler le combobox de choix du jour de la semaine
+        private DateTime[] weekDates; /// Tableau des dates de la semaine de lundi à dimanche
+        private ListView[] daysListView; /// Tableau des listViews (lundi à dimanche) 
 
-        List<Project> availableProjects;//Liste des projets disponibles
-
+        private List<Project> availableProjects;
         private Employee connectedEmployee;
-
-        ProjectTimeEntry selectedProjectTimeEntry;
+        private ProjectTimeEntry selectedProjectTimeEntry;
 
         public TimeCardUI(Employee connectedEmployee)
         {
@@ -47,32 +55,45 @@ namespace TimeSheetBD.View
             daysListView = new ListView[NB_DAYS_WEEK];
 
             availableProjects = new List<Project>();
-
             this.connectedEmployee = connectedEmployee;
-
             selectedProjectTimeEntry = new ProjectTimeEntry();
 
             InitializeComponent();
         }
 
         /**
-         * Lors du chargement de l'interface,  on identifie l'employé en haut de la page, on désabilite les boutons de contrôle avant qu'une date soit sélectionnée et on instancie le tableau des listViews
-        */
+         * Au chargement de l'interface, l'employé est identifié au haut de la fenêtre par son ID. 
+         * Les boutons de contrôles sont désactivé jusqu'à ce qu'une date soit sélectionnée. 
+         * Ensuite, le tableau des listViews est instancié.
+         */
         private void WindowLoaded(object sender, RoutedEventArgs e)
         {
-
-            txtId.Text = connectedEmployee.EmployeeId.ToString();
+            txtId.Text = connectedEmployee.EmployeeId.ToString() + ", " +
+                         connectedEmployee.FirstName.ToString() + " " +
+                         connectedEmployee.LastName.ToString();
             disableControlButtons();
             populateDaysListView();
-
         }
+
         /**
-         * Le principale controle de l'interface. Avant de choisir une date les controles qui donnent l'accès à la base de données sont bloqués. Lorsque l'utilisateur choisie une date, les tables de dates et des jours de la semaine sont çalculés et chargés pour la semaine choisie, ainsi que les projets disponibles. Les boutons de controle sont débloqués et si la base de données possède déjà des entrées pour l'employée dans cette semaine, ils seront affichés dans les listViews de la feuille de temps. 
+         * Cette méthode créer et affiche la page ou l'utilisateur peut moifier son mot de passe  
+         */
+        private void btnChangePassword_Click(object sender, RoutedEventArgs e)
+        {
+            this.Effect = new BlurEffect();
+            PasswordModifyUI passwordModifyUI = new PasswordModifyUI(connectedEmployee);
+            passwordModifyUI.ShowDialog();
+        }
+
+        /**
+         * "handlePickDate" est le principal contrôle de l'interface. Tant qu'une date n'est pas sélectionnée, 
+         * les contrôles donnant accès à la base de données sont bloqués. Lorsque l'utilisateur choisi une date, 
+         * les contrôles d'entrées de la feuille de temps deviennent disponibles. 
+         * Si la BD possède déjà des entrées pour l'employée dans la semaine sélectionnée, celles-ci s'affichent 
+         * dans les listViews au bas de la présente interface. 
         */
         private void handlePickDate(object sender, SelectionChangedEventArgs e)
         {
-
-
             DateTime selectedDate = (DateTime)dtpSelectedDay.SelectedDate;
 
             DateUtils.populateWeekDates(selectedDate, weekDates);
@@ -86,271 +107,208 @@ namespace TimeSheetBD.View
 
             enableControlButtons();
 
-            //Affichage des projects déjà entrées pour la semaine, s'il y en a.
+            /// Affiche dans la listView les projets déjà entrées pour la semaine.
             for (int i = 0; i < NB_DAYS_WEEK; i++)
-            { daysListView[i].ItemsSource = projectTimeEntryController.getProjectListByEmployeeIdAndDate(connectedEmployee.EmployeeId, weekDates[i]); }
-
+            { 
+                daysListView[i].ItemsSource = projectTimeEntryController.
+                                              getProjectListByEmployeeIdAndDate
+                                              (connectedEmployee.EmployeeId, weekDates[i]); 
+            }
         }
 
-        /**
-         * Méthode servant à effacer toutes les entrées de l'employée pour la semaine en cours. Cela efface l'affichage et AUSSI les entrées pour cette semaine dans la base de données. Il faut confirmer vouloir les effacer. 
+       /**
+        *  Ajouter un projet
         */
+        private void btnAddClick(object sender, RoutedEventArgs e)
+        {            
+            String input = txtDuration.Text;
+            /// Si les champs sont invalides pour chaque jour choisi dans cbxWeekDays, on sort.
+            if ((cbxWeekDays.SelectedItem == null) || (cbxProject.SelectedItem == null) || !validatePositiveInt(input))
+            {
+                MessageBox.Show("Vous devez choisir la journée, le projet et entrer une durée valide !", 
+                                "Attention", MessageBoxButton.OK, MessageBoxImage.Error);
+               return;
+            }
+
+            /// Le calendrier se bloque pour prévenir l'utilisateur d'entrer les dates de semaines différentes sur la même feuille de temps.
+            if (dtpSelectedDay.IsEnabled)
+            {
+                dtpSelectedDay.IsEnabled = false;
+                lblPickDate.Foreground = Brushes.Black;
+            }
+                           
+            for (int indexDay = 0; indexDay < NB_DAYS_WEEK; indexDay++)
+            {
+                /// Un objet Project est créé à partir de la liste de projets, celui-ci a le même index du comboBox des projets cbxProjet
+                Project project = new Project();
+                int projectIndex = cbxProject.SelectedIndex;
+                project = availableProjects[projectIndex];
+
+                /// Vérifie si l'entrée existe déjà pour l'employee pour la date, si non, elle est ajoutée
+                if (cbxWeekDays.Text == daysList[indexDay])
+                {
+                    if (projectTimeEntryController.ContainsProjectTimeEntry(project.ProjectId, connectedEmployee.EmployeeId, weekDates[indexDay]))
+                    {
+                        MessageBox.Show("Ce projet existe déjà! Merci d'utilisez l'option Modifier."); // nice to have : demander si l'usager veut ajouter cette durée au projet existant.
+                        return;
+                    }
+
+                    /// Crée l'entée et l'insère dans la BD
+                    ProjectTimeEntry projectTimeEntry = new ProjectTimeEntry(connectedEmployee, project, weekDates[0], weekDates[6], 
+                                                                             weekDates[indexDay], Int32.Parse(txtDuration.Text));
+                    projectTimeEntryController.createProjectTimeEntry(projectTimeEntry);
+                            
+                    /// Affiche les projets ajoutés (ainsi que les existants) dans la listView de la journée 
+                    daysListView[indexDay].ItemsSource = projectTimeEntryController.
+                                                         getProjectListByEmployeeIdAndDate
+                                                         (connectedEmployee.EmployeeId, weekDates[indexDay]);
+                }
+            }
+        }
+
+         /**
+          * Valide que "input" est un entier positif
+          */
+         private bool validatePositiveInt(String input)
+         {
+             // ne gère pas les doubles
+             Regex myRegex = new Regex(@"[0-9]+$");
+             Match match = myRegex.Match(input);
+             if (match.Success && int.Parse(input) > 0)
+             {
+                 return true;
+             }
+             return false;
+         }
+
+        /**
+         *  Modifier un projet
+         */
+        private void btnModify_Click(object sender, RoutedEventArgs e)
+        {
+            /// si aucun projet n'est sélectionnée, on sort
+            if (selectedProjectTimeEntry == null) 
+            {
+                MessageBox.Show("Vous devez sélectionner un projet à modifier dans la liste", "Attention", MessageBoxButton.OK, MessageBoxImage.Error);
+                return;
+            }
+
+            /// Le calendrier se bloque pour prévenir l'utilisateur d'entrer les dates de semaines différentes sur la même feuille de temps.
+            if (dtpSelectedDay.IsEnabled)
+            {
+                dtpSelectedDay.IsEnabled = false;
+                lblPickDate.Foreground = Brushes.Black;
+            }
+
+            int entryId = selectedProjectTimeEntry.EntryId;
+            /// si aucun ID de projet n'est sélectionnée et et la durée est vide, on sort
+            if (cbxProject.SelectedItem == null || txtDuration.Text == "")
+            {
+                MessageBox.Show("Vous devez sélectionner un projet ainsi que sa durée", "Attention", MessageBoxButton.OK, MessageBoxImage.Error);
+                return;
+            }
+            
+            ProjectTimeEntry modifiedEntry = new ProjectTimeEntry();
+            modifiedEntry = projectTimeEntryController.getProjectTimeEntry(entryId);
+
+            /// si aucun projet n'est sélectionnée, on sort
+            if (modifiedEntry == null)
+            {
+                MessageBox.Show("Vous devez sélectionner un projet à modifier dans la liste", "Attention", MessageBoxButton.OK, MessageBoxImage.Error);
+                return;
+            }
+
+            int projectIndex = cbxProject.SelectedIndex;
+            
+            modifiedEntry.Employee.EmployeeId = selectedProjectTimeEntry.Employee.EmployeeId;
+            modifiedEntry.Project.ProjectId = availableProjects[projectIndex].ProjectId;
+            modifiedEntry.StartDate = selectedProjectTimeEntry.StartDate;
+            modifiedEntry.EndDate = selectedProjectTimeEntry.EndDate;
+            modifiedEntry.Date = selectedProjectTimeEntry.Date;
+            modifiedEntry.Duration = Int32.Parse(txtDuration.Text);
+
+            if (projectTimeEntryController.ContainsProjectTimeEntry(modifiedEntry.Project.ProjectId, connectedEmployee.EmployeeId, modifiedEntry.Date) && 
+                modifiedEntry.Project.ProjectId != selectedProjectTimeEntry.Project.ProjectId)
+            {
+                MessageBox.Show("Boom! You found the secret exception!");
+            }
+            
+            projectTimeEntryController.updateProjectTimeEntry(modifiedEntry);
+            
+            for (int i = 0; i < NB_DAYS_WEEK; i++)
+            {
+                daysListView[i].ItemsSource = projectTimeEntryController.getProjectListByEmployeeIdAndDate(connectedEmployee.EmployeeId, weekDates[i]);
+            }
+            MessageBox.Show("Projet modifié avec succès!", "Succès", MessageBoxButton.OK, MessageBoxImage.Exclamation);
+        }
+
+        private void btnDelete_Click(object sender, RoutedEventArgs e)
+        {
+            /// Le calendrier se bloque pour prévenir l'utilisateur d'entrer les dates de semaines différentes sur la même feuille de temps.
+            if (dtpSelectedDay.IsEnabled)
+            {
+                dtpSelectedDay.IsEnabled = false;
+            }
+
+            if (selectedProjectTimeEntry == null) 
+            { 
+                MessageBox.Show("Vous devez sélectionner un projet dans la liste", "Attention", MessageBoxButton.OK, MessageBoxImage.Error);
+                return;
+            }
+            
+            try
+            {
+                if (cbxProject.SelectedItem == null)
+                {
+                    MessageBox.Show("Vous devez sélectionner un projet dans la liste", "Attention", MessageBoxButton.OK, MessageBoxImage.Error);
+                    return;
+                }
+                /// mise à jour de la BD
+                projectTimeEntryController.deleteProjectTimeEntry(selectedProjectTimeEntry.EntryId);
+                
+                /// Mise à jour de l'affichage des listViews.
+                for (int i = 0; i < NB_DAYS_WEEK; i++)
+                {
+                    daysListView[i].ItemsSource = projectTimeEntryController.getProjectListByEmployeeIdAndDate(connectedEmployee.EmployeeId, weekDates[i]);
+                }
+                MessageBox.Show("Projet supprimé avec succès!", "Succès", MessageBoxButton.OK, MessageBoxImage.Exclamation);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message.ToString());
+            }
+        }
+
+       /**
+        * Cette méthode sert à supprimer toutes les entrées de l'employée pour la semaine en cours. 
+        * Cela supprimer l'affichage mais également les entrées de cette semaine dans la base de données. 
+        * Une confirmation est demandées les effacer. 
+       */
         private void btnInitializeClick(object sender, RoutedEventArgs e)
         {
-            MessageBoxResult message = MessageBox.Show(
-                                            "Toute donnée non enregistré sera perdue. Voulez-vous continuer?",
-                                            "Attention", MessageBoxButton.YesNo, MessageBoxImage.Question);
+            MessageBoxResult message = MessageBox.Show("Toute donnée non enregistrée sera perdue. Voulez-vous continuer?",
+                                                       "Attention", MessageBoxButton.YesNo, MessageBoxImage.Question);
             if (message == MessageBoxResult.Yes)
             {
-                dtpSelectedDay.IsEnabled = true;
+                if (!dtpSelectedDay.IsEnabled)
+                {
+                    dtpSelectedDay.IsEnabled = true;
+                }
+                lblPickDate.Foreground = Brushes.Red;
                 clearAllData();
             }
         }
 
         /**
-         * Méthode pour quitter l'interface
-        */
-        private void btnQuitClick(object sender, RoutedEventArgs e)
-        {
-            MessageBoxResult result = MessageBox.Show(
-                                        "Voulez-vous vraiment quitter?",
-                                        "Attention", MessageBoxButton.YesNo, MessageBoxImage.Question);
-
-            if (result == MessageBoxResult.Yes)
-            {
-                this.Close();
-                LoginUI login = new LoginUI();
-                login.ShowDialog();
-            }
-        }
-
-
-        private void btnAddClick(object sender, RoutedEventArgs e)
-        {
-            //Lors qu'on utilise un des boutons de controle, on bloque le calendrier, cela empechera d'entrer des dates de deux semaines différentes sur la même feuille de temps.
-            if (dtpSelectedDay.IsEnabled)
-            {
-                dtpSelectedDay.IsEnabled = false;
-            }
-
-            try
-            {
-                if ((cbxWeekDays.SelectedItem != null) && (cbxProject.SelectedItem != null) && (int.Parse(txtDuration.Text)) > 0)
-                {// Les procédures sont valides pour chaque jour choisi dans cbxWeekDays
-                    for (int indexDay = 0; indexDay < NB_DAYS_WEEK; indexDay++)
-                    {//Un objet Project est créé à partir de la liste de projets, qui a le même index du comboBox des projets cbxProjet
-                        Project project = new Project();
-                        int projectIndex = cbxProject.SelectedIndex;
-
-                        project = availableProjects[projectIndex];
-
-                        if (cbxWeekDays.Text == daysList[indexDay])
-                        {
-                            //On vérifie si l'entrée existe déjà pour l'employee pour la date, si non, elle peut être ajoutée
-                            if (projectTimeEntryController.ContainsProjectTimeEntry(project.ProjectId, connectedEmployee.EmployeeId, weekDates[indexDay]))
-                            {
-                                MessageBox.Show("Ce projet existe déjà. Vous pouvez utilisez l'option modifier.");
-                            }
-                            else
-                            {
-                                ProjectTimeEntry projectTimeEntry = new ProjectTimeEntry(connectedEmployee, project, weekDates[0], weekDates[6], weekDates[indexDay], Int32.Parse(txtDuration.Text));
-                                projectTimeEntryController.createProjectTimeEntry(projectTimeEntry);
-                            }
-
-                            //On affiche les projets ajoutés (ainsi que les existants) dans  la listView de la journée 
-                            daysListView[indexDay].ItemsSource = projectTimeEntryController.getProjectListByEmployeeIdAndDate(connectedEmployee.EmployeeId, weekDates[indexDay]);
-
-                        }
-                    }
-                }
-
-            }
-            catch (System.FormatException)
-            {
-                MessageBox.Show("Veuillez choisir la journée, le projet et entrer une duration valide");
-            }
-
-
-        }
-
-        private void btnDelete_Click(object sender, RoutedEventArgs e)
-        {
-            //Lors qu'on utilise un des boutons de controle, on bloque le calendrier, cela empechera d'entrer des dates de deux semaines différentes sur la même feuille de temps.
-            if (dtpSelectedDay.IsEnabled)
-            {
-                dtpSelectedDay.IsEnabled = false;
-            }
-
-            if (selectedProjectTimeEntry == null)
-            {
-                MessageBox.Show("Vous devez sélectionner un projet à supprimer", "Attention", MessageBoxButton.OK, MessageBoxImage.Error);
-            }
-            else
-            {   //Une fois qu'on a l'entrée sélectionnée, on peut la supprimer.
-                try
-                {
-                    projectTimeEntryController.deleteProjectTimeEntry(selectedProjectTimeEntry.EntryId);
-
-                    //Mise à jour de l'affichage des listViews.
-                    for (int i = 0; i < NB_DAYS_WEEK; i++)
-                    {
-                        daysListView[i].ItemsSource = projectTimeEntryController.getProjectListByEmployeeIdAndDate(connectedEmployee.EmployeeId, weekDates[i]);
-                    }
-                }
-                catch (Exception ex)
-                {
-                    MessageBox.Show(ex.Message.ToString());
-                }
-
-
-            }
-
-        }
-
-
-
-        private void btnModify_Click(object sender, RoutedEventArgs e)
-        {
-            //Lors qu'on utilise un des boutons de controle, on bloque le calendrier, cela empechera d'entrer des dates de deux semaines différentes sur la même feuille de temps.
-            if (dtpSelectedDay.IsEnabled)
-            {
-                dtpSelectedDay.IsEnabled = false;
-            }
-
-
-            if (selectedProjectTimeEntry == null)
-            {
-                MessageBox.Show("Vous devez sélectionner un projet à modifier", "Attention", MessageBoxButton.OK, MessageBoxImage.Error);
-            }
-            else
-            {
-                int entryId = selectedProjectTimeEntry.EntryId;
-
-                if (cbxProject.SelectedItem == null || txtDuration.Text == "")
-                {
-                    MessageBox.Show("Le Id du projet et sa duration sont obligatoires", "Attention", MessageBoxButton.OK, MessageBoxImage.Error);
-                }
-                else
-                {
-                    ProjectTimeEntry modifiedEntry = new ProjectTimeEntry();
-                    modifiedEntry = projectTimeEntryController.getProjectTimeEntry(entryId);
-
-                    int projectIndex = cbxProject.SelectedIndex;
-
-                    modifiedEntry.Employee.EmployeeId = selectedProjectTimeEntry.Employee.EmployeeId;
-                    modifiedEntry.Project.ProjectId = availableProjects[projectIndex].ProjectId;
-                    modifiedEntry.StartDate = selectedProjectTimeEntry.StartDate;
-                    modifiedEntry.EndDate = selectedProjectTimeEntry.EndDate;
-                    modifiedEntry.Date = selectedProjectTimeEntry.Date;
-                    modifiedEntry.Duration = Int32.Parse(txtDuration.Text);
-
-
-                    if (projectTimeEntryController.ContainsProjectTimeEntry(modifiedEntry.Project.ProjectId, connectedEmployee.EmployeeId, modifiedEntry.Date) && modifiedEntry.Project.ProjectId != selectedProjectTimeEntry.Project.ProjectId)
-                    {
-                        MessageBox.Show("Ce projet existe déjà. Vous pouvez utilisez l'option modifier.");
-                    }
-                    else
-                    {
-                        projectTimeEntryController.updateProjectTimeEntry(modifiedEntry);
-                    }
-
-                    for (int i = 0; i < NB_DAYS_WEEK; i++)
-                    {
-                        daysListView[i].ItemsSource = projectTimeEntryController.getProjectListByEmployeeIdAndDate(connectedEmployee.EmployeeId, weekDates[i]);
-                    }
-
-                }
-            }
-        }
-
-
-        private void handleItemSelection(object sender, System.Windows.Input.MouseButtonEventArgs e)
-        {
-
-            bool foundSelectedItem = false;
-            int indexDay = 0;
-            int indexProject = 0;
-            while (!foundSelectedItem)
-            {
-                if (daysListView[indexDay].SelectedItem != null)
-                {
-                    selectedProjectTimeEntry = (ProjectTimeEntry)daysListView[indexDay].SelectedItem;
-                    indexProject = projectController.getProjectIndex(availableProjects, selectedProjectTimeEntry.Project.ProjectId);
-
-                    cbxWeekDays.SelectedIndex = indexDay;
-                    cbxProject.SelectedIndex = indexProject;
-                    txtDuration.Text = selectedProjectTimeEntry.Duration.ToString();
-                    foundSelectedItem = true;
-                }
-                else
-                {
-                    indexDay++;
-                }
-
-            }
-
-        }
-
-        /**
-         * La méthode crée une liste avec les 7 listViews de l'interface. Facilite les controles d'ajout, modification, visualisation et suppression des projets dans la feuille de temps, en utilisant une simple boucle pour la liste, au lieu de répéter la même fonction pour chaque listView. 
-         * */
-        private void populateDaysListView()
-        {
-            daysListView[0] = lstDay1;
-            daysListView[1] = lstDay2;
-            daysListView[2] = lstDay3;
-            daysListView[3] = lstDay4;
-            daysListView[4] = lstDay5;
-            daysListView[5] = lstWeekend1;
-            daysListView[6] = lstWeekend2;
-        }
-
-        //Active les boutons de gestion
-        private void enableControlButtons()
-        {
-            btnAdd.IsEnabled = true;
-            btnDelete.IsEnabled = true;
-            btnModify.IsEnabled = true;
-        }
-        //Desactive les boutons de gestion
-        private void disableControlButtons()
-        {
-            btnAdd.IsEnabled = false;
-            btnDelete.IsEnabled = false;
-            btnModify.IsEnabled = false;
-
-        }
-
-        private void clearAllData()
-        {
-            for (int i = 0; i < NB_DAYS_WEEK; i++)
-            {
-                projectTimeEntryController.deleteAllbyEmployeeDate(connectedEmployee.EmployeeId, weekDates[i]);
-                daysListView[i].ItemsSource = projectTimeEntryController.getProjectListByEmployeeIdAndDate(connectedEmployee.EmployeeId, weekDates[i]);
-            }
-            for (int i = 0; i < NB_DAYS_WEEK; i++)
-            {
-                daysListView[i].ItemsSource = projectTimeEntryController.getProjectListByEmployeeIdAndDate(connectedEmployee.EmployeeId, weekDates[i]);
-            }
-            clearEntries();
-        }
-
-        private void clearEntries()
-        {
-            dtpSelectedDay.SelectedDate = null;
-            cbxWeekDays.SelectedItem = null;
-            cbxProject.SelectedItem = null;
-            txtDuration.Clear();
-        }
-
+         *  Cette méthode exporte la feuille de temps de l'employé connecté au format PDF dans le répertoire "PDF" créé à cette fin 
+         */
         private void btnExportPdfClick(object sender, RoutedEventArgs e)
         {
             ProjectTimeEntryController fromControllers = new ProjectTimeEntryController();
             List<ProjectTimeEntry> listProjectTimeEntries = fromControllers.getProjectTimeEntryList();
-            List<ProjectTimeEntry> liste;
 
             Employee employee = new Employee();
-            employee.EmployeeId = Int32.Parse(txtId.Text);
+            employee.EmployeeId = connectedEmployee.EmployeeId;
 
             Project project = new Project();
 
@@ -392,8 +350,149 @@ namespace TimeSheetBD.View
                         "Erreur", MessageBoxButton.OK, MessageBoxImage.Error);
                 }
 
+<<<<<<< HEAD
 
+=======
+                DirectoryInfo cible = null;
+                if (!Directory.Exists("pdf"))
+                {
+                    try
+                    {
+                        cible = Directory.CreateDirectory("pdf");
+
+                    }
+                    catch (Exception ex)
+                    {
+                        MessageBox.Show("Impossible de créer le répertoire pdf" + ex.Message,
+                                        "Erreur", MessageBoxButton.OK, MessageBoxImage.Error);
+                    }
+                }
+                try
+                {
+                    document.Save(cible.FullName + @"\Timecard_exporte" + connectedEmployee.EmployeeId + ".pdf");
+                    MessageBox.Show("PDF exporté avec succès !", "Informations", MessageBoxButton.OK, MessageBoxImage.Information);
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show("Impossible d'écrire dans le répertoire pdf" + ex.Message,
+                                    "Erreur", MessageBoxButton.OK, MessageBoxImage.Error);
+                }
+>>>>>>> 7b15d5d537497f5fd24ac3e5e227f9069dc5ab78
             }
+        }
+
+        // Pour quitter
+        private void btnQuitClick(object sender, RoutedEventArgs e)
+        {
+            MessageBoxResult result = MessageBox.Show("Voulez-vous vraiment quitter?",
+                                                      "Attention", MessageBoxButton.YesNo, MessageBoxImage.Question);
+
+            if (result == MessageBoxResult.Yes)
+            {
+                Environment.Exit(0);
+            }
+        }
+
+        /**
+         * La méthode crée une liste avec les 7 listViews à afficher dans l'interface. Facilite les controles d'ajout, 
+         * modification, visualisation et suppression des projets dans la feuille de temps, en utilisant une simple boucle 
+         * pour la liste au lieu de répéter la même fonction pour chaque listView. 
+         * */
+        private void populateDaysListView()
+        {
+            daysListView[0] = lstDay1;
+            daysListView[1] = lstDay2;
+            daysListView[2] = lstDay3;
+            daysListView[3] = lstDay4;
+            daysListView[4] = lstDay5;
+            daysListView[5] = lstWeekend1;
+            daysListView[6] = lstWeekend2;
+        }
+
+        /// Active les boutons de gestion de projet
+        private void enableControlButtons()
+        {
+            btnAdd.IsEnabled = true;
+            btnDelete.IsEnabled = true;
+            btnModify.IsEnabled = true;
+            cbxWeekDays.IsEnabled = true;
+            cbxProject.IsEnabled = true;
+            txtDuration.IsEnabled = true;
+            btnExportPDF.IsEnabled = true;
+            lblPickDate.Foreground = Brushes.Black;
+            btnInitialize.IsEnabled = true;
+
+        }
+
+        /// Désactive les boutons de gestion de projet
+        private void disableControlButtons()
+        {
+            btnAdd.IsEnabled = false;
+            btnDelete.IsEnabled = false;
+            btnModify.IsEnabled = false;
+            cbxWeekDays.IsEnabled = false;
+            cbxProject.IsEnabled = false;
+            txtDuration.IsEnabled = false;
+            btnExportPDF.IsEnabled = false;
+            lblPickDate.Foreground = Brushes.Red;
+            btnInitialize.IsEnabled = false;
+        }
+
+        /// Supprime les données d'entrées de temps et de dates de la BD
+        private void clearAllData()
+        {
+            for (int i = 0; i < NB_DAYS_WEEK; i++)
+            {
+                projectTimeEntryController.deleteAllbyEmployeeDate(connectedEmployee.EmployeeId, weekDates[i]);
+                daysListView[i].ItemsSource = projectTimeEntryController.
+                                              getProjectListByEmployeeIdAndDate
+                                              (connectedEmployee.EmployeeId, weekDates[i]);
+            }
+            clearEntries();
+        }
+
+        /// Vide les champs d'entrées de l'interface
+        private void clearEntries()
+        {
+            dtpSelectedDay.Focus();
+            cbxWeekDays.SelectedItem = null;
+            cbxProject.SelectedItem = null;
+            txtDuration.Clear();
+        }
+
+        /// Affiche les valeurs de la crate de temps dans les champs d'entrées de l'interface
+        private void showValues(object sender, SelectionChangedEventArgs e)
+        {
+            int indexProject = 0;
+            ListView list = (ListView)e.Source;
+            selectedProjectTimeEntry = (ProjectTimeEntry)list.SelectedItem;
+            if (selectedProjectTimeEntry != null)
+            {
+                indexProject = projectController.getProjectIndex(availableProjects, selectedProjectTimeEntry.Project.ProjectId);
+                cbxWeekDays.SelectedIndex = getListViewIndex(list);
+                cbxProject.SelectedIndex = indexProject;
+                txtDuration.Text = selectedProjectTimeEntry.Duration.ToString();
+            }
+        }
+
+        private int getListViewIndex(ListView list)
+        {
+            int index = -1;
+
+            for (int i = 0; i < daysListView.Length; i++)
+            {
+                if (list == daysListView[i])
+                {
+                    index = i;
+                }
+            }
+
+            return index;
+        }
+
+        private void Window_Activated(object sender, EventArgs e)
+        {
+            this.Effect = null;
         }
     }
 }
