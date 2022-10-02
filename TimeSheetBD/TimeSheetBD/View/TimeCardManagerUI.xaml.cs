@@ -110,9 +110,13 @@ namespace TimeSheetBD.View
                     {
                         MessageBox.Show(ex.Message);
                     }
-
                 }
             }
+        }
+
+        private void lsvTimeCard_MouseDoubleClick(object sender, MouseButtonEventArgs e)
+        {
+            btnShowDetailsClick(sender, e);
         }
 
         private void initListViews()
@@ -194,5 +198,6 @@ namespace TimeSheetBD.View
         {
             this.Close();
         }
+
     }
 }

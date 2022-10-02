@@ -30,8 +30,8 @@
 
         <!-- titre -->
         <StackPanel Grid.ColumnSpan="7" Margin="10,20,10,10" Background="LightGray"  >
-            <Label Content="Feuille de temps" HorizontalAlignment="Center" HorizontalContentAlignment="Center" Height="40" Margin="0,12,0,0" 
-                   VerticalAlignment="Center" Width="212" FontWeight="Bold" FontFamily="Arial" FontSize="24" Foreground="Black" />
+            <Label Content="Mes feuilles de temps" HorizontalAlignment="Center" HorizontalContentAlignment="Center" Height="40" Margin="0,12,0,0" 
+                   VerticalAlignment="Center" FontWeight="Bold" FontFamily="Arial" FontSize="24" Foreground="Black" />
         </StackPanel>
 
         <!-- identification de l'employé -->
@@ -42,15 +42,15 @@
             </DockPanel>
         </StackPanel>
 
-        <!-- bouton mot de passe -->
+        <!-- bouton changer mot de passe -->
         <Button x:Name="btnChangePassword" Content="Changer mon mot de passe" Grid.Row="1" Grid.ColumnSpan="7" Width="255" Height="30" Margin="0,0,20,0" 
-                VerticalAlignment="Center" HorizontalAlignment="Right" TabIndex="0" Background="WhiteSmoke" Click="btnChangePassword_Click"  />
+                VerticalAlignment="Center" HorizontalAlignment="Right" Background="WhiteSmoke" TabIndex="0" Click="btnChangePassword_Click"  />
 
         <!-- saisie de la date -->
         <StackPanel Grid.ColumnSpan="4" Grid.Row="2" Margin="10,10,70,40" Background="WhiteSmoke"  >
             <DockPanel HorizontalAlignment="Left" Margin="25,20,0,0" >
                 <Label x:Name="lblPickDate" Content="Sélectionner une date dans la semaine : " Width="230" HorizontalAlignment="Left" FontFamily="Arial" FontSize="12" FontWeight="Bold" Foreground="Red" />
-                <DatePicker x:Name="dtpSelectedDay" Width="160" ToolTip="Vous devez choisir une date" Height="30" FontFamily="Arial" HorizontalAlignment="Left" VerticalAlignment="Center" TabIndex="1" SelectedDateChanged="handlePickDate" />
+                <DatePicker x:Name="dtpSelectedDay" Width="160" ToolTip="Vous devez choisir une date" Height="30" FontFamily="Arial" HorizontalAlignment="Left" VerticalAlignment="Center" TabIndex="1" SelectedDateChanged="handlePickDate" IsTabStop="True" AllowDrop="True" />
             </DockPanel>
 
             <DockPanel Margin="0,5,0,0" Width="392" HorizontalAlignment="Center" >
@@ -65,7 +65,7 @@
             <DockPanel HorizontalAlignment="Left" Margin="20,20,0,5">
                 <TextBlock x:Name="lblWeekDays" Text="Jour :" Width="50" HorizontalAlignment="Left" VerticalAlignment="Center" FontFamily="Arial"/>
                 <ComboBox x:Name="cbxWeekDays" DockPanel.Dock="Right" HorizontalContentAlignment="Left" Height="20" Width="180" IsEditable="False" 
-                          IsReadOnly="True" TabIndex="2" ToolTip="Veuillez sélectionner une journée"/>
+                          IsReadOnly="True" ToolTip="Veuillez sélectionner une journée" TabIndex="2" />
             </DockPanel>
             <!-- projet -->
             <DockPanel HorizontalAlignment="Left" Margin="20,10,0,5">
@@ -79,7 +79,7 @@
                 <TextBlock x:Name="lblDuration" Text="Durée:" Width="50" FontFamily="Arial" VerticalAlignment="Center"/>
                 <TextBox x:Name="txtDuration" Width="180" DockPanel.Dock="Right" MaxLines="1" HorizontalContentAlignment="Left"
                          VerticalContentAlignment="Center" FontFamily="Arial" Height="20" 
-                         TabIndex="4" ToolTip="Veuillez entrer la durée du projet en minutes" />
+                         ToolTip="Veuillez entrer la durée du projet en minutes" TabIndex="4" />
             </DockPanel>
         </StackPanel>
 
@@ -97,27 +97,27 @@
 
         <Button x:Name="btnInitialize" Content="Recommencer" Grid.Row="2" Margin="10,0,0,0" Width="125" Height="30"
                 VerticalAlignment="Bottom" HorizontalAlignment="Left" 
-                TabIndex="9" Click="btnInitializeClick" />
+                TabIndex="10" Click="btnInitializeClick" />
 
         <!-- boutons de controles (en bas) -->
-        <Button x:Name="btnExportPDF" Content="Exporter en PDF" Grid.Row="6" Grid.Column="5" Width="130" Height="30" Margin="0,10,0,10" 
+        <Button x:Name="btnExportPDF" Content="Exporter en PDF" Grid.Row="6" Grid.Column="5" Width="125" Height="30" Margin="0,0,10,12" 
                 VerticalAlignment="Bottom" HorizontalAlignment="Center" 
                 Click="btnExportPdfClick" TabIndex="8" />
-        <Button x:Name="btnQuit" Content="Quitter" Grid.Row="6" Grid.Column="6" Width="130" Height="30" Margin="0,10,0,10" 
+        <Button x:Name="btnQuit" Content="Quitter" Grid.Row="6" Grid.Column="6" Width="124" Height="30" Margin="0,0,10,12" 
                 VerticalAlignment="Bottom" HorizontalAlignment="Center" 
-                Click="btnQuitClick" TabIndex="10" />
+                Click="btnQuitClick" TabIndex="9" />
 
-        <!-- label pour les jours de la semaine -->
-        <TextBlock x:Name="lblMonday" Grid.Row="4" Grid.Column="0" Text="Lundi" FontFamily="Arial" HorizontalAlignment="Center"  VerticalAlignment="Center"/>
+        <!-- label pour les jours de la semaine -->   
+        <TextBlock x:Name="lblMonday" Grid.Row="4" Grid.Column="0" Text="Lundi" FontFamily="Arial" HorizontalAlignment="Center"  VerticalAlignment="Center" Margin="10,0,0,0"/>
         <TextBlock x:Name="lblTuesday" Grid.Row="4" Grid.Column="1" Text="Mardi" FontFamily="Arial" HorizontalAlignment="Center"  VerticalAlignment="Center"/>
         <TextBlock x:Name="lblWedsnay" Grid.Row="4" Grid.Column="2" Text="Mercredi" FontFamily="Arial" HorizontalAlignment="Center"  VerticalAlignment="Center"/>
         <TextBlock x:Name="lblThursday" Grid.Row="4" Grid.Column="3" Text="Jeudi"  FontFamily="Arial" HorizontalAlignment="Center"  VerticalAlignment="Center"/>
         <TextBlock x:Name="lblFriday" Grid.Row="4" Grid.Column="4" Text="Vendredi"  FontFamily="Arial" HorizontalAlignment="Center"  VerticalAlignment="Center"/>
         <TextBlock x:Name="lblSaturday" Grid.Row="4" Grid.Column="5" Text="Samedi"  FontFamily="Arial" HorizontalAlignment="Center"  VerticalAlignment="Center"/>
-        <TextBlock x:Name="lblSunday" Grid.Row="4" Grid.Column="6" Text="Dimanche"  FontFamily="Arial" HorizontalAlignment="Center"  VerticalAlignment="Center"/>
+        <TextBlock x:Name="lblSunday" Grid.Row="4" Grid.Column="6" Text="Dimanche"  FontFamily="Arial" HorizontalAlignment="Center"  VerticalAlignment="Center" Margin="0,0,10,0"/>
 
         <!-- listes des jours avec temps et projets -->
-        <ListView x:Name="lstDay1" Grid.Row="5"  Margin="10,0,0,10" SelectionChanged="showValues"  >
+        <ListView x:Name="lstDay1" Grid.Row="5"  Margin="10,0,0,10" SelectionChanged="showValues" ToolTip="sélectionner un projet pour le modifier" TabIndex="50"  >
             <ListView.View>
                 <GridView x:Name="grdDay1">
                     <GridViewColumn Header="Projet" DisplayMemberBinding="{Binding Project.ProjectId}" Width="63" />
@@ -125,7 +125,8 @@
                 </GridView>
             </ListView.View>
         </ListView>
-        <ListView x:Name="lstDay2" Grid.Row="5" Grid.Column="1" Margin="0,0,0,10" SelectionChanged="showValues"    >
+
+        <ListView x:Name="lstDay2" Grid.Row="5" Grid.Column="1" Margin="0,0,0,10" SelectionChanged="showValues" ToolTip="sélectionner un projet pour le modifier" TabIndex="50"  >
             <ListView.View>
                 <GridView x:Name="grdDay2">
                     <GridViewColumn Header="Projet" DisplayMemberBinding="{Binding Project.ProjectId}" Width="68" />
@@ -133,7 +134,8 @@
                 </GridView>
             </ListView.View>
         </ListView>
-        <ListView x:Name="lstDay3" Grid.Row="5" Grid.Column="2" Margin="0,0,0,10" SelectionChanged="showValues" >
+
+        <ListView x:Name="lstDay3" Grid.Row="5" Grid.Column="2" Margin="0,0,0,10" SelectionChanged="showValues" ToolTip="sélectionner un projet pour le modifier" TabIndex="50" >
             <ListView.View>
                 <GridView x:Name="grdDay3">
                     <GridViewColumn Header="Projet" DisplayMemberBinding="{Binding Project.ProjectId}" Width="68" />
@@ -141,7 +143,8 @@
                 </GridView>
             </ListView.View>
         </ListView>
-        <ListView x:Name="lstDay4" Grid.Row="5" Grid.Column="3" Margin="0,0,0,10" SelectionChanged="showValues"   >
+
+        <ListView x:Name="lstDay4" Grid.Row="5" Grid.Column="3" Margin="0,0,0,10" SelectionChanged="showValues" ToolTip="sélectionner un projet pour le modifier" TabIndex="50"  >
             <ListView.View>
                 <GridView x:Name="grdDay4">
                     <GridViewColumn Header="Projet" DisplayMemberBinding="{Binding Project.ProjectId}" Width="68" />
@@ -149,7 +152,8 @@
                 </GridView>
             </ListView.View>
         </ListView>
-        <ListView x:Name="lstDay5" Grid.Row="5" Grid.Column="4" Margin="0,0,0,10" SelectionChanged="showValues"  >
+
+        <ListView x:Name="lstDay5" Grid.Row="5" Grid.Column="4" Margin="0,0,0,10" SelectionChanged="showValues" ToolTip="sélectionner un projet pour le modifier" TabIndex="50" >
             <ListView.View>
                 <GridView x:Name="grdDay5">
                     <GridViewColumn Header="Projet" DisplayMemberBinding="{Binding Project.ProjectId}" Width="68" />
@@ -157,7 +161,8 @@
                 </GridView>
             </ListView.View>
         </ListView>
-        <ListView x:Name="lstWeekend1" Grid.Row="5" Grid.Column="5" Margin="0,0,0,10" SelectionChanged="showValues"  >
+
+        <ListView x:Name="lstWeekend1" Grid.Row="5" Grid.Column="5" Margin="0,0,0,10" SelectionChanged="showValues" ToolTip="sélectionner un projet pour le modifier" TabIndex="50" >
             <ListView.View>
                 <GridView x:Name="grdWeekend1">
                     <GridViewColumn Header="Projet"  DisplayMemberBinding="{Binding Project.ProjectId}"  Width="68" />
@@ -165,7 +170,8 @@
                 </GridView>
             </ListView.View>
         </ListView>
-        <ListView x:Name="lstWeekend2" Grid.Row="5" Grid.Column="6" Margin="0,0,10,10" SelectionChanged="showValues" >
+
+        <ListView x:Name="lstWeekend2" Grid.Row="5" Grid.Column="6" Margin="0,0,10,10" SelectionChanged="showValues" ToolTip="sélectionner un projet pour le modifier" TabIndex="50" >
             <ListView.View>
                 <GridView x:Name="grdWeekend2">
                     <GridViewColumn Header="Projet" DisplayMemberBinding="{Binding Project.ProjectId}" Width="64" />
@@ -173,6 +179,5 @@
                 </GridView>
             </ListView.View>
         </ListView>
-
     </Grid>
 </Window>

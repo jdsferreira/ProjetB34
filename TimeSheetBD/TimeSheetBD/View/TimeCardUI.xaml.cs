@@ -223,13 +223,11 @@ namespace TimeSheetBD.View
             modifiedEntry.Date = selectedProjectTimeEntry.Date;
             modifiedEntry.Duration = Int32.Parse(txtDuration.Text);
 
-            /* // Je ne suis pas certaine de ce que fait cette condition ici
             if (projectTimeEntryController.ContainsProjectTimeEntry(modifiedEntry.Project.ProjectId, connectedEmployee.EmployeeId, modifiedEntry.Date) && 
                 modifiedEntry.Project.ProjectId != selectedProjectTimeEntry.Project.ProjectId)
             {
-                MessageBox.Show("Ce projet existe déjà! Merci d'utilisez l'option Modifier.");
+                MessageBox.Show("Boom! You found the secret exception!");
             }
-            */
             
             projectTimeEntryController.updateProjectTimeEntry(modifiedEntry);
             
@@ -392,6 +390,8 @@ namespace TimeSheetBD.View
             txtDuration.IsEnabled = true;
             btnExportPDF.IsEnabled = true;
             lblPickDate.Foreground = Brushes.Black;
+            btnInitialize.IsEnabled = true;
+
         }
 
         /// Désactive les boutons de gestion de projet
@@ -405,6 +405,7 @@ namespace TimeSheetBD.View
             txtDuration.IsEnabled = false;
             btnExportPDF.IsEnabled = false;
             lblPickDate.Foreground = Brushes.Red;
+            btnInitialize.IsEnabled = false;
         }
 
         /// Supprime les données d'entrées de temps et de dates de la BD
