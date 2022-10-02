@@ -181,7 +181,7 @@ namespace TimeSheetBD.View {
                 return;
             }
             _contentLoaded = true;
-            System.Uri resourceLocater = new System.Uri("/TimeSheetBD;V1.0.0.0;component/view/employeeui.xaml", System.UriKind.Relative);
+            System.Uri resourceLocater = new System.Uri("/TimeSheetBD;component/view/employeeui.xaml", System.UriKind.Relative);
             
             #line 1 "..\..\..\..\View\EmployeeUI.xaml"
             System.Windows.Application.LoadComponent(this, resourceLocater);
