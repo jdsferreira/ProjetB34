@@ -9,9 +9,13 @@
 
   <ItemGroup>
     <Compile Remove="Dao\**" />
+    <Compile Remove="pdf\**" />
     <EmbeddedResource Remove="Dao\**" />
+    <EmbeddedResource Remove="pdf\**" />
     <None Remove="Dao\**" />
+    <None Remove="pdf\**" />
     <Page Remove="Dao\**" />
+    <Page Remove="pdf\**" />
   </ItemGroup>
 
   <ItemGroup>
