@@ -186,11 +186,10 @@ namespace TimeSheetBD.View
                 else
                 {
                     MessageBox.Show("La feuille de temps est vide", "ATTENTION", MessageBoxButton.OK, MessageBoxImage.Information);
-                }                
+                }
 
-                document.Save("Feuille_de_validation.pdf");            
-
-                MessageBox.Show("PDF exporté ici : TimeSheet-II -> TimeSheet-II -> bin -> Debug -> net6.0-windows -> Feuille_de_validation.pdf", "PDF exporté", MessageBoxButton.OK, MessageBoxImage.Information);
+                document.Save("validations\\Feuille_de_validation.pdf");
+                MessageBox.Show("PDF exporté avec succès", "PDF exporté", MessageBoxButton.OK, MessageBoxImage.Information);
             }
         }
 
