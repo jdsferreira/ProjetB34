@@ -1,27 +1,51 @@
-#ProjetB34
+ProjetB34
+=========
 
-##Spécifications
+Spécifications
+--------------
 
-Le projet a été compilé avec le SDK .NET6, minimum requis pour exécuter le programme.
+Le projet a été compilé avec le SDK .NET6, minimum requis pour exécuter le programme. Il utilise une base de données MySQL pour 
+ses données et pour l'authentification des employés.
 
-##Contenu des répertoires
+La base de données s'appelle TimeSheetDB, et l'application utilise le compte root pour s'y connecter. Le script SQL de création 
+de la BD est fourni dans le répertoire Projet_[Visual_studio]+BD_MySQL/scripts SQL (fichiers create.sql et insert.sql).
+ 
+####Configuration du serveur MySQL 
+Il réside sur la même machine que l'application (localhost) et utilise une configuration basique WAMP : 
+le compte **root est sans mot de passe et le port d'écoute est le 3306** (port TCP par défaut).
+
+
+Contenu des répertoires
+-----------------------
+
+###Anciens sprints
+
+Contient le code source des anciens sprints.
 
 ###Documentation
 
 Divers documents liés au projet (gestion du projets, modélisation UML, journaux de bord des membres)
 
-###TimeSheetII
+##Executable
 
-Contient le code source du projet, réalisée avec Visual Studio 2022
+Contient l'exécutable de l'application   Il s'agit d'une application à interface graphique qui démarre
+sur une fenêtre de login (connexion). 
 
-###Feuilles_de_temps(tests)
-Contient des fichiers fichiers JSON représentant des feuilles de temps pour les tests sur l'interface graphique
+Selon le rôle de l'employé connecté (employé ou manager), celui-ci est dirigé vers l'interface appropriée :
+-remplissage de la carte de temps pour un employé. 
+-Gestion des employés, gestion des projets et validation de carte de temps déjà sauvegardées dans le base pour le manager.
 
-##exécutable
+On assume qu'il y a un seul manager, et plusieurs employés 
 
-Le dossier executable-C# contient l'exécutable de l'application. Il s'agit d'une application à interface graphique qui démarre
-sur une fenêtre de login (connexion). Celle propose deux options : 
-*L'option Employée : connexion avec **un numéro d'employé** et le mot de passe **admin**
-*L'option Responsable : connexion avec l'identifiant **admin** et le mot de passe **admin**.
+Pour simplifier la mémorisation des informations de connexion, nous avons opté pour un login de la forme emp-xxx et 
+un mot de passe de la forme pwd-xxx, avec xxx représentant le numéro de l'employé. Pour le manager, nous avons choisi emp-99 pour le login 
+et pwd-999 pour le mot de passe. 
 
-Pour simplifier, les mots de passe ont été préenregistrés dans l'interface. Même remarque pour l'identifiant du responsable.
+Le fichier insert.sql présente la liste des employés qui seront initialement insérés dans la BD lors de la création de cette dernière.
+Il est recommandé de le regarder car les mots de passe seront stockés dans la BD avec un hashage de type SHA1.
+
+L'exécutable contient deux sous répertoires que nous jugeons importants (**à ne pas supprimer même s'ils sont vides**)
+-*pdf* : répertoire où seront exportées (**en PDF**) les cartes de temps des employés.
+-*validations* : répertoire où sera exporté (**enPDF**) le résultat d'une validation dune carte de temps (manager)
+
+**Les opérations d'exportation ne sont pas automatique**
