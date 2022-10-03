@@ -184,7 +184,7 @@ namespace TimeSheetBD.View
         private void btnModify_Click(object sender, RoutedEventArgs e)
         {
             /// si aucun projet n'est sélectionnée, on sort
-            if (selectedProjectTimeEntry == null) 
+            if (selectedProjectTimeEntry == null)
             {
                 MessageBox.Show("Vous devez sélectionner un projet à modifier dans la liste", "Attention", MessageBoxButton.OK, MessageBoxImage.Error);
                 return;
@@ -204,7 +204,7 @@ namespace TimeSheetBD.View
                 MessageBox.Show("Vous devez sélectionner un projet ainsi que sa durée", "Attention", MessageBoxButton.OK, MessageBoxImage.Error);
                 return;
             }
-            
+
             ProjectTimeEntry modifiedEntry = new ProjectTimeEntry();
             modifiedEntry = projectTimeEntryController.getProjectTimeEntry(entryId);
 
@@ -214,29 +214,38 @@ namespace TimeSheetBD.View
                 MessageBox.Show("Vous devez sélectionner un projet à modifier dans la liste", "Attention", MessageBoxButton.OK, MessageBoxImage.Error);
                 return;
             }
-
-            int projectIndex = cbxProject.SelectedIndex;
-            
-            modifiedEntry.Employee.EmployeeId = selectedProjectTimeEntry.Employee.EmployeeId;
-            modifiedEntry.Project.ProjectId = availableProjects[projectIndex].ProjectId;
-            modifiedEntry.StartDate = selectedProjectTimeEntry.StartDate;
-            modifiedEntry.EndDate = selectedProjectTimeEntry.EndDate;
-            modifiedEntry.Date = selectedProjectTimeEntry.Date;
-            modifiedEntry.Duration = Int32.Parse(txtDuration.Text);
-
-            if (projectTimeEntryController.ContainsProjectTimeEntry(modifiedEntry.Project.ProjectId, connectedEmployee.EmployeeId, modifiedEntry.Date) && 
-                modifiedEntry.Project.ProjectId != selectedProjectTimeEntry.Project.ProjectId)
+            try
             {
-                MessageBox.Show("Boom! You found the secret exception!");
+                int projectIndex = cbxProject.SelectedIndex;
+
+                modifiedEntry.Employee.EmployeeId = selectedProjectTimeEntry.Employee.EmployeeId;
+                modifiedEntry.Project.ProjectId = availableProjects[projectIndex].ProjectId;
+                modifiedEntry.StartDate = selectedProjectTimeEntry.StartDate;
+                modifiedEntry.EndDate = selectedProjectTimeEntry.EndDate;
+                modifiedEntry.Date = selectedProjectTimeEntry.Date;
+                modifiedEntry.Duration = Int32.Parse(txtDuration.Text);
+
+                if (projectTimeEntryController.ContainsProjectTimeEntry(modifiedEntry.Project.ProjectId, connectedEmployee.EmployeeId, modifiedEntry.Date) &&
+                    modifiedEntry.Project.ProjectId != selectedProjectTimeEntry.Project.ProjectId)
+                {
+                    MessageBox.Show("Boom! You found the secret exception!");
+                }
+                else
+                {
+                    projectTimeEntryController.updateProjectTimeEntry(modifiedEntry);
+                    MessageBox.Show("Projet modifié avec succès!", "Succès", MessageBoxButton.OK, MessageBoxImage.Exclamation);
+                }
             }
-            
-            projectTimeEntryController.updateProjectTimeEntry(modifiedEntry);
-            
+            catch (System.FormatException)
+            {
+                MessageBox.Show("Projet ou durée invalide");
+                txtDuration.Focus();
+            }
+
             for (int i = 0; i < NB_DAYS_WEEK; i++)
             {
                 daysListView[i].ItemsSource = projectTimeEntryController.getProjectListByEmployeeIdAndDate(connectedEmployee.EmployeeId, weekDates[i]);
             }
-            MessageBox.Show("Projet modifié avec succès!", "Succès", MessageBoxButton.OK, MessageBoxImage.Exclamation);
         }
 
         private void btnDelete_Click(object sender, RoutedEventArgs e)
