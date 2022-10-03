@@ -7,6 +7,7 @@ Spécifications
 Le projet a été compilé avec le SDK .NET6, minimum requis pour exécuter le programme. Il utilise une base de données MySQL pour 
 ses données et pour l'authentification des employés.
 
+
 La base de données s'appelle TimeSheetDB, et l'application utilise le compte root pour s'y connecter. Le script SQL de création 
 de la BD est fourni dans le répertoire Projet_[Visual_studio]+BD_MySQL/scripts SQL (fichiers create.sql et insert.sql).
  
@@ -30,6 +31,7 @@ Divers documents liés au projet (gestion du projets, modélisation UML, journau
 
 Contient l'exécutable de l'application   Il s'agit d'une application à interface graphique qui démarre
 sur une fenêtre de login (connexion). 
+
 
 Selon le rôle de l'employé connecté (employé ou manager), celui-ci est dirigé vers l'interface appropriée :
 - Remplissage de la carte de temps pour un employé. 
