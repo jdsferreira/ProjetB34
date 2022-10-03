@@ -187,8 +187,8 @@ namespace TimeSheetBD.View
                 {
                     MessageBox.Show("La feuille de temps est vide", "ATTENTION", MessageBoxButton.OK, MessageBoxImage.Information);
                 }
-                document.Save("validations\\Feuille_de_validation.pdf");            
 
+                document.Save("validations\\Feuille_de_validation.pdf");
                 MessageBox.Show("PDF exporté avec succès", "PDF exporté", MessageBoxButton.OK, MessageBoxImage.Information);
             }
         }

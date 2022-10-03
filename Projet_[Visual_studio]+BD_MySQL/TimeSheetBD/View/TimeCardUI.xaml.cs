@@ -9,10 +9,11 @@ using Syncfusion.Pdf;
 using Syncfusion.Pdf.Graphics;
 using System.Drawing;
 using Syncfusion.Pdf.Grid;
+using System.IO;
 using System.Text.RegularExpressions;
 using System.Windows.Media;
-using System.IO;
 using System.Windows.Media.Effects;
+
 
 namespace TimeSheetBD.View
 {
@@ -332,7 +333,6 @@ namespace TimeSheetBD.View
                 pdfGrid.DataSource = projectTimeEntryController.getProjectListByEmployeeId(connectedEmployee.EmployeeId);
 
                 pdfGrid.Draw(page, new PointF(0, 50));
-
                 document.Save(@"pdf\Timecard_exporte" + connectedEmployee.EmployeeId + ".pdf");
                 MessageBox.Show("PDF exporté avec succès !", "Informations", MessageBoxButton.OK, MessageBoxImage.Information);
             }
