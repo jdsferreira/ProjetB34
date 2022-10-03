@@ -10,7 +10,7 @@ ses données et pour l'authentification des employés.
 La base de données s'appelle TimeSheetDB, et l'application utilise le compte root pour s'y connecter. Le script SQL de création 
 de la BD est fourni dans le répertoire Projet_[Visual_studio]+BD_MySQL/scripts SQL (fichiers create.sql et insert.sql).
  
-####Configuration du serveur MySQL 
+#### Configuration du serveur MySQL 
 Il réside sur la même machine que l'application (localhost) et utilise une configuration basique WAMP : 
 le compte **root est sans mot de passe et le port d'écoute est le 3306** (port TCP par défaut).
 
@@ -18,22 +18,22 @@ le compte **root est sans mot de passe et le port d'écoute est le 3306** (port 
 Contenu des répertoires
 -----------------------
 
-###Anciens sprints
+### Anciens sprints
 
 Contient le code source des anciens sprints.
 
-###Documentation
+### Documentation
 
 Divers documents liés au projet (gestion du projets, modélisation UML, journaux de bord des membres)
 
-##Executable
+### Executable
 
 Contient l'exécutable de l'application   Il s'agit d'une application à interface graphique qui démarre
 sur une fenêtre de login (connexion). 
 
 Selon le rôle de l'employé connecté (employé ou manager), celui-ci est dirigé vers l'interface appropriée :
--remplissage de la carte de temps pour un employé. 
--Gestion des employés, gestion des projets et validation de carte de temps déjà sauvegardées dans le base pour le manager.
+- Remplissage de la carte de temps pour un employé. 
+- Gestion des employés, gestion des projets et validation de carte de temps déjà sauvegardées dans le base pour le manager.
 
 On assume qu'il y a un seul manager, et plusieurs employés 
 
@@ -45,7 +45,7 @@ Le fichier insert.sql présente la liste des employés qui seront initialement i
 Il est recommandé de le regarder car les mots de passe seront stockés dans la BD avec un hashage de type SHA1.
 
 L'exécutable contient deux sous répertoires que nous jugeons importants (**à ne pas supprimer même s'ils sont vides**)
--*pdf* : répertoire où seront exportées (**en PDF**) les cartes de temps des employés.
--*validations* : répertoire où sera exporté (**enPDF**) le résultat d'une validation dune carte de temps (manager)
+- *pdf* : répertoire où seront exportées (**en PDF**) les cartes de temps des employés.
+- *validations* : répertoire où sera exporté (**enPDF**) le résultat d'une validation dune carte de temps (manager)
 
 **Les opérations d'exportation ne sont pas automatique**
