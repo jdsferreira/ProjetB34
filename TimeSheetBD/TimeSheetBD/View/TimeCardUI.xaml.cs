@@ -9,14 +9,11 @@ using Syncfusion.Pdf;
 using Syncfusion.Pdf.Graphics;
 using System.Drawing;
 using Syncfusion.Pdf.Grid;
-<<<<<<< HEAD
 using System.IO;
-=======
 using System.Text.RegularExpressions;
 using System.Windows.Media;
-using System.IO;
 using System.Windows.Media.Effects;
->>>>>>> 7b15d5d537497f5fd24ac3e5e227f9069dc5ab78
+
 
 namespace TimeSheetBD.View
 {
@@ -350,34 +347,6 @@ namespace TimeSheetBD.View
                         "Erreur", MessageBoxButton.OK, MessageBoxImage.Error);
                 }
 
-<<<<<<< HEAD
-
-=======
-                DirectoryInfo cible = null;
-                if (!Directory.Exists("pdf"))
-                {
-                    try
-                    {
-                        cible = Directory.CreateDirectory("pdf");
-
-                    }
-                    catch (Exception ex)
-                    {
-                        MessageBox.Show("Impossible de créer le répertoire pdf" + ex.Message,
-                                        "Erreur", MessageBoxButton.OK, MessageBoxImage.Error);
-                    }
-                }
-                try
-                {
-                    document.Save(cible.FullName + @"\Timecard_exporte" + connectedEmployee.EmployeeId + ".pdf");
-                    MessageBox.Show("PDF exporté avec succès !", "Informations", MessageBoxButton.OK, MessageBoxImage.Information);
-                }
-                catch (Exception ex)
-                {
-                    MessageBox.Show("Impossible d'écrire dans le répertoire pdf" + ex.Message,
-                                    "Erreur", MessageBoxButton.OK, MessageBoxImage.Error);
-                }
->>>>>>> 7b15d5d537497f5fd24ac3e5e227f9069dc5ab78
             }
         }
 
