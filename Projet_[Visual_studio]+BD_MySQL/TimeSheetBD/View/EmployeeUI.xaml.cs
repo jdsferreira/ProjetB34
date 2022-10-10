@@ -57,31 +57,38 @@ namespace TimeSheetBD.View
              * On doit d'abord s'assurer que le employeeId saisi n'est pas déjà utilisé comme 
              * clé primaire dans la table Employee
              */
-            //if(employeeController.find)
-            char genre = ' ';
-            if(rbtFemale.IsChecked == true)
+            if (employeeController.findEmployee(employeeId) != null)
             {
-                genre = 'F';
+                MessageBox.Show("L'dentifiant " + employeeId.ToString() + " est déjà utilisé", 
+                    "Erreur", MessageBoxButton.OK, MessageBoxImage.Error);
             }
             else
             {
-                genre = 'M';
+                char genre = ' ';
+                if (rbtFemale.IsChecked == true)
+                {
+                    genre = 'F';
+                }
+                else
+                {
+                    genre = 'M';
+                }
+
+                Employee employee = new Employee(
+                                    employeeId,
+                                    txtLastName.Text,
+                                    txtFirstName.Text,
+                                    txtAddress.Text,
+                                    genre,
+                                    txtLogin.Text,
+                                    pbxPassword.Password,
+                                    "Employee");
+
+                employeeController.createEmployee(employee);
+                lsvEmployee.ItemsSource = employeeController.getEmployeeList();
+                MessageBox.Show("Employé créé avec succès.", "Succès", MessageBoxButton.OK, MessageBoxImage.Information);
+                clearFields();
             }
-
-            Employee employee = new Employee(
-                                employeeId, 
-                                txtLastName.Text, 
-                                txtFirstName.Text, 
-                                txtAddress.Text, 
-                                genre, 
-                                txtLogin.Text, 
-                                pbxPassword.Password, 
-                                "Employee");
-
-            employeeController.createEmployee(employee);
-            lsvEmployee.ItemsSource = employeeController.getEmployeeList();
-            MessageBox.Show("Employé créé avec succès.", "Succès", MessageBoxButton.OK, MessageBoxImage.Information);
-            clearFields();
         }
 
         private bool validateData()
