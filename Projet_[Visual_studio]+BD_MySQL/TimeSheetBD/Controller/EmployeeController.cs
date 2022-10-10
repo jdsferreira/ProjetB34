@@ -29,6 +29,10 @@ namespace TimeSheetBD.Controller
             employeeDao.delete(employeeId);
         }
 
+        public Employee findEmployee(int employeeId)
+        {
+            return employeeDao.findById(employeeId);
+        }
         public List<Employee> getEmployeeList()
         {
             return employeeDao.findAll();

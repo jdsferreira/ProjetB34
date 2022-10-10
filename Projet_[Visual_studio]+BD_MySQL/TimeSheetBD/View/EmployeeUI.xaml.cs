@@ -53,6 +53,11 @@ namespace TimeSheetBD.View
             }
 
             int employeeId = Int32.Parse(txtEmployeeId.Text);
+            /*
+             * On doit d'abord s'assurer que le employeeId saisi n'est pas déjà utilisé comme 
+             * clé primaire dans la table Employee
+             */
+            //if(employeeController.find)
             char genre = ' ';
             if(rbtFemale.IsChecked == true)
             {
