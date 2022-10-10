@@ -11,7 +11,7 @@
         <Grid.RowDefinitions>
             <RowDefinition Height="90"/>
             <RowDefinition Height="50"/>
-            <RowDefinition Height="210*"/>
+            <RowDefinition Height="120*"/>
             <RowDefinition Height="140*"/>
             <RowDefinition Height="50"/>
         </Grid.RowDefinitions>
@@ -37,25 +37,41 @@
 
         <!-- identification de l'employé -->
         <StackPanel Grid.Row="2" Margin="20">
-            <TextBlock Text="Numéro de l'employé : " Margin="5"/>
-            <TextBox x:Name="txtEmployeeId" Height="20" Margin="5,0,5,2" TabIndex="3" />
-            <TextBlock Text="Nom : " Margin="5"/>
-            <TextBox x:Name="txtLastName" Height="20" Margin="5,0,5,2" TabIndex="4" />
-            <TextBlock Text="Prénom : " Margin="5"/>
-            <TextBox x:Name="txtFirstName" Height="20" Margin="5,0,5,2" TabIndex="5" />
-            <TextBlock Text="Adresse : " Margin="5"/>
-            <TextBox x:Name="txtAddress" Height="20" Margin="5,0,5,2" TabIndex="6" />
-            <TextBlock Text="Genre : " Margin="5"/>
-            <WrapPanel >
-                <RadioButton x:Name="rbtMale" Content="Masculin" GroupName="grpGenre" Margin="5, 2, 5, 2"  TabIndex="7"/>
-                <RadioButton x:Name="rbtFemale" Content="Féminin" GroupName="grpGenre" Margin="5, 2, 5, 2"  TabIndex="8"/>
+            <WrapPanel>
+                <TextBlock Text="Numéro de l'employé : " Width="150" TextAlignment="Right" Margin="5"/>
+                <TextBox x:Name="txtEmployeeId" Height="20" Width="200" Margin="5,0,5,2" TabIndex="3" />
             </WrapPanel>
-            <TextBlock Margin="5,15,0,0" FontWeight="Bold" >Informations sur le compte de connexion</TextBlock>
-            <TextBlock Margin="5">Login :</TextBlock>
-            <TextBox x:Name="txtLogin" Height="20" Margin="5,0,5,2" TabIndex="9"/>
-            <TextBlock Margin="5">Mot de passe :</TextBlock>
-            <PasswordBox x:Name="pbxPassword" Height="20" Margin="5,0,5,2" TabIndex="10" />
-            
+            <WrapPanel>
+                <TextBlock Text="Nom : " Width="150" TextAlignment="Right" Margin="5"/>
+                <TextBox x:Name="txtLastName" Height="20" Width="200" Margin="5,0,5,2" TabIndex="4" />
+            </WrapPanel>
+            <WrapPanel>
+                <TextBlock Text="Prénom : " Width="150" TextAlignment="Right" Margin="5"/>
+                <TextBox x:Name="txtFirstName" Height="20" Width="200" Margin="5,0,5,2" TabIndex="5" />
+            </WrapPanel>
+            <WrapPanel>
+                <TextBlock Text="Adresse : " Width="150" TextAlignment="Right" Margin="5"/>
+                <TextBox x:Name="txtAddress" Height="40" Width="200" Margin="5,0,5,2" TabIndex="6" />
+            </WrapPanel>
+            <WrapPanel>
+                <TextBlock Text="Genre : " Width="150" TextAlignment="Right" Margin="5"/>
+                <WrapPanel >
+                    <RadioButton x:Name="rbtMale" Content="Masculin" GroupName="grpGenre" Margin="5, 2, 5, 2"  TabIndex="7"/>
+                    <RadioButton x:Name="rbtFemale" Content="Féminin" GroupName="grpGenre" Margin="5, 2, 5, 2"  TabIndex="8"/>
+                </WrapPanel>
+            </WrapPanel>
+            <WrapPanel>
+                <TextBlock Width="150" TextAlignment="Right" Margin="5,15,0,0" FontWeight="Bold" >Compte de connexion</TextBlock>
+            </WrapPanel>
+            <WrapPanel>
+                
+                <TextBlock Width="150" TextAlignment="Right" Margin="5">Login :</TextBlock>
+                <TextBox x:Name="txtLogin" Height="20" Width="100" Margin="5,0,5,2" TabIndex="9"/>
+            </WrapPanel>
+            <WrapPanel>
+                <TextBlock Width="150" TextAlignment="Right" Margin="5">Mot de passe :</TextBlock>
+                <PasswordBox x:Name="pbxPassword" Height="20" Width="100" Margin="5,0,5,2" TabIndex="10" />
+            </WrapPanel>
             <WrapPanel Margin="10">
                 <Button x:Name="btnAjouter" Content="Ajouter" Margin="5" Width="124" Height="30" TabIndex="11" Click="btnAddClick"/>
                 <Button x:Name="btnModifier" Content="Modifier" Margin="5" Width="124" Height="30" TabIndex="12" Click="btnModifyClick"/>
